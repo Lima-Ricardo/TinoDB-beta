@@ -1,0 +1,26 @@
+name: Dúvida
+description: Não sabe como fazer algo no TinoDB.
+title: "[Dúvida] "
+labels: ["dúvida"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes, vale olhar o [Comece aqui](https://github.com/Lima-Ricardo/TinoDB-beta/blob/main/docs/COMECE-AQUI.md)
+        e a [referência](https://github.com/Lima-Ricardo/TinoDB-beta/blob/main/docs/REFERENCIA.md).
+  - type: textarea
+    id: pergunta
+    attributes:
+      label: O que você quer fazer
+    validations:
+      required: true
+  - type: textarea
+    id: tentou
+    attributes:
+      label: O que já tentou
+      description: Comandos, SQL ou telas que usou (sem dados confidenciais).
+  - type: input
+    id: versao
+    attributes:
+      label: Versão
+      placeholder: "TinoDB 2.0.0-beta.1"

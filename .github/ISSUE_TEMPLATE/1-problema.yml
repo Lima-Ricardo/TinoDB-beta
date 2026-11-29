@@ -1,0 +1,97 @@
+name: Problema (bug)
+description: Algo não funcionou como deveria depois de instalado.
+title: "[Problema] "
+labels: ["bug", "triagem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por testar o TinoDB! Quanto mais detalhes, mais rápido corrigimos.
+        **O repositório é público:** não cole dados pessoais, senhas nem informações confidenciais.
+  - type: input
+    id: versao
+    attributes:
+      label: Versão
+      description: Resultado de `tino --version` (ou o rodapé da interface).
+      placeholder: "TinoDB 2.0.0-beta.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema
+      options:
+        - Windows 11
+        - Windows 10
+        - Windows Server
+        - Linux (Debian/Ubuntu)
+        - Linux (Red Hat/Fedora/Rocky/SUSE)
+        - Linux (outro)
+        - macOS
+        - Outro
+    validations:
+      required: true
+  - type: dropdown
+    id: instalacao
+    attributes:
+      label: Como foi instalado
+      options:
+        - Instalador do Windows (.exe), como serviço
+        - Instalador do Windows (.exe), sem serviço
+        - Windows portátil (.zip)
+        - Pacote .deb
+        - Pacote .rpm
+        - Portátil Linux/macOS (.tar.gz)
+    validations:
+      required: true
+  - type: dropdown
+    id: onde
+    attributes:
+      label: Onde aconteceu
+      multiple: true
+      options:
+        - Interface (navegador)
+        - Comandos SQL / terminal
+        - Power BI
+        - Excel / outra ferramenta pelo conector Postgres
+        - API HTTP
+        - Importar arquivo
+        - Backup / restauração
+        - Serviço (iniciar, parar, atualizar)
+        - Outro
+  - type: textarea
+    id: passos
+    attributes:
+      label: O que você fez
+      description: Passos para reproduzir, de preferência com os comandos ou o SQL usados.
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava
+    validations:
+      required: true
+  - type: textarea
+    id: aconteceu
+    attributes:
+      label: O que aconteceu
+      description: A mensagem de erro exata ajuda muito. Pode colar prints.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostico
+    attributes:
+      label: Relatório do `tino diagnostico`
+      description: Rode `tino diagnostico` e cole o resultado (ele não contém senhas, chaves nem dados das tabelas).
+      render: text
+  - type: checkboxes
+    id: confirmacao
+    attributes:
+      label: Confirmação
+      options:
+        - label: Não incluí dados pessoais, senhas nem informações confidenciais.
+          required: true

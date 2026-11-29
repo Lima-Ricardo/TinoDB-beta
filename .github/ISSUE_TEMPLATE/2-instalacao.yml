@@ -1,0 +1,63 @@
+name: Problema na instalação
+description: O instalador, o pacote ou o serviço não instalou, não iniciou ou não atualizou.
+title: "[Instalação] "
+labels: ["instalação", "triagem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Windows:** o log da instalação fica em `%TEMP%\Setup Log*.txt` e o do serviço em
+        `C:\Program Files\TinoDB\instalacao-servico.log` e `C:\ProgramData\TinoDB\logs\`.
+        **Linux:** `systemctl status tinodb` e `journalctl -u tinodb -n 100`.
+  - type: input
+    id: arquivo
+    attributes:
+      label: Arquivo baixado
+      placeholder: "tinodb-v2.0.0-beta.1-windows-x64-instalador.exe"
+    validations:
+      required: true
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema
+      options:
+        - Windows 11
+        - Windows 10
+        - Windows Server
+        - Linux (Debian/Ubuntu)
+        - Linux (Red Hat/Fedora/Rocky/SUSE)
+        - Linux (outro)
+        - macOS
+    validations:
+      required: true
+  - type: dropdown
+    id: situacao
+    attributes:
+      label: Situação
+      options:
+        - Instalação nova
+        - Atualizando de uma versão anterior (0.1 / 0.2)
+        - Atualizando de outra beta da 2.0
+        - Desinstalando
+    validations:
+      required: true
+  - type: textarea
+    id: aconteceu
+    attributes:
+      label: O que aconteceu
+      description: Em que etapa parou e a mensagem exibida (pode colar print).
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: As últimas linhas dos logs indicados acima e, se o programa chegou a instalar, o resultado de `tino diagnostico`.
+      render: text
+  - type: checkboxes
+    id: confirmacao
+    attributes:
+      label: Confirmação
+      options:
+        - label: Não incluí dados pessoais, senhas nem informações confidenciais.
+          required: true

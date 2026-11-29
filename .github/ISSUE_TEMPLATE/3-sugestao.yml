@@ -1,0 +1,32 @@
+name: Sugestão
+description: Uma ideia, um recurso que falta ou algo que poderia ser mais simples.
+title: "[Sugestão] "
+labels: ["sugestão"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qual problema isso resolve?
+      description: Conte o seu caso de uso (o que você está tentando fazer).
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Como você imagina
+      description: Comando, tela ou comportamento que ajudaria.
+    validations:
+      required: true
+  - type: textarea
+    id: hoje
+    attributes:
+      label: Como você contorna hoje
+  - type: dropdown
+    id: perfil
+    attributes:
+      label: Seu perfil
+      options:
+        - Analista (Excel, Power BI)
+        - DBA / infraestrutura
+        - Desenvolvedor (API, integração)
+        - Outro
