@@ -169,7 +169,6 @@ The names `sys`, `datafusion`, `information_schema` and `pg_catalog` are reserve
 - The console shows up to **5,000 rows** per result.
 - `MATCH … AGAINST`: no `WITH QUERY EXPANSION`; Portuguese analyzer with basic English.
 - MVWs are fully recomputed when the database reopens.
-- **Automatic calendar after a restart:** when the database reopens (service restart), the `…calendario.datas` tables only come back with the first batch that has new data; until then, queries and MVWs that use the calendar fail with "table does not exist". To rebuild it right away, write any record (or run a load) and then `REFRESH`. Fix planned for the next beta.
 - A failing trigger doesn't undo the write that fired it.
 
 ## SQL

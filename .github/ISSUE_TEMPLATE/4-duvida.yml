@@ -22,4 +22,4 @@ body:
     id: versao
     attributes:
       label: Versão · Version
-      placeholder: "TinoDB 2.0.0-beta.1"
+      placeholder: "TinoDB 2.0.0-beta.2"

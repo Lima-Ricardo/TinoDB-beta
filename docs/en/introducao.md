@@ -59,7 +59,7 @@ The docs follow the Microsoft Learn style: pick your role in the left menu. Each
 
 ## About this version
 
-This is the **2.0 public beta** (`v2.0.0-beta.1`). It is free to try and use. It comes with no warranty: keep backups and read the [known limitations](limitacoes.md). Report what you find in [Issues](https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose).
+This is the **2.0 public beta** (`v2.0.0-beta.2`). It is free to try and use. It comes with no warranty: keep backups and read the [known limitations](limitacoes.md). Report what you find in [Issues](https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose).
 
 > [!NOTE]
 > Command and table names in TinoDB are in Portuguese (for example `sys.log.historico`, the roles `LEITOR`, `ENGENHEIRO`, the calendar columns `nome_mes`). The SQL keywords are standard English. The console itself can switch to English.

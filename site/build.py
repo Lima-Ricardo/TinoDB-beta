@@ -24,7 +24,7 @@ OUT = RAIZ / "out"
 sys.path.insert(0, str(SRC))
 import landing  # noqa: E402
 
-VERSAO = "v2.0.0-beta.1"
+VERSAO = "v2.0.0-beta.2"
 REPO = "https://github.com/Lima-Ricardo/TinoDB-beta"
 RELEASE = f"{REPO}/releases/tag/{VERSAO}"
 ISSUES = f"{REPO}/issues/new/choose"

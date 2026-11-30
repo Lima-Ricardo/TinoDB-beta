@@ -39,7 +39,7 @@ and **tell us what you find** in [Issues](https://github.com/Lima-Ricardo/TinoDB
 
 Downloads are on the
 **[Releases](https://github.com/Lima-Ricardo/TinoDB-beta/releases)** page
-(current version: **v2.0.0-beta.1**).
+(current version: **v2.0.0-beta.2**).
 
 | System | File |
 |---|---|
@@ -52,12 +52,12 @@ Downloads are on the
 `SHA256SUMS.txt` on the same page lets you check the download was not altered:
 
 ```powershell
-Get-FileHash .\tinodb-v2.0.0-beta.1-windows-x64-instalador.exe -Algorithm SHA256
+Get-FileHash .\tinodb-v2.0.0-beta.2-windows-x64-instalador.exe -Algorithm SHA256
 ```
 
 ## Install on Windows
 
-1. Download `tinodb-v2.0.0-beta.1-windows-x64-instalador.exe` and run it.
+1. Download `tinodb-v2.0.0-beta.2-windows-x64-instalador.exe` and run it.
 2. The executable is **not digitally signed** yet. Windows shows
    *"Windows protected your PC"*: click **More info → Run anyway**.
 3. Tick **Install as a service** (TinoDB starts with Windows and restarts by
@@ -86,7 +86,7 @@ Step by step with screenshots: [Install and upgrade](https://lima-ricardo.github
 | Want charts and dashboards | [Charts and dashboards](https://lima-ricardo.github.io/TinoDB-beta/docs/en/graficos-visao-geral.html) and the [lab example](https://lima-ricardo.github.io/TinoDB-beta/docs/en/graficos-exemplo-laboratorio.html) |
 | Want to see it all working | [From JSON to star schema in 10 minutes](https://lima-ricardo.github.io/TinoDB-beta/docs/en/inicio-rapido.html) |
 
-Also: [all commands (A–Z)](https://lima-ricardo.github.io/TinoDB-beta/docs/en/referencia-comandos.html) · [beta limitations](https://lima-ricardo.github.io/TinoDB-beta/docs/en/limitacoes.html) · [v2.0.0-beta.1 release notes](docs/NOTAS-2.0.0-beta.1.md#english) · sample data: [`exemplos/pedidos_api.ndjson`](exemplos/pedidos_api.ndjson) and [`exemplos/laboratorio`](exemplos/laboratorio/).
+Also: [all commands (A–Z)](https://lima-ricardo.github.io/TinoDB-beta/docs/en/referencia-comandos.html) · [beta limitations](https://lima-ricardo.github.io/TinoDB-beta/docs/en/limitacoes.html) · [v2.0.0-beta.2 release notes](docs/NOTAS-2.0.0-beta.2.md#english) · sample data: [`exemplos/pedidos_api.ndjson`](exemplos/pedidos_api.ndjson) and [`exemplos/laboratorio`](exemplos/laboratorio/).
 
 ## Report a problem or suggest something
 

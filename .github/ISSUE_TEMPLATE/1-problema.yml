@@ -14,7 +14,7 @@ body:
     attributes:
       label: Versão · Version
       description: Resultado de `tino --version` (ou o rodapé da interface) · Output of `tino --version` (or the console footer).
-      placeholder: "TinoDB 2.0.0-beta.1"
+      placeholder: "TinoDB 2.0.0-beta.2"
     validations:
       required: true
   - type: dropdown

@@ -6,28 +6,28 @@
 
 ## Baixar
 
-Todos os arquivos estão na página da [beta v2.0.0-beta.1](https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1). O arquivo `SHA256SUMS.txt` confere que o download não foi alterado.
+Todos os arquivos estão na página da [beta v2.0.0-beta.2](https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.2). O arquivo `SHA256SUMS.txt` confere que o download não foi alterado.
 
 | Sistema | Arquivo | Observação |
 |---|---|---|
-| **Windows 10/11 e Server (64 bits)** | `tinodb-v2.0.0-beta.1-windows-x64-instalador.exe` | Recomendado: instala como serviço |
-| Windows portátil | `tinodb-v2.0.0-beta.1-windows-x64.zip` | Sem instalar; roda com `tino servir` |
-| Debian / Ubuntu | `tinodb_2.0.0-beta.1_amd64.deb` ou `_arm64.deb` | Com serviço do systemd |
-| Red Hat / Fedora / Rocky / SUSE | `tinodb-2.0.0-beta.1-1.x86_64.rpm` ou `.aarch64.rpm` | Com serviço do systemd |
-| Linux portátil | `tinodb-v2.0.0-beta.1-linux-x64.tar.gz` ou `-linux-arm64.tar.gz` | Sem instalar |
-| macOS | `tinodb-v2.0.0-beta.1-macos-arm64.tar.gz` ou `-macos-x64.tar.gz` | Só portátil, sem serviço e sem suporte oficial |
+| **Windows 10/11 e Server (64 bits)** | `tinodb-v2.0.0-beta.2-windows-x64-instalador.exe` | Recomendado: instala como serviço |
+| Windows portátil | `tinodb-v2.0.0-beta.2-windows-x64.zip` | Sem instalar; roda com `tino servir` |
+| Debian / Ubuntu | `tinodb_2.0.0-beta.2_amd64.deb` ou `_arm64.deb` | Com serviço do systemd |
+| Red Hat / Fedora / Rocky / SUSE | `tinodb-2.0.0-beta.2-1.x86_64.rpm` ou `.aarch64.rpm` | Com serviço do systemd |
+| Linux portátil | `tinodb-v2.0.0-beta.2-linux-x64.tar.gz` ou `-linux-arm64.tar.gz` | Sem instalar |
+| macOS | `tinodb-v2.0.0-beta.2-macos-arm64.tar.gz` ou `-macos-x64.tar.gz` | Só portátil, sem serviço e sem suporte oficial |
 
 Para conferir o arquivo baixado no Windows:
 
 ```powershell
-Get-FileHash .\tinodb-v2.0.0-beta.1-windows-x64-instalador.exe -Algorithm SHA256
+Get-FileHash .\tinodb-v2.0.0-beta.2-windows-x64-instalador.exe -Algorithm SHA256
 ```
 
 Compare o resultado com a linha correspondente do `SHA256SUMS.txt`.
 
 ## Windows: instalador
 
-1. Execute `tinodb-v2.0.0-beta.1-windows-x64-instalador.exe`.
+1. Execute `tinodb-v2.0.0-beta.2-windows-x64-instalador.exe`.
 2. O executável ainda não tem assinatura digital, então o Windows mostra **"O Windows protegeu o computador"**. Clique em **Mais informações → Executar assim mesmo**.
 3. Aceite o pedido de administrador.
 4. Marque **Instalar como serviço** (o TinoDB inicia com o Windows e volta sozinho se cair) e, se quiser usar o terminal em qualquer pasta, **Incluir no PATH**.
@@ -57,8 +57,8 @@ Os dados ficam em `%LOCALAPPDATA%\TinoDB` (ou na pasta da variável `TINO_DADOS`
 ## Linux: pacote
 
 ```bash
-sudo apt install ./tinodb_2.0.0-beta.1_amd64.deb        # Debian, Ubuntu
-sudo dnf install ./tinodb-2.0.0-beta.1-1.x86_64.rpm     # Red Hat, Fedora, Rocky
+sudo apt install ./tinodb_2.0.0-beta.2_amd64.deb        # Debian, Ubuntu
+sudo dnf install ./tinodb-2.0.0-beta.2-1.x86_64.rpm     # Red Hat, Fedora, Rocky
 systemctl status tinodb
 ```
 
@@ -67,8 +67,8 @@ O pacote instala o executável em `/usr/bin/tino`, o serviço `tinodb` (já liga
 ## Linux e macOS: portátil
 
 ```bash
-tar -xzf tinodb-v2.0.0-beta.1-linux-x64.tar.gz
-cd tinodb-v2.0.0-beta.1-linux-x64
+tar -xzf tinodb-v2.0.0-beta.2-linux-x64.tar.gz
+cd tinodb-v2.0.0-beta.2-linux-x64
 ./tino servir
 ```
 

@@ -21,7 +21,7 @@ Some words you will see:
 
 ## Step 1: download
 
-1. Open the [beta download page](https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1).
+1. Open the [beta download page](https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.2).
 2. Click the file ending in **`-windows-x64-instalador.exe`** ("instalador" means installer).
 3. Wait for the download to finish (about 32 MB).
 

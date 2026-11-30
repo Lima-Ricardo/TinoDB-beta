@@ -1,6 +1,6 @@
 """Landing page do TinoDB (pt e en)."""
 
-VERSAO = "v2.0.0-beta.1"
+VERSAO = "v2.0.0-beta.2"
 REPO = "https://github.com/Lima-Ricardo/TinoDB-beta"
 RELEASE = f"{REPO}/releases/tag/{VERSAO}"
 BAIXAR = f"{REPO}/releases/download/{VERSAO}"
@@ -19,10 +19,10 @@ ARQUIVOS = [
     # (arquivo, rótulo pt, rótulo en, tamanho)
     (f"tinodb-{VERSAO}-windows-x64-instalador.exe", "Windows · instalador (recomendado)", "Windows · installer (recommended)", "31,6 MB"),
     (f"tinodb-{VERSAO}-windows-x64.zip", "Windows · portátil (.zip)", "Windows · portable (.zip)", "56,8 MB"),
-    ("tinodb_2.0.0-beta.1_amd64.deb", "Linux Debian/Ubuntu · x64", "Linux Debian/Ubuntu · x64", "56,6 MB"),
-    ("tinodb_2.0.0-beta.1_arm64.deb", "Linux Debian/Ubuntu · ARM64", "Linux Debian/Ubuntu · ARM64", "54,1 MB"),
-    ("tinodb-2.0.0-beta.1-1.x86_64.rpm", "Linux Red Hat/Fedora/Rocky · x64", "Linux Red Hat/Fedora/Rocky · x64", "58,5 MB"),
-    ("tinodb-2.0.0-beta.1-1.aarch64.rpm", "Linux Red Hat/Fedora/Rocky · ARM64", "Linux Red Hat/Fedora/Rocky · ARM64", "55,4 MB"),
+    ("tinodb_2.0.0-beta.2_amd64.deb", "Linux Debian/Ubuntu · x64", "Linux Debian/Ubuntu · x64", "56,6 MB"),
+    ("tinodb_2.0.0-beta.2_arm64.deb", "Linux Debian/Ubuntu · ARM64", "Linux Debian/Ubuntu · ARM64", "54,1 MB"),
+    ("tinodb-2.0.0-beta.2-1.x86_64.rpm", "Linux Red Hat/Fedora/Rocky · x64", "Linux Red Hat/Fedora/Rocky · x64", "58,5 MB"),
+    ("tinodb-2.0.0-beta.2-1.aarch64.rpm", "Linux Red Hat/Fedora/Rocky · ARM64", "Linux Red Hat/Fedora/Rocky · ARM64", "55,5 MB"),
     (f"tinodb-{VERSAO}-linux-x64.tar.gz", "Linux portátil · x64", "Linux portable · x64", "55,5 MB"),
     (f"tinodb-{VERSAO}-linux-arm64.tar.gz", "Linux portátil · ARM64", "Linux portable · ARM64", "52,2 MB"),
     (f"tinodb-{VERSAO}-macos-arm64.tar.gz", "macOS Apple Silicon (portátil)", "macOS Apple Silicon (portable)", "50,5 MB"),

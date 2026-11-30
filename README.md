@@ -39,7 +39,7 @@ testar e **nos contar o que encontrar** nas [Issues](https://github.com/Lima-Ric
 
 Os downloads ficam na página
 **[Releases](https://github.com/Lima-Ricardo/TinoDB-beta/releases)**
-(versão atual: **v2.0.0-beta.1**).
+(versão atual: **v2.0.0-beta.2**).
 
 | Sistema | Arquivo |
 |---|---|
@@ -52,12 +52,12 @@ Os downloads ficam na página
 O arquivo `SHA256SUMS.txt` da mesma página confere que o download não foi alterado:
 
 ```powershell
-Get-FileHash .\tinodb-v2.0.0-beta.1-windows-x64-instalador.exe -Algorithm SHA256
+Get-FileHash .\tinodb-v2.0.0-beta.2-windows-x64-instalador.exe -Algorithm SHA256
 ```
 
 ## Instalar no Windows
 
-1. Baixe `tinodb-v2.0.0-beta.1-windows-x64-instalador.exe` e execute.
+1. Baixe `tinodb-v2.0.0-beta.2-windows-x64-instalador.exe` e execute.
 2. O executável ainda **não tem assinatura digital**. O Windows mostra
    *"O Windows protegeu o computador"*: clique em **Mais informações →
    Executar assim mesmo**.
@@ -85,7 +85,7 @@ Passo a passo com telas: [Instalar e atualizar](https://lima-ricardo.github.io/T
 | Quer gráficos e dashboards | [Gráficos e dashboards](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/graficos-visao-geral.html) e o [exemplo do laboratório](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/graficos-exemplo-laboratorio.html) |
 | Quer ver tudo funcionando | [Do JSON à estrela em 10 minutos](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/inicio-rapido.html) |
 
-Também: [todos os comandos (A–Z)](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/referencia-comandos.html) · [limitações da beta](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/limitacoes.html) · [notas da v2.0.0-beta.1](docs/NOTAS-2.0.0-beta.1.md) · dados de exemplo: [`exemplos/pedidos_api.ndjson`](exemplos/pedidos_api.ndjson) e [`exemplos/laboratorio`](exemplos/laboratorio/).
+Também: [todos os comandos (A–Z)](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/referencia-comandos.html) · [limitações da beta](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/limitacoes.html) · [notas da v2.0.0-beta.2](docs/NOTAS-2.0.0-beta.2.md) · dados de exemplo: [`exemplos/pedidos_api.ndjson`](exemplos/pedidos_api.ndjson) e [`exemplos/laboratorio`](exemplos/laboratorio/).
 
 ## Relatar um problema ou sugerir
 

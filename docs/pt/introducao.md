@@ -59,7 +59,7 @@ O manual segue o estilo do Microsoft Learn: escolha o seu perfil no menu à esqu
 
 ## Sobre esta versão
 
-Esta é a **beta pública 2.0** (`v2.0.0-beta.1`). Ela é gratuita para testar e usar. É fornecida sem garantia: faça backup e leia as [limitações conhecidas](limitacoes.md). Relate o que encontrar nas [Issues](https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose).
+Esta é a **beta pública 2.0** (`v2.0.0-beta.2`). Ela é gratuita para testar e usar. É fornecida sem garantia: faça backup e leia as [limitações conhecidas](limitacoes.md). Relate o que encontrar nas [Issues](https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose).
 
 ---
 

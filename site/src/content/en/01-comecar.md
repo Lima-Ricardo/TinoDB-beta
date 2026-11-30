@@ -56,7 +56,7 @@ The docs follow the Microsoft Learn style: pick your role in the left menu. Each
 
 ## About this version
 
-This is the **2.0 public beta** (`v2.0.0-beta.1`). It is free to try and use. It comes with no warranty: keep backups and read the [known limitations](doc:limitacoes). Report what you find in [Issues](issues:).
+This is the **2.0 public beta** (`v2.0.0-beta.2`). It is free to try and use. It comes with no warranty: keep backups and read the [known limitations](doc:limitacoes). Report what you find in [Issues](issues:).
 
 > [!NOTE]
 > Command and table names in TinoDB are in Portuguese (for example `sys.log.historico`, the roles `LEITOR`, `ENGENHEIRO`, the calendar columns `nome_mes`). The SQL keywords are standard English. The console itself can switch to English.
@@ -222,28 +222,28 @@ If you ever want to take your data to another tool, nothing stands in the way.
 
 ## Download
 
-All files are on the [v2.0.0-beta.1 beta page](release:). The `SHA256SUMS.txt` file lets you check the download was not altered.
+All files are on the [v2.0.0-beta.2 beta page](release:). The `SHA256SUMS.txt` file lets you check the download was not altered.
 
 | System | File | Notes |
 |---|---|---|
-| **Windows 10/11 and Server (64-bit)** | `tinodb-v2.0.0-beta.1-windows-x64-instalador.exe` | Recommended: installs as a service |
-| Windows portable | `tinodb-v2.0.0-beta.1-windows-x64.zip` | No install; run `tino servir` |
-| Debian / Ubuntu | `tinodb_2.0.0-beta.1_amd64.deb` or `_arm64.deb` | With a systemd service |
-| Red Hat / Fedora / Rocky / SUSE | `tinodb-2.0.0-beta.1-1.x86_64.rpm` or `.aarch64.rpm` | With a systemd service |
-| Linux portable | `tinodb-v2.0.0-beta.1-linux-x64.tar.gz` or `-linux-arm64.tar.gz` | No install |
-| macOS | `tinodb-v2.0.0-beta.1-macos-arm64.tar.gz` or `-macos-x64.tar.gz` | Portable only, no service, not officially supported |
+| **Windows 10/11 and Server (64-bit)** | `tinodb-v2.0.0-beta.2-windows-x64-instalador.exe` | Recommended: installs as a service |
+| Windows portable | `tinodb-v2.0.0-beta.2-windows-x64.zip` | No install; run `tino servir` |
+| Debian / Ubuntu | `tinodb_2.0.0-beta.2_amd64.deb` or `_arm64.deb` | With a systemd service |
+| Red Hat / Fedora / Rocky / SUSE | `tinodb-2.0.0-beta.2-1.x86_64.rpm` or `.aarch64.rpm` | With a systemd service |
+| Linux portable | `tinodb-v2.0.0-beta.2-linux-x64.tar.gz` or `-linux-arm64.tar.gz` | No install |
+| macOS | `tinodb-v2.0.0-beta.2-macos-arm64.tar.gz` or `-macos-x64.tar.gz` | Portable only, no service, not officially supported |
 
 To check the downloaded file on Windows:
 
 ```powershell
-Get-FileHash .\tinodb-v2.0.0-beta.1-windows-x64-instalador.exe -Algorithm SHA256
+Get-FileHash .\tinodb-v2.0.0-beta.2-windows-x64-instalador.exe -Algorithm SHA256
 ```
 
 Compare the result with the matching line in `SHA256SUMS.txt`.
 
 ## Windows: installer
 
-1. Run `tinodb-v2.0.0-beta.1-windows-x64-instalador.exe`.
+1. Run `tinodb-v2.0.0-beta.2-windows-x64-instalador.exe`.
 2. The executable is not digitally signed yet, so Windows shows **"Windows protected your PC"**. Click **More info → Run anyway**.
 3. Accept the administrator prompt.
 4. Tick **Install as a service** (TinoDB starts with Windows and restarts itself if it crashes) and, to use the terminal from any folder, **Add to PATH**.
@@ -273,8 +273,8 @@ Data goes to `%LOCALAPPDATA%\TinoDB` (or the folder in the `TINO_DADOS` variable
 ## Linux: package
 
 ```bash
-sudo apt install ./tinodb_2.0.0-beta.1_amd64.deb        # Debian, Ubuntu
-sudo dnf install ./tinodb-2.0.0-beta.1-1.x86_64.rpm     # Red Hat, Fedora, Rocky
+sudo apt install ./tinodb_2.0.0-beta.2_amd64.deb        # Debian, Ubuntu
+sudo dnf install ./tinodb-2.0.0-beta.2-1.x86_64.rpm     # Red Hat, Fedora, Rocky
 systemctl status tinodb
 ```
 
@@ -283,8 +283,8 @@ The package installs the executable at `/usr/bin/tino`, the `tinodb` service (al
 ## Linux and macOS: portable
 
 ```bash
-tar -xzf tinodb-v2.0.0-beta.1-linux-x64.tar.gz
-cd tinodb-v2.0.0-beta.1-linux-x64
+tar -xzf tinodb-v2.0.0-beta.2-linux-x64.tar.gz
+cd tinodb-v2.0.0-beta.2-linux-x64
 ./tino servir
 ```
 
