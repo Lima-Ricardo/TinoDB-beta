@@ -11,6 +11,9 @@ com interface web, sem pipeline de ETL no meio.
 Esta é a **beta pública da versão 2.0**. Ela é gratuita e existe para você
 testar e **nos contar o que encontrar** nas [Issues](https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose).
 
+📘 **Site e manual completo (português e inglês):** https://lima-ricardo.github.io/TinoDB-beta/
+— guias por perfil (usuário, analista, desenvolvedor, engenheiro de dados e DBA), todos os comandos com sintaxe e exemplos.
+
 ## Baixar
 
 Os downloads ficam na página
@@ -54,6 +57,7 @@ Aplicativos) remove o programa e o serviço e mantém os dados.
 
 ## Primeiros passos
 
+- **[Manual completo no site](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/introducao.html)** ([English](https://lima-ricardo.github.io/TinoDB-beta/docs/en/introducao.html)): o guia com tudo, por perfil, com telas e exemplos.
 - **[Comece aqui](docs/COMECE-AQUI.md)**: do JSON à estrela em 5 minutos.
 - Guias: [analista](docs/GUIA-ANALISTA.md) (Excel, Power BI) ·
   [DBA](docs/GUIA-DBA.md) (instalar, proteger, backup) ·
