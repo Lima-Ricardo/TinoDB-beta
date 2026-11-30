@@ -9,7 +9,7 @@
 <meta property="og:description" content="A database that takes JSON and serves Kimball facts and dimensions ready for SQL and Power BI. Free public beta for Windows, Linux and macOS.">
 <meta property="og:image" content="../assets/img/logo.png">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/css/site.css?v=608ff02364">
+<link rel="stylesheet" href="../assets/css/site.css?v=541fa77bfc">
 </head>
 <body class="page-landing">
 
@@ -59,17 +59,27 @@
   <div class="grid c4"><div class="card"><div class="ico">1</div><h3>JSON → star schema</h3><p>EXPLORE profiles the JSON; PARSE DIM and PARSE FACT become permanent rules.</p></div><div class="card"><div class="ico">2</div><h3>Power BI ready</h3><p>Native PostgreSQL connector, automatic keys and relationships, and TMDL model export with DAX measures.</p></div><div class="card"><div class="ico">3</div><h3>Safe writes</h3><p>Idempotency, validation, quarantine, fsync before replying and atomic writes with the rules.</p></div><div class="card"><div class="ico">4</div><h3>Full SQL</h3><p>Cross-catalog JOINs, measures, automatic calendar, full-text search, AS OF and DEDUPE.</p></div><div class="card"><div class="ico">5</div><h3>Web console</h3><p>Tabbed editor, visual flow builder, charts, dashboards and CSV/Excel import.</p></div><div class="card"><div class="ico">6</div><h3>HTTP API</h3><p>Scoped, expiring keys to write and query over HTTP.</p></div><div class="card"><div class="ico">7</div><h3>Security</h3><p>Users, roles, MFA, row-level security, masked sensitive columns and auditing.</p></div><div class="card"><div class="ico">8</div><h3>Operations</h3><p>Encrypted online backups, recycle bin with UNDROP, VACUUM, OPTIMIZE and a DBA dashboard.</p></div></div>
 </section>
 
-<section class="section alt" id="perfis"><div class="wrap">
+<section class="section alt" id="graficos"><div class="wrap">
+  <span class="kicker">Your choice</span><h2>Native charts or your own BI tool</h2><p class="intro">TinoDB imposes nothing. It ships <strong>native dashboards</strong> (KPIs, charts, tables, pages, theme and TV mode) with nothing to install and no license. If your company already uses Power BI, Excel or another tool, just connect it. Both paths read the same data, with the same measures and permissions.</p>
+  <div class="viz">
+    <div class="viz-cards"><div class="card"><div class="ico">1</div><h3>Native</h3><p>One-click charts on any result, a Board with pinned charts and full dashboards inside the database itself.</p></div><div class="card"><div class="ico">2</div><h3>Your tool</h3><p>Power BI through the PostgreSQL connector, with the star schema and measures ready (TMDL); Excel and any Postgres client.</p></div><div class="card"><div class="ico">3</div><h3>Both</h3><p>Operations watch the native dashboard on a TV; management uses Power BI. Same model, same business rules.</p></div>
+      <p class="viz-links"><a class="btn btn-primary" href="../docs/en/graficos-visao-geral.html">Charts and dashboards guide</a> <a class="btn btn-line" href="../docs/en/graficos-exemplo-laboratorio.html">See the lab example</a></p>
+    </div>
+    <a class="viz-shot" href="../docs/en/graficos-exemplo-laboratorio.html"><img src="../assets/img/pt/lab-visao-geral.jpg" alt="Native TinoDB dashboard with fictitious lab data" loading="lazy"></a>
+  </div>
+</div></section>
+
+<section class="section" id="perfis"><div class="wrap">
   <span class="kicker">For every role</span><h2>Docs written for the people who use it</h2><p class="intro">The documentation is organized by role, like Microsoft Learn. Start with yours.</p>
   <div class="grid c3"><a class="card persona" href="../docs/en/usuario-primeiros-passos.html"><span class="who">General user</span><h3>Never used a database?</h3><ul><li>Step-by-step installation</li><li>Import a spreadsheet</li><li>Query without writing SQL</li></ul><span class="more">Open the guide →</span></a><a class="card persona" href="../docs/en/analista-sql.html"><span class="who">Data analyst</span><h3>Get to the numbers</h3><ul><li>SQL, measures and calendar</li><li>Power BI and Excel</li><li>Flow builder</li></ul><span class="more">Open the guide →</span></a><a class="card persona" href="../docs/en/dev-conexao.html"><span class="who">Developer</span><h3>Integrate systems</h3><ul><li>Connect with Postgres drivers</li><li>HTTP API with keys</li><li>Write, change and sync data</li></ul><span class="more">Open the guide →</span></a><a class="card persona" href="../docs/en/eng-explore-parse.html"><span class="who">Data engineer</span><h3>Model and load</h3><ul><li>From JSON to star schema</li><li>Quality rules</li><li>COPY, events and tuning</li></ul><span class="more">Open the guide →</span></a><a class="card persona" href="../docs/en/dba-servico-config.html"><span class="who">DBA</span><h3>Install, secure and maintain</h3><ul><li>Service, network and TLS</li><li>Users and security</li><li>Backup and monitoring</li></ul><span class="more">Open the guide →</span></a></div>
 </div></section>
 
-<section class="section" id="numeros">
+<section class="section alt" id="numeros"><div class="wrap">
   <span class="kicker">Measured numbers</span><h2>Fast enough for everyday work</h2><p class="intro">Measured on a 16-core machine with an SSD (Windows 11). Details are in the docs.</p>
   <div class="numbers"><div><b>~11k</b><span>orders/s written through the API, with facts and dimensions generated</span></div><div><b>2.3 ms</b><span>to write a single order</span></div><div><b>~1 s</b><span>star query over 10 million rows</span></div><div><b>−42%</b><span>write-engine disk with 2.0's ZSTD compression</span></div></div>
-</section>
+</div></section>
 
-<section class="section alt" id="download"><div class="wrap">
+<section class="section" id="download"><div class="wrap">
   <span class="kicker">Download</span><h2>Download the 2.0 beta</h2><p class="intro">Free to try and use, on as many computers as you like. TinoDB runs on your own computer or server and sends data to no one.</p>
   <div class="dl">
     <div class="dl-main">
@@ -93,6 +103,6 @@
   <p style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Open an issue</a> <a class="btn" href="../docs/en/limitacoes.html">Known limitations</a></p>
 </section>
 <footer class="footer"><div class="foot-inner"><div>© TinoDB · public beta v2.0.0-beta.1 · free software for testing, closed source, no warranty.</div><div class="cols"><a href="../docs/en/introducao.html">Docs</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Security</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
-<script src="../assets/js/site.js?v=608ff02364"></script>
+<script src="../assets/js/site.js?v=541fa77bfc"></script>
 </body>
 </html>

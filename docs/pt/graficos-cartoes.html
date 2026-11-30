@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartões, medidas e filtros · Manual do TinoDB</title>
+<meta name="description" content="Dois modos de calcular um cartão: SQL pronto (com as medidas do banco) ou medidas por contexto, montadas no próprio dashboard; mais filtros de visual e de página.">
+<meta property="og:title" content="Cartões, medidas e filtros · Manual do TinoDB">
+<meta property="og:description" content="Dois modos de calcular um cartão: SQL pronto (com as medidas do banco) ou medidas por contexto, montadas no próprio dashboard; mais filtros de visual e de página.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=541fa77bfc">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../index.html#proposta" class="">Proposta</a>
+      <a href="../../index.html#download" class="">Download</a>
+      <a href="../../docs/pt/introducao.html" class="on">Manual</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../en/graficos-cartoes.html" class="lang" hreflang="en">English</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Baixar a beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Manual">
+    <div class="search"><input type="search" id="busca" placeholder="Procurar no manual" autocomplete="off" aria-label="Procurar no manual"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Índice do manual <span>· Cartões, medidas e filtros</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Começar</summary><ul><li><a href="introducao.html">O que é o TinoDB</a></li><li><a href="conceitos.html">Conceitos essenciais</a></li><li><a href="voce-escolhe.html">Você escolhe: um banco que não impõe</a></li><li><a href="instalacao.html">Instalar e atualizar</a></li><li><a href="inicio-rapido.html">Do JSON à estrela em 10 minutos</a></li></ul></details><details class="navgroup"><summary>Usuário geral</summary><ul><li><a href="usuario-primeiros-passos.html">Primeiros passos (para quem nunca usou um banco)</a></li><li><a href="usuario-interface.html">Conhecendo a interface</a></li><li><a href="usuario-importar.html">Importar uma planilha ou arquivo</a></li><li><a href="usuario-consultar-sem-sql.html">Consultar sem escrever SQL</a></li><li><a href="usuario-graficos-dashboards.html">Gráficos, painel e dashboards</a></li><li><a href="usuario-conta-ajuda.html">Minha conta, idioma e ajuda</a></li></ul></details><details class="navgroup" open><summary>Gráficos e dashboards</summary><ul><li><a href="graficos-visao-geral.html">Visualização nativa: visão geral</a></li><li><a href="graficos-rapido-painel.html">Gráfico rápido e Painel</a></li><li><a href="graficos-dashboards.html">Dashboards passo a passo</a></li><li><a href="graficos-cartoes.html" class="on" aria-current="page">Cartões, medidas e filtros</a></li><li><a href="graficos-aparencia.html">Aparência, páginas, layout e modo TV</a></li><li><a href="graficos-exemplo-laboratorio.html">Exemplo completo: laboratório de análises</a></li><li><a href="graficos-boas-praticas.html">Boas práticas e escolha do gráfico</a></li><li><a href="graficos-ferramentas-externas.html">Nativo ou ferramenta externa?</a></li></ul></details><details class="navgroup"><summary>Analista de dados</summary><ul><li><a href="analista-sql.html">Consultas SQL</a></li><li><a href="analista-busca-texto.html">Texto: ordem, acentos e busca</a></li><li><a href="analista-passado-duplicatas.html">Consultar o passado e tirar duplicatas</a></li><li><a href="analista-medidas-calendario.html">Medidas e calendário automático</a></li><li><a href="analista-views.html">Views e views materializadas</a></li><li><a href="analista-construtor-fluxo.html">Construtor visual em fluxo</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel e outras ferramentas</a></li></ul></details><details class="navgroup"><summary>Desenvolvedor</summary><ul><li><a href="dev-conexao.html">Conectar pelo protocolo Postgres</a></li><li><a href="dev-gravar.html">Gravar dados (INSERT)</a></li><li><a href="dev-api-http.html">API HTTP</a></li><li><a href="dev-alterar.html">Alterar, apagar e sincronizar dados</a></li><li><a href="dev-funcoes-gatilhos.html">Variáveis, funções e gatilhos</a></li><li><a href="dev-erros-transacoes.html">Erros, transações e cancelamento</a></li></ul></details><details class="navgroup"><summary>Engenheiro de dados</summary><ul><li><a href="eng-organizacao.html">Catálogos e seções</a></li><li><a href="eng-tabelas.html">Tabelas, tipos e regras de qualidade</a></li><li><a href="eng-explore-parse.html">Do JSON à estrela: EXPLORE e PARSE</a></li><li><a href="eng-eventos.html">Eventos de negócio: EMIT, BALANCE e CANCEL</a></li><li><a href="eng-copy.html">Importar e exportar arquivos (COPY)</a></li><li><a href="eng-alter.html">Mudar estrutura e regras (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Banco como código e otimização</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Serviço e configuração</a></li><li><a href="dba-rede-tls.html">Rede e TLS</a></li><li><a href="dba-usuarios-seguranca.html">Usuários, papéis e segurança</a></li><li><a href="dba-backup.html">Backup, restauração e cópia</a></li><li><a href="dba-manutencao.html">Lixeira e manutenção</a></li><li><a href="dba-monitoramento.html">Monitoramento e diagnóstico</a></li><li><a href="dba-atualizacao-problemas.html">Atualizar e resolver problemas</a></li></ul></details><details class="navgroup"><summary>Referência</summary><ul><li><a href="referencia-comandos.html">Todos os comandos (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuração e variáveis</a></li><li><a href="referencia-sys.html">Catálogo sys e tabelas do sistema</a></li><li><a href="limitacoes.html">Limitações da beta</a></li><li><a href="glossario.html">Glossário</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../index.html">Início</a> / <a href="introducao.html">Manual</a> / <span>Gráficos e dashboards</span></nav>
+    <div class="betanote">Você está lendo o manual da <strong>beta pública 2.0</strong>. Comandos e telas podem mudar até a versão final.</div>
+    <article>
+      <h1>Cartões, medidas e filtros</h1>
+      <p class="lead">Dois modos de calcular um cartão: SQL pronto (com as medidas do banco) ou medidas por contexto, montadas no próprio dashboard; mais filtros de visual e de página.</p>
+      <h2 id="modo-1-consulta-sql-pronta"><a class="anchor" href="#modo-1-consulta-sql-pronta" aria-hidden="true">#</a>Modo 1: consulta SQL pronta</h2>
+<p>É o modo padrão: o cartão mostra o resultado do <code>SELECT</code> que você escreveu. A melhor dupla é <strong>SQL + medidas do banco</strong> (<code>CREATE MEASURE</code>): a conta fica guardada uma vez só, e cada cartão só escolhe por onde agrupar.</p>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="c">-- As medidas são criadas uma vez (veja &quot;Medidas e calendário automático&quot;)</span>
+<span class="k">CREATE</span> <span class="k">MEASURE</span> lab.fatos.faturamento  = <span class="k">SUM</span>(valor)
+<span class="k">CREATE</span> <span class="k">MEASURE</span> lab.fatos.atendimentos = <span class="k">COUNT</span>(<span class="k">DISTINCT</span> atendimento_id)
+<span class="k">CREATE</span> <span class="k">MEASURE</span> lab.fatos.ticket_medio = faturamento / atendimentos
+<span class="k">CREATE</span> <span class="k">MEASURE</span> lab.fatos.pct_no_prazo = <span class="k">PERCENT</span>(<span class="k">SUM</span>(no_prazo), <span class="k">COUNT</span>(*))
+
+<span class="c">-- Indicador</span>
+<span class="k">SELECT</span> ticket_medio <span class="k">FROM</span> lab.fatos.exames f
+
+<span class="c">-- Gráfico (o GROUP BY é automático)</span>
+<span class="k">SELECT</span> u.unidade, faturamento
+<span class="k">FROM</span> lab.fatos.exames f <span class="k">JOIN</span> lab.cadastro.unidades u <span class="k">ON</span> f.unidade_id = u.unidade_id
+<span class="k">ORDER</span> <span class="k">BY</span> faturamento DESC</code></pre></div>
+<p>Mais sobre medidas: <a href="analista-medidas-calendario.html">Medidas e calendário automático</a>.</p>
+<div class="callout importante"><p class="callout-title">Importante</p><p>O formato <strong>Percentual</strong> espera frações: <code>0,25</code> aparece como <code>25%</code>. Se a sua medida já devolve de 0 a 100 (como <code>PERCENT(...)</code>), divida por 100 no SQL: <code>SELECT pct_no_prazo / 100 AS valor FROM …</code>. Ou use o formato <strong>Número</strong> com 1 casa.</p></div>
+<h3 id="varias-series-no-mesmo-grafico"><a class="anchor" href="#varias-series-no-mesmo-grafico" aria-hidden="true">#</a>Várias séries no mesmo gráfico</h3>
+<p>Cada coluna numérica do resultado pode ser uma série. Para comparar grupos, transforme-os em colunas:</p>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">SELECT</span> c.mes_ano <span class="k">AS</span> mes,
+       <span class="n">100.0</span> * <span class="k">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> f.unidade_id = <span class="s">&#x27;U04&#x27;</span> <span class="k">THEN</span> f.no_prazo <span class="k">END</span>)
+             / <span class="k">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> f.unidade_id = <span class="s">&#x27;U04&#x27;</span> <span class="k">THEN</span> <span class="n">1</span> <span class="k">END</span>) <span class="k">AS</span> campinas,
+       <span class="n">100.0</span> * <span class="k">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> f.unidade_id &lt;&gt; <span class="s">&#x27;U04&#x27;</span> <span class="k">THEN</span> f.no_prazo <span class="k">END</span>)
+             / <span class="k">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> f.unidade_id &lt;&gt; <span class="s">&#x27;U04&#x27;</span> <span class="k">THEN</span> <span class="n">1</span> <span class="k">END</span>) <span class="k">AS</span> demais_unidades
+<span class="k">FROM</span> lab.fatos.exames f <span class="k">JOIN</span> lab.calendario.datas c <span class="k">ON</span> f.data = c.data
+<span class="k">GROUP</span> <span class="k">BY</span> c.mes_ano <span class="k">ORDER</span> <span class="k">BY</span> c.mes_ano</code></pre></div>
+<h2 id="modo-2-medidas-por-contexto"><a class="anchor" href="#modo-2-medidas-por-contexto" aria-hidden="true">#</a>Modo 2: medidas por contexto</h2>
+<p>Para quem prefere montar sem escrever o <code>GROUP BY</code>: o dashboard guarda <strong>medidas reutilizáveis</strong> e cada cartão escolhe os campos.</p>
+<ol><li>Em <strong>Medidas reutilizáveis</strong>, clique em <strong>+ Medida</strong> e defina nome, <strong>cálculo</strong> e coluna.</li><li>No cartão, troque <strong>Modo de cálculo</strong> para <strong>Medidas por contexto</strong>.</li><li>Em <strong>SELECT de origem</strong>, escreva as linhas <em>antes</em> da agregação (ex.: <code>SELECT u.regiao, f.valor, f.atendimento_id FROM …</code>).</li><li>Em <strong>Campos do contexto</strong>, informe o eixo (ex.: <code>regiao</code>) e marque as medidas.</li><li><strong>Ver SQL gerado</strong> mostra a consulta que o TinoDB vai rodar.</li></ol>
+<div class="table-wrap"><table><thead><tr><th>Cálculo</th><th>SQL gerado</th></tr></thead><tbody><tr><td>Soma, Média, Mínimo, Máximo</td><td><code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> da coluna</td></tr><tr><td>Contagem de registros</td><td><code>COUNT(*)</code></td></tr><tr><td>Contagem distinta</td><td><code>COUNT(DISTINCT coluna)</code></td></tr><tr><td>Razão</td><td>Soma de uma coluna ÷ soma do denominador (zero no denominador devolve vazio)</td></tr></tbody></table></div>
+<p>Regras do modo contexto:</p>
+<ul><li><strong>Indicador</strong>: deixe os campos vazios e escolha uma medida.</li><li><strong>Gráfico</strong>: exatamente um campo no eixo. Tipos: <em>Barras comparativas</em>, <em>Linhas</em> ou <em>Pizza (primeira medida)</em>.</li><li><strong>Tabela</strong>: vários campos; cada combinação vira uma linha, com <strong>total</strong> recalculado (inclusive médias e razões).</li><li>Até 40 medidas por dashboard.</li></ul>
+<div class="callout nota"><p class="callout-title">SQL pronto ou contexto?</p><p>Medidas criadas no banco (<code>CREATE MEASURE</code>) valem em todo lugar: SQL, dashboards, Power BI (viram DAX). As medidas por contexto vivem só naquele dashboard. Para regras de negócio oficiais, prefira as do banco.</p></div>
+<h2 id="filtros"><a class="anchor" href="#filtros" aria-hidden="true">#</a>Filtros</h2>
+<div class="table-wrap"><table><thead><tr><th>Filtro</th><th>Onde</th><th>Como funciona</th></tr></thead><tbody><tr><td><strong>Do visual</strong></td><td>No cartão em modo contexto: <em>Filtro do visual: coluna</em> e <em>valor</em></td><td>Igualdade fixa (ex.: <code>regiao</code> = <code>Capital</code>)</td></tr><tr><td><strong>Da página</strong></td><td>No topo da página, ao ver o dashboard: <strong>Filtro desta página</strong>, <strong>Igual a</strong>, <strong>Aplicar filtro</strong></td><td>Vale para todos os cartões em modo contexto da página; <strong>Limpar</strong> remove</td></tr><tr><td><strong>No SQL</strong></td><td><code>WHERE</code> na consulta do cartão</td><td>O jeito mais flexível (faixas, <code>IN</code>, datas)</td></tr></tbody></table></div>
+    </article>
+    <nav class="prevnext"><a class="prev" href="graficos-dashboards.html"><small>Anterior</small>Dashboards passo a passo</a><a class="next" href="graficos-aparencia.html"><small>Próximo</small>Aparência, páginas, layout e modo TV</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Encontrou um erro nesta página? Abra uma issue</a></p>
+  </main>
+  <aside class="toc" aria-label="Nesta página"><p>Nesta página</p><ul><li class="l2"><a href="#modo-1-consulta-sql-pronta">Modo 1: consulta SQL pronta</a></li><li class="l3"><a href="#varias-series-no-mesmo-grafico">Várias séries no mesmo gráfico</a></li><li class="l2"><a href="#modo-2-medidas-por-contexto">Modo 2: medidas por contexto</a></li><li class="l2"><a href="#filtros">Filtros</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · beta pública v2.0.0-beta.1 · software gratuito para testes, código fechado, sem garantia.</div><div class="cols"><a href="../../docs/pt/introducao.html">Manual</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Segurança</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "Nada encontrado";</script>
+<script src="../../assets/js/site.js?v=541fa77bfc"></script>
+</body>
+</html>

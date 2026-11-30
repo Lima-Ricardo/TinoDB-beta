@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gráfico rápido e Painel · Manual do TinoDB</title>
+<meta name="description" content="Transforme qualquer resultado em gráfico com um clique e fixe os que importam na aba Painel, que roda as consultas de novo sozinha.">
+<meta property="og:title" content="Gráfico rápido e Painel · Manual do TinoDB">
+<meta property="og:description" content="Transforme qualquer resultado em gráfico com um clique e fixe os que importam na aba Painel, que roda as consultas de novo sozinha.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=541fa77bfc">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../index.html#proposta" class="">Proposta</a>
+      <a href="../../index.html#download" class="">Download</a>
+      <a href="../../docs/pt/introducao.html" class="on">Manual</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../en/graficos-rapido-painel.html" class="lang" hreflang="en">English</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Baixar a beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Manual">
+    <div class="search"><input type="search" id="busca" placeholder="Procurar no manual" autocomplete="off" aria-label="Procurar no manual"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Índice do manual <span>· Gráfico rápido e Painel</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Começar</summary><ul><li><a href="introducao.html">O que é o TinoDB</a></li><li><a href="conceitos.html">Conceitos essenciais</a></li><li><a href="voce-escolhe.html">Você escolhe: um banco que não impõe</a></li><li><a href="instalacao.html">Instalar e atualizar</a></li><li><a href="inicio-rapido.html">Do JSON à estrela em 10 minutos</a></li></ul></details><details class="navgroup"><summary>Usuário geral</summary><ul><li><a href="usuario-primeiros-passos.html">Primeiros passos (para quem nunca usou um banco)</a></li><li><a href="usuario-interface.html">Conhecendo a interface</a></li><li><a href="usuario-importar.html">Importar uma planilha ou arquivo</a></li><li><a href="usuario-consultar-sem-sql.html">Consultar sem escrever SQL</a></li><li><a href="usuario-graficos-dashboards.html">Gráficos, painel e dashboards</a></li><li><a href="usuario-conta-ajuda.html">Minha conta, idioma e ajuda</a></li></ul></details><details class="navgroup" open><summary>Gráficos e dashboards</summary><ul><li><a href="graficos-visao-geral.html">Visualização nativa: visão geral</a></li><li><a href="graficos-rapido-painel.html" class="on" aria-current="page">Gráfico rápido e Painel</a></li><li><a href="graficos-dashboards.html">Dashboards passo a passo</a></li><li><a href="graficos-cartoes.html">Cartões, medidas e filtros</a></li><li><a href="graficos-aparencia.html">Aparência, páginas, layout e modo TV</a></li><li><a href="graficos-exemplo-laboratorio.html">Exemplo completo: laboratório de análises</a></li><li><a href="graficos-boas-praticas.html">Boas práticas e escolha do gráfico</a></li><li><a href="graficos-ferramentas-externas.html">Nativo ou ferramenta externa?</a></li></ul></details><details class="navgroup"><summary>Analista de dados</summary><ul><li><a href="analista-sql.html">Consultas SQL</a></li><li><a href="analista-busca-texto.html">Texto: ordem, acentos e busca</a></li><li><a href="analista-passado-duplicatas.html">Consultar o passado e tirar duplicatas</a></li><li><a href="analista-medidas-calendario.html">Medidas e calendário automático</a></li><li><a href="analista-views.html">Views e views materializadas</a></li><li><a href="analista-construtor-fluxo.html">Construtor visual em fluxo</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel e outras ferramentas</a></li></ul></details><details class="navgroup"><summary>Desenvolvedor</summary><ul><li><a href="dev-conexao.html">Conectar pelo protocolo Postgres</a></li><li><a href="dev-gravar.html">Gravar dados (INSERT)</a></li><li><a href="dev-api-http.html">API HTTP</a></li><li><a href="dev-alterar.html">Alterar, apagar e sincronizar dados</a></li><li><a href="dev-funcoes-gatilhos.html">Variáveis, funções e gatilhos</a></li><li><a href="dev-erros-transacoes.html">Erros, transações e cancelamento</a></li></ul></details><details class="navgroup"><summary>Engenheiro de dados</summary><ul><li><a href="eng-organizacao.html">Catálogos e seções</a></li><li><a href="eng-tabelas.html">Tabelas, tipos e regras de qualidade</a></li><li><a href="eng-explore-parse.html">Do JSON à estrela: EXPLORE e PARSE</a></li><li><a href="eng-eventos.html">Eventos de negócio: EMIT, BALANCE e CANCEL</a></li><li><a href="eng-copy.html">Importar e exportar arquivos (COPY)</a></li><li><a href="eng-alter.html">Mudar estrutura e regras (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Banco como código e otimização</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Serviço e configuração</a></li><li><a href="dba-rede-tls.html">Rede e TLS</a></li><li><a href="dba-usuarios-seguranca.html">Usuários, papéis e segurança</a></li><li><a href="dba-backup.html">Backup, restauração e cópia</a></li><li><a href="dba-manutencao.html">Lixeira e manutenção</a></li><li><a href="dba-monitoramento.html">Monitoramento e diagnóstico</a></li><li><a href="dba-atualizacao-problemas.html">Atualizar e resolver problemas</a></li></ul></details><details class="navgroup"><summary>Referência</summary><ul><li><a href="referencia-comandos.html">Todos os comandos (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuração e variáveis</a></li><li><a href="referencia-sys.html">Catálogo sys e tabelas do sistema</a></li><li><a href="limitacoes.html">Limitações da beta</a></li><li><a href="glossario.html">Glossário</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../index.html">Início</a> / <a href="introducao.html">Manual</a> / <span>Gráficos e dashboards</span></nav>
+    <div class="betanote">Você está lendo o manual da <strong>beta pública 2.0</strong>. Comandos e telas podem mudar até a versão final.</div>
+    <article>
+      <h1>Gráfico rápido e Painel</h1>
+      <p class="lead">Transforme qualquer resultado em gráfico com um clique e fixe os que importam na aba Painel, que roda as consultas de novo sozinha.</p>
+      <h2 id="grafico-rapido"><a class="anchor" href="#grafico-rapido" aria-hidden="true">#</a>Gráfico rápido</h2>
+<ol><li>Na aba <strong>Consultas</strong>, escreva um <code>SELECT</code> e aperte <strong>Ctrl+Enter</strong>.</li><li>No resultado, clique em <strong>Gráfico</strong> (ao lado de <strong>Tabela</strong>).</li><li>Escolha <strong>Barras</strong>, <strong>Linhas</strong> ou <strong>Pizza</strong>, a coluna do <strong>Eixo</strong> e os <strong>Valores</strong> (clique para ligar ou desligar cada série).</li></ol>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="c">-- Atendimentos por mês, usando o calendário automático e uma medida</span>
+<span class="k">SELECT</span> c.mes_ano <span class="k">AS</span> mes, atendimentos
+<span class="k">FROM</span> lab.fatos.exames f
+<span class="k">JOIN</span> lab.calendario.datas c <span class="k">ON</span> f.data = c.data
+<span class="k">ORDER</span> <span class="k">BY</span> c.mes_ano</code></pre></div>
+<figure><a href="../../assets/img/pt/lab-grafico-rapido.jpg" target="_blank" rel="noopener"><img src="../../assets/img/pt/lab-grafico-rapido.jpg" alt="Resultado da consulta como gráfico de barras" loading="lazy"></a><figcaption>Resultado da consulta como gráfico de barras</figcaption></figure>
+<div class="callout dica"><p class="callout-title">Dica</p><p>O TinoDB sugere o gráfico sozinho: se houver uma coluna de <strong>data</strong>, ele propõe <strong>linhas</strong>; se o eixo for texto, <strong>barras</strong>. Você pode trocar a qualquer momento.</p></div>
+<h3 id="como-os-dados-viram-grafico"><a class="anchor" href="#como-os-dados-viram-grafico" aria-hidden="true">#</a>Como os dados viram gráfico</h3>
+<div class="table-wrap"><table><thead><tr><th>Regra</th><th>Exemplo</th></tr></thead><tbody><tr><td>A primeira coluna de texto ou data costuma ser o <strong>eixo</strong></td><td><code>mes</code>, <code>unidade</code>, <code>setor</code></td></tr><tr><td>Colunas numéricas viram <strong>valores</strong> (até 3 sugeridos)</td><td><code>faturamento</code>, <code>atendimentos</code></td></tr><tr><td>Valores repetidos no eixo são <strong>somados</strong></td><td>Duas linhas <code>2026-03</code> viram uma barra só</td></tr><tr><td>Em linhas com eixo de data, os pontos ficam em <strong>ordem de data</strong></td><td></td></tr><tr><td>Na pizza, só a <strong>primeira</strong> série é usada</td><td></td></tr></tbody></table></div>
+<p>Para controlar a ordem das barras, use <code>ORDER BY</code> no SQL: o gráfico respeita a ordem do resultado.</p>
+<h2 id="painel"><a class="anchor" href="#painel" aria-hidden="true">#</a>Painel</h2>
+<p>O <strong>Painel</strong> é um mural com os gráficos que você fixou. É o jeito mais rápido de acompanhar poucos números.</p>
+<ol><li>Com o gráfico na tela, clique em <strong>Fixar no painel</strong>.</li><li>Dê um nome (ex.: <em>Atendimentos por mês</em>) e clique em <strong>Salvar</strong>.</li><li>Abra a aba <strong>Painel</strong>.</li></ol>
+<figure><a href="../../assets/img/pt/lab-painel.jpg" target="_blank" rel="noopener"><img src="../../assets/img/pt/lab-painel.jpg" alt="Painel com quatro gráficos fixados" loading="lazy"></a><figcaption>Painel com quatro gráficos fixados</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>No Painel</th><th>Como</th></tr></thead><tbody><tr><td>Atualizar</td><td>Ao abrir a aba, ou em <strong>Atualização</strong>: <em>Manual</em>, <em>30 minutos</em>, <em>1 hora</em> ou <em>2 horas</em></td></tr><tr><td>Abrir a consulta de um gráfico</td><td>Botão <strong>Abrir …</strong> com o nome dele</td></tr><tr><td>Tirar do painel</td><td>Botão <strong>×</strong> ao lado; a consulta continua em <strong>Salvas</strong></td></tr><tr><td>Tela cheia</td><td><strong>Modo apresentação / TV</strong></td></tr></tbody></table></div>
+<p>O gráfico fixado é uma <strong>consulta salva</strong> com o gráfico junto. Por isso ele aparece também em <strong>Consultas → Salvas</strong> e pode virar cartão de um dashboard (opção <strong>Usar consulta salva</strong>).</p>
+    </article>
+    <nav class="prevnext"><a class="prev" href="graficos-visao-geral.html"><small>Anterior</small>Visualização nativa: visão geral</a><a class="next" href="graficos-dashboards.html"><small>Próximo</small>Dashboards passo a passo</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Encontrou um erro nesta página? Abra uma issue</a></p>
+  </main>
+  <aside class="toc" aria-label="Nesta página"><p>Nesta página</p><ul><li class="l2"><a href="#grafico-rapido">Gráfico rápido</a></li><li class="l3"><a href="#como-os-dados-viram-grafico">Como os dados viram gráfico</a></li><li class="l2"><a href="#painel">Painel</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · beta pública v2.0.0-beta.1 · software gratuito para testes, código fechado, sem garantia.</div><div class="cols"><a href="../../docs/pt/introducao.html">Manual</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Segurança</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "Nada encontrado";</script>
+<script src="../../assets/js/site.js?v=541fa77bfc"></script>
+</body>
+</html>

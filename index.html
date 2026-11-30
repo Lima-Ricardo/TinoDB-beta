@@ -9,7 +9,7 @@
 <meta property="og:description" content="Banco de dados que recebe JSON e entrega fatos e dimensões (Kimball) prontos para SQL e Power BI. Beta pública gratuita para Windows, Linux e macOS.">
 <meta property="og:image" content="assets/img/logo.png">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=608ff02364">
+<link rel="stylesheet" href="assets/css/site.css?v=541fa77bfc">
 </head>
 <body class="page-landing">
 
@@ -59,17 +59,27 @@
   <div class="grid c4"><div class="card"><div class="ico">1</div><h3>JSON → estrela</h3><p>EXPLORE faz o raio-x do JSON; PARSE DIM e PARSE FACT viram regras permanentes.</p></div><div class="card"><div class="ico">2</div><h3>Pronto para o Power BI</h3><p>Conector PostgreSQL nativo, chaves e relacionamentos automáticos e exportação do modelo TMDL com medidas em DAX.</p></div><div class="card"><div class="ico">3</div><h3>Gravação segura</h3><p>Idempotência, validação, quarentena, fsync antes de responder e gravação atômica com as regras.</p></div><div class="card"><div class="ico">4</div><h3>SQL completo</h3><p>JOIN entre catálogos, medidas, calendário automático, busca textual, AS OF e DEDUPE.</p></div><div class="card"><div class="ico">5</div><h3>Interface web</h3><p>Editor com abas, construtor visual em fluxo, gráficos, dashboards e importação de CSV/Excel.</p></div><div class="card"><div class="ico">6</div><h3>API HTTP</h3><p>Chaves com escopo e validade para gravar e consultar por HTTP.</p></div><div class="card"><div class="ico">7</div><h3>Segurança</h3><p>Usuários, papéis, MFA, segurança por linha, colunas sensíveis mascaradas e auditoria.</p></div><div class="card"><div class="ico">8</div><h3>Operação</h3><p>Backup cifrado com o banco ligado, lixeira com UNDROP, VACUUM, OPTIMIZE e painel do DBA.</p></div></div>
 </section>
 
-<section class="section alt" id="perfis"><div class="wrap">
+<section class="section alt" id="graficos"><div class="wrap">
+  <span class="kicker">Você escolhe</span><h2>Gráficos nativos ou a sua ferramenta de BI</h2><p class="intro">O TinoDB não impõe nada. Ele traz <strong>dashboards nativos</strong> (indicadores, gráficos, tabelas, páginas, tema e modo TV), sem instalar nada e sem licença. Se a empresa já usa Power BI, Excel ou outra ferramenta, é só conectar. Os dois caminhos leem os mesmos dados, com as mesmas medidas e permissões.</p>
+  <div class="viz">
+    <div class="viz-cards"><div class="card"><div class="ico">1</div><h3>Nativo</h3><p>Gráfico em um clique no resultado, Painel com os gráficos fixados e dashboards completos dentro do próprio banco.</p></div><div class="card"><div class="ico">2</div><h3>Sua ferramenta</h3><p>Power BI pelo conector PostgreSQL, com a estrela e as medidas prontas (TMDL); Excel e qualquer cliente Postgres.</p></div><div class="card"><div class="ico">3</div><h3>As duas</h3><p>Operação olhando o dashboard nativo na TV; diretoria no Power BI. Mesmo modelo, mesma regra de negócio.</p></div>
+      <p class="viz-links"><a class="btn btn-primary" href="docs/pt/graficos-visao-geral.html">Guia de gráficos e dashboards</a> <a class="btn btn-line" href="docs/pt/graficos-exemplo-laboratorio.html">Ver o exemplo do laboratório</a></p>
+    </div>
+    <a class="viz-shot" href="docs/pt/graficos-exemplo-laboratorio.html"><img src="assets/img/pt/lab-visao-geral.jpg" alt="Dashboard nativo do TinoDB com dados fictícios de um laboratório" loading="lazy"></a>
+  </div>
+</div></section>
+
+<section class="section" id="perfis"><div class="wrap">
   <span class="kicker">Para cada perfil</span><h2>Um manual feito para quem vai usar</h2><p class="intro">O manual é organizado por perfil, como no Microsoft Learn. Comece pelo seu.</p>
   <div class="grid c3"><a class="card persona" href="docs/pt/usuario-primeiros-passos.html"><span class="who">Usuário geral</span><h3>Nunca usou um banco de dados?</h3><ul><li>Instalar passo a passo</li><li>Importar uma planilha</li><li>Consultar sem escrever SQL</li></ul><span class="more">Abrir o guia →</span></a><a class="card persona" href="docs/pt/analista-sql.html"><span class="who">Analista de dados</span><h3>Chegar aos números</h3><ul><li>SQL, medidas e calendário</li><li>Power BI e Excel</li><li>Construtor em fluxo</li></ul><span class="more">Abrir o guia →</span></a><a class="card persona" href="docs/pt/dev-conexao.html"><span class="who">Desenvolvedor</span><h3>Integrar sistemas</h3><ul><li>Conectar com drivers Postgres</li><li>API HTTP com chaves</li><li>Gravar, alterar e sincronizar</li></ul><span class="more">Abrir o guia →</span></a><a class="card persona" href="docs/pt/eng-explore-parse.html"><span class="who">Engenheiro de dados</span><h3>Modelar e carregar</h3><ul><li>Do JSON à estrela</li><li>Regras de qualidade</li><li>COPY, eventos e otimização</li></ul><span class="more">Abrir o guia →</span></a><a class="card persona" href="docs/pt/dba-servico-config.html"><span class="who">DBA</span><h3>Instalar, proteger e manter</h3><ul><li>Serviço, rede e TLS</li><li>Usuários e segurança</li><li>Backup e monitoramento</li></ul><span class="more">Abrir o guia →</span></a></div>
 </div></section>
 
-<section class="section" id="numeros">
+<section class="section alt" id="numeros"><div class="wrap">
   <span class="kicker">Números medidos</span><h2>Rápido o bastante para o dia a dia</h2><p class="intro">Medido numa máquina de 16 núcleos com SSD (Windows 11). Os detalhes estão no manual.</p>
   <div class="numbers"><div><b>~11 mil</b><span>pedidos/s gravados pela API, com fato e dimensões geradas</span></div><div><b>2,3 ms</b><span>para gravar um pedido sozinho</span></div><div><b>~1 s</b><span>estrela sobre 10 milhões de linhas</span></div><div><b>−42%</b><span>de disco no motor de gravação com o ZSTD da 2.0</span></div></div>
-</section>
+</div></section>
 
-<section class="section alt" id="download"><div class="wrap">
+<section class="section" id="download"><div class="wrap">
   <span class="kicker">Download</span><h2>Baixe a beta 2.0</h2><p class="intro">Gratuita para testar e usar, em quantos computadores quiser. O TinoDB roda no seu computador ou servidor e não envia dados para ninguém.</p>
   <div class="dl">
     <div class="dl-main">
@@ -93,6 +103,6 @@
   <p style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Abrir uma issue</a> <a class="btn" href="docs/pt/limitacoes.html">Limitações conhecidas</a></p>
 </section>
 <footer class="footer"><div class="foot-inner"><div>© TinoDB · beta pública v2.0.0-beta.1 · software gratuito para testes, código fechado, sem garantia.</div><div class="cols"><a href="docs/pt/introducao.html">Manual</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Segurança</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
-<script src="assets/js/site.js?v=608ff02364"></script>
+<script src="assets/js/site.js?v=541fa77bfc"></script>
 </body>
 </html>

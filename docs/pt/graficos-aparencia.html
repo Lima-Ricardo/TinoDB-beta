@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aparência, páginas, layout e modo TV · Manual do TinoDB</title>
+<meta name="description" content="Personalize cada cartão e o dashboard inteiro: formato, paleta, páginas, layout livre, tema, logo, fundo do Figma, navegação, agenda e modo apresentação.">
+<meta property="og:title" content="Aparência, páginas, layout e modo TV · Manual do TinoDB">
+<meta property="og:description" content="Personalize cada cartão e o dashboard inteiro: formato, paleta, páginas, layout livre, tema, logo, fundo do Figma, navegação, agenda e modo apresentação.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=541fa77bfc">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../index.html#proposta" class="">Proposta</a>
+      <a href="../../index.html#download" class="">Download</a>
+      <a href="../../docs/pt/introducao.html" class="on">Manual</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../en/graficos-aparencia.html" class="lang" hreflang="en">English</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Baixar a beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Manual">
+    <div class="search"><input type="search" id="busca" placeholder="Procurar no manual" autocomplete="off" aria-label="Procurar no manual"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Índice do manual <span>· Aparência, páginas, layout e modo TV</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Começar</summary><ul><li><a href="introducao.html">O que é o TinoDB</a></li><li><a href="conceitos.html">Conceitos essenciais</a></li><li><a href="voce-escolhe.html">Você escolhe: um banco que não impõe</a></li><li><a href="instalacao.html">Instalar e atualizar</a></li><li><a href="inicio-rapido.html">Do JSON à estrela em 10 minutos</a></li></ul></details><details class="navgroup"><summary>Usuário geral</summary><ul><li><a href="usuario-primeiros-passos.html">Primeiros passos (para quem nunca usou um banco)</a></li><li><a href="usuario-interface.html">Conhecendo a interface</a></li><li><a href="usuario-importar.html">Importar uma planilha ou arquivo</a></li><li><a href="usuario-consultar-sem-sql.html">Consultar sem escrever SQL</a></li><li><a href="usuario-graficos-dashboards.html">Gráficos, painel e dashboards</a></li><li><a href="usuario-conta-ajuda.html">Minha conta, idioma e ajuda</a></li></ul></details><details class="navgroup" open><summary>Gráficos e dashboards</summary><ul><li><a href="graficos-visao-geral.html">Visualização nativa: visão geral</a></li><li><a href="graficos-rapido-painel.html">Gráfico rápido e Painel</a></li><li><a href="graficos-dashboards.html">Dashboards passo a passo</a></li><li><a href="graficos-cartoes.html">Cartões, medidas e filtros</a></li><li><a href="graficos-aparencia.html" class="on" aria-current="page">Aparência, páginas, layout e modo TV</a></li><li><a href="graficos-exemplo-laboratorio.html">Exemplo completo: laboratório de análises</a></li><li><a href="graficos-boas-praticas.html">Boas práticas e escolha do gráfico</a></li><li><a href="graficos-ferramentas-externas.html">Nativo ou ferramenta externa?</a></li></ul></details><details class="navgroup"><summary>Analista de dados</summary><ul><li><a href="analista-sql.html">Consultas SQL</a></li><li><a href="analista-busca-texto.html">Texto: ordem, acentos e busca</a></li><li><a href="analista-passado-duplicatas.html">Consultar o passado e tirar duplicatas</a></li><li><a href="analista-medidas-calendario.html">Medidas e calendário automático</a></li><li><a href="analista-views.html">Views e views materializadas</a></li><li><a href="analista-construtor-fluxo.html">Construtor visual em fluxo</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel e outras ferramentas</a></li></ul></details><details class="navgroup"><summary>Desenvolvedor</summary><ul><li><a href="dev-conexao.html">Conectar pelo protocolo Postgres</a></li><li><a href="dev-gravar.html">Gravar dados (INSERT)</a></li><li><a href="dev-api-http.html">API HTTP</a></li><li><a href="dev-alterar.html">Alterar, apagar e sincronizar dados</a></li><li><a href="dev-funcoes-gatilhos.html">Variáveis, funções e gatilhos</a></li><li><a href="dev-erros-transacoes.html">Erros, transações e cancelamento</a></li></ul></details><details class="navgroup"><summary>Engenheiro de dados</summary><ul><li><a href="eng-organizacao.html">Catálogos e seções</a></li><li><a href="eng-tabelas.html">Tabelas, tipos e regras de qualidade</a></li><li><a href="eng-explore-parse.html">Do JSON à estrela: EXPLORE e PARSE</a></li><li><a href="eng-eventos.html">Eventos de negócio: EMIT, BALANCE e CANCEL</a></li><li><a href="eng-copy.html">Importar e exportar arquivos (COPY)</a></li><li><a href="eng-alter.html">Mudar estrutura e regras (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Banco como código e otimização</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Serviço e configuração</a></li><li><a href="dba-rede-tls.html">Rede e TLS</a></li><li><a href="dba-usuarios-seguranca.html">Usuários, papéis e segurança</a></li><li><a href="dba-backup.html">Backup, restauração e cópia</a></li><li><a href="dba-manutencao.html">Lixeira e manutenção</a></li><li><a href="dba-monitoramento.html">Monitoramento e diagnóstico</a></li><li><a href="dba-atualizacao-problemas.html">Atualizar e resolver problemas</a></li></ul></details><details class="navgroup"><summary>Referência</summary><ul><li><a href="referencia-comandos.html">Todos os comandos (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuração e variáveis</a></li><li><a href="referencia-sys.html">Catálogo sys e tabelas do sistema</a></li><li><a href="limitacoes.html">Limitações da beta</a></li><li><a href="glossario.html">Glossário</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../index.html">Início</a> / <a href="introducao.html">Manual</a> / <span>Gráficos e dashboards</span></nav>
+    <div class="betanote">Você está lendo o manual da <strong>beta pública 2.0</strong>. Comandos e telas podem mudar até a versão final.</div>
+    <article>
+      <h1>Aparência, páginas, layout e modo TV</h1>
+      <p class="lead">Personalize cada cartão e o dashboard inteiro: formato, paleta, páginas, layout livre, tema, logo, fundo do Figma, navegação, agenda e modo apresentação.</p>
+      <h2 id="aparencia-de-cada-cartao"><a class="anchor" href="#aparencia-de-cada-cartao" aria-hidden="true">#</a>Aparência de cada cartão</h2>
+<p>Abra <strong>Aparência e formato</strong> no cartão:</p>
+<div class="table-wrap"><table><thead><tr><th>Opção</th><th>O que faz</th></tr></thead><tbody><tr><td>Página do cartão</td><td>Em qual página ele aparece</td></tr><tr><td>Subtítulo</td><td>Linha pequena abaixo do título (ex.: "julho: analisador parado")</td></tr><tr><td>Paleta</td><td>Oceano, Floresta, Pôr do sol ou Executivo</td></tr><tr><td>Cor de destaque</td><td>Cor da borda superior do cartão</td></tr><tr><td>Formato</td><td>Número, Moeda (R$) ou Percentual</td></tr><tr><td>Casas decimais</td><td>0 a 6</td></tr><tr><td>Sem fundo / Opacidade</td><td>Deixa o cartão transparente (útil com imagem de fundo)</td></tr><tr><td>Largura</td><td>Meia página ou página inteira (no layout em grade)</td></tr><tr><td>Rótulos de dados</td><td>Escreve o valor em cada barra ou ponto</td></tr><tr><td>Mostrar legenda</td><td>Liga ou desliga a legenda</td></tr></tbody></table></div>
+<h2 id="paginas"><a class="anchor" href="#paginas" aria-hidden="true">#</a>Páginas</h2>
+<p>Em <strong>Páginas e capa</strong>: <strong>+ Página</strong> (até 12), renomear e <strong>Remover página</strong> (os cartões vão para a primeira página restante). Só a página aberta roda as consultas, o que deixa dashboards grandes leves.</p>
+<h2 id="layout-livre"><a class="anchor" href="#layout-livre" aria-hidden="true">#</a>Layout livre</h2>
+<p>Em <strong>Identidade, layout, fuso e agenda</strong>:</p>
+<ul><li><strong>Organizar layout livre</strong> troca a grade por um quadro 16:9 em que você <strong>arrasta</strong> e <strong>redimensiona</strong> cada cartão (o canto inferior direito redimensiona).</li><li><strong>Desfazer layout</strong> volta a mudança anterior; <strong>Usar grade responsiva</strong> volta para a grade automática.</li><li>No celular, o layout livre vira uma coluna, para continuar legível.</li></ul>
+<figure><a href="../../assets/img/pt/lab-layout.jpg" target="_blank" rel="noopener"><img src="../../assets/img/pt/lab-layout.jpg" alt="Editor de layout livre com os cartões da primeira página" loading="lazy"></a><figcaption>Editor de layout livre com os cartões da primeira página</figcaption></figure>
+<h2 id="tema-e-identidade"><a class="anchor" href="#tema-e-identidade" aria-hidden="true">#</a>Tema e identidade</h2>
+<div class="table-wrap"><table><thead><tr><th>Opção</th><th>Detalhe</th></tr></thead><tbody><tr><td>Cores</td><td>Fundo, painel (cartões), texto e cor principal</td></tr><tr><td>Fonte</td><td>Arial, Segoe UI, Georgia ou Verdana</td></tr><tr><td>Cantos e sombra</td><td>Raio de 0 a 40 px; sombra liga/desliga</td></tr><tr><td>Logo da empresa</td><td>PNG, JPEG ou WebP até 8 MB, no topo</td></tr><tr><td>Fuso horário</td><td>Usado na hora da última atualização e na agenda (padrão <code>America/Sao_Paulo</code>)</td></tr><tr><td>Posição da atualização</td><td>Onde aparece "Atualizado em…"</td></tr></tbody></table></div>
+<h2 id="fundo-e-navegacao-capa"><a class="anchor" href="#fundo-e-navegacao-capa" aria-hidden="true">#</a>Fundo e navegação (capa)</h2>
+<ul><li>Cada página aceita uma <strong>imagem de fundo</strong> (PNG, JPEG ou WebP, até 8 MB), por exemplo exportada do <strong>Figma</strong>. Os cartões ficam por cima e continuam editáveis.</li><li><strong>Navegação entre páginas</strong>: <strong>+ Área clicável</strong> desenha um retângulo invisível sobre um botão desenhado no fundo; ao clicar, o dashboard vai para outra página. Bom para capas e menus.</li></ul>
+<h2 id="agenda-de-atualizacao"><a class="anchor" href="#agenda-de-atualizacao" aria-hidden="true">#</a>Agenda de atualização</h2>
+<div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Como</th></tr></thead><tbody><tr><td>Manual</td><td>Só no botão <strong>Atualizar dashboard</strong></td></tr><tr><td>Por intervalo</td><td>A cada N minutos (mínimo 30)</td></tr><tr><td>Diária</td><td>Num horário</td></tr><tr><td>Semanal</td><td>Num horário, nos dias marcados</td></tr><tr><td>Mensal</td><td>Num dia do mês (dias que não existem no mês são pulados)</td></tr></tbody></table></div>
+<p>A agenda roda <strong>com a tela aberta</strong> e usa a última publicação do analítico (lote a cada 20 s). Retomar a tela não recupera agendas perdidas.</p>
+<h2 id="modo-apresentacao-tv"><a class="anchor" href="#modo-apresentacao-tv" aria-hidden="true">#</a>Modo apresentação / TV</h2>
+<p>O botão <strong>Modo apresentação / TV</strong> abre o dashboard em tela cheia, sem menus, com os botões das páginas no topo. Ideal para uma TV na operação. <strong>Sair da apresentação</strong> (ou <strong>Esc</strong>) volta.</p>
+<div class="callout dica"><p class="callout-title">Dica</p><p>Para uma TV, use o layout livre pensado em 16:9 e prefira poucos cartões grandes por página. Em telas baixas (menos de ~900 px de altura), deixe no máximo duas linhas de gráficos por página para os eixos não ficarem apertados.</p></div>
+    </article>
+    <nav class="prevnext"><a class="prev" href="graficos-cartoes.html"><small>Anterior</small>Cartões, medidas e filtros</a><a class="next" href="graficos-exemplo-laboratorio.html"><small>Próximo</small>Exemplo completo: laboratório de análises</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Encontrou um erro nesta página? Abra uma issue</a></p>
+  </main>
+  <aside class="toc" aria-label="Nesta página"><p>Nesta página</p><ul><li class="l2"><a href="#aparencia-de-cada-cartao">Aparência de cada cartão</a></li><li class="l2"><a href="#paginas">Páginas</a></li><li class="l2"><a href="#layout-livre">Layout livre</a></li><li class="l2"><a href="#tema-e-identidade">Tema e identidade</a></li><li class="l2"><a href="#fundo-e-navegacao-capa">Fundo e navegação (capa)</a></li><li class="l2"><a href="#agenda-de-atualizacao">Agenda de atualização</a></li><li class="l2"><a href="#modo-apresentacao-tv">Modo apresentação / TV</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · beta pública v2.0.0-beta.1 · software gratuito para testes, código fechado, sem garantia.</div><div class="cols"><a href="../../docs/pt/introducao.html">Manual</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Segurança</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "Nada encontrado";</script>
+<script src="../../assets/js/site.js?v=541fa77bfc"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complete example: clinical lab · TinoDB documentation</title>
+<meta name="description" content="From JSON to a three-page dashboard: a fictitious lab with 29 thousand visits and 87 thousand tests, modeled as a star, with measures, an MVW and native visualization.">
+<meta property="og:title" content="Complete example: clinical lab · TinoDB documentation">
+<meta property="og:description" content="From JSON to a three-page dashboard: a fictitious lab with 29 thousand visits and 87 thousand tests, modeled as a star, with measures, an MVW and native visualization.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=541fa77bfc">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../en/index.html#proposta" class="">Why TinoDB</a>
+      <a href="../../en/index.html#download" class="">Download</a>
+      <a href="../../docs/en/introducao.html" class="on">Docs</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../pt/graficos-exemplo-laboratorio.html" class="lang" hreflang="pt">Português</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download the beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Docs">
+    <div class="search"><input type="search" id="busca" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Docs contents <span>· Complete example: clinical lab</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Get started</summary><ul><li><a href="introducao.html">What is TinoDB</a></li><li><a href="conceitos.html">Core concepts</a></li><li><a href="voce-escolhe.html">Your choice: a database that doesn&#x27;t impose</a></li><li><a href="instalacao.html">Install and upgrade</a></li><li><a href="inicio-rapido.html">From JSON to star schema in 10 minutes</a></li></ul></details><details class="navgroup"><summary>General user</summary><ul><li><a href="usuario-primeiros-passos.html">First steps (if you have never used a database)</a></li><li><a href="usuario-interface.html">Getting to know the console</a></li><li><a href="usuario-importar.html">Import a spreadsheet or file</a></li><li><a href="usuario-consultar-sem-sql.html">Query without writing SQL</a></li><li><a href="usuario-graficos-dashboards.html">Charts, board and dashboards</a></li><li><a href="usuario-conta-ajuda.html">My account, language and help</a></li></ul></details><details class="navgroup" open><summary>Charts and dashboards</summary><ul><li><a href="graficos-visao-geral.html">Native visualization: overview</a></li><li><a href="graficos-rapido-painel.html">Quick chart and Board</a></li><li><a href="graficos-dashboards.html">Dashboards step by step</a></li><li><a href="graficos-cartoes.html">Cards, measures and filters</a></li><li><a href="graficos-aparencia.html">Appearance, pages, layout and TV mode</a></li><li><a href="graficos-exemplo-laboratorio.html" class="on" aria-current="page">Complete example: clinical lab</a></li><li><a href="graficos-boas-praticas.html">Best practices and choosing a chart</a></li><li><a href="graficos-ferramentas-externas.html">Native or external tool?</a></li></ul></details><details class="navgroup"><summary>Data analyst</summary><ul><li><a href="analista-sql.html">SQL queries</a></li><li><a href="analista-busca-texto.html">Text: ordering, accents and search</a></li><li><a href="analista-passado-duplicatas.html">Query the past and remove duplicates</a></li><li><a href="analista-medidas-calendario.html">Measures and automatic calendar</a></li><li><a href="analista-views.html">Views and materialized views</a></li><li><a href="analista-construtor-fluxo.html">Visual flow builder</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel and other tools</a></li></ul></details><details class="navgroup"><summary>Developer</summary><ul><li><a href="dev-conexao.html">Connect over the Postgres protocol</a></li><li><a href="dev-gravar.html">Write data (INSERT)</a></li><li><a href="dev-api-http.html">HTTP API</a></li><li><a href="dev-alterar.html">Update, delete and sync data</a></li><li><a href="dev-funcoes-gatilhos.html">Variables, functions and triggers</a></li><li><a href="dev-erros-transacoes.html">Errors, transactions and cancellation</a></li></ul></details><details class="navgroup"><summary>Data engineer</summary><ul><li><a href="eng-organizacao.html">Catalogs and sections</a></li><li><a href="eng-tabelas.html">Tables, types and quality rules</a></li><li><a href="eng-explore-parse.html">From JSON to star schema: EXPLORE and PARSE</a></li><li><a href="eng-eventos.html">Business events: EMIT, BALANCE and CANCEL</a></li><li><a href="eng-copy.html">Import and export files (COPY)</a></li><li><a href="eng-alter.html">Change structure and rules (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Database as code and tuning</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Service and configuration</a></li><li><a href="dba-rede-tls.html">Network and TLS</a></li><li><a href="dba-usuarios-seguranca.html">Users, roles and security</a></li><li><a href="dba-backup.html">Backup, restore and clone</a></li><li><a href="dba-manutencao.html">Recycle bin and maintenance</a></li><li><a href="dba-monitoramento.html">Monitoring and diagnostics</a></li><li><a href="dba-atualizacao-problemas.html">Upgrade and troubleshooting</a></li></ul></details><details class="navgroup"><summary>Reference</summary><ul><li><a href="referencia-comandos.html">All commands (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuration and variables</a></li><li><a href="referencia-sys.html">The sys catalog and system tables</a></li><li><a href="limitacoes.html">Beta limitations</a></li><li><a href="glossario.html">Glossary</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../en/index.html">Home</a> / <a href="introducao.html">Docs</a> / <span>Charts and dashboards</span></nav>
+    <div class="betanote">You are reading the docs for the <strong>2.0 public beta</strong>. Commands and screens may change before the final release.</div>
+    <article>
+      <h1>Complete example: clinical lab</h1>
+      <p class="lead">From JSON to a three-page dashboard: a fictitious lab with 29 thousand visits and 87 thousand tests, modeled as a star, with measures, an MVW and native visualization.</p>
+      <h2 id="the-scenario"><a class="anchor" href="#the-scenario" aria-hidden="true">#</a>The scenario</h2>
+<p><strong>Vitalis Diagnósticos</strong> (fictitious) has 6 units in São Paulo state, 6 health plans and 18 tests. The front-desk system sends one JSON per patient visit, with the tests inside:</p>
+<div class="codebox"><div class="codebar"><span>JSON</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-json">{<span class="s">&quot;atendimento_id&quot;</span>: <span class="s">&quot;AT-000001&quot;</span>, <span class="s">&quot;data&quot;</span>: <span class="s">&quot;2026-01-02&quot;</span>, <span class="s">&quot;canal&quot;</span>: <span class="s">&quot;Domiciliar&quot;</span>,
+ <span class="s">&quot;unidade&quot;</span>: {<span class="s">&quot;id&quot;</span>: <span class="s">&quot;U01&quot;</span>, <span class="s">&quot;nome&quot;</span>: <span class="s">&quot;Vitalis Paulista&quot;</span>, <span class="s">&quot;cidade&quot;</span>: <span class="s">&quot;São Paulo&quot;</span>, <span class="s">&quot;regiao&quot;</span>: <span class="s">&quot;Capital&quot;</span>},
+ <span class="s">&quot;convenio&quot;</span>: {<span class="s">&quot;id&quot;</span>: <span class="s">&quot;CV2&quot;</span>, <span class="s">&quot;nome&quot;</span>: <span class="s">&quot;Saúde Mais&quot;</span>, <span class="s">&quot;tipo&quot;</span>: <span class="s">&quot;Plano&quot;</span>},
+ <span class="s">&quot;paciente&quot;</span>: {<span class="s">&quot;faixa_etaria&quot;</span>: <span class="s">&quot;18-29&quot;</span>, <span class="s">&quot;sexo&quot;</span>: <span class="s">&quot;M&quot;</span>},
+ <span class="s">&quot;exames&quot;</span>: [{<span class="s">&quot;codigo&quot;</span>: <span class="s">&quot;HBA&quot;</span>, <span class="s">&quot;nome&quot;</span>: <span class="s">&quot;Hemoglobina glicada&quot;</span>, <span class="s">&quot;setor&quot;</span>: <span class="s">&quot;Bioquímica&quot;</span>,
+             <span class="s">&quot;meta_horas&quot;</span>: <span class="n">12</span>, <span class="s">&quot;valor&quot;</span>: <span class="n">29.76</span>, <span class="s">&quot;tat_horas&quot;</span>: <span class="n">18.7</span>,
+             <span class="s">&quot;no_prazo&quot;</span>: <span class="n">0</span>, <span class="s">&quot;critico&quot;</span>: <span class="n">0</span>, <span class="s">&quot;recoleta&quot;</span>: <span class="n">0</span>}]}</code></pre></div>
+<p>Field names are in Portuguese (as in the screenshots): <code>atendimento</code> = visit, <code>exame</code> = test, <code>unidade</code> = unit, <code>convenio</code> = health plan, <code>tat_horas</code> = turnaround time in hours, <code>no_prazo</code> = on time, <code>critico</code> = critical result, <code>recoleta</code> = sample recollected.</p>
+<p>The data tells three stories for the dashboard to show:</p>
+<ul><li><strong>Seasonality</strong>: dengue serology spikes from March to May; respiratory tests rise in winter (June–July).</li><li><strong>Incident</strong>: in July, the chemistry analyzer in <strong>Campinas</strong> broke down; turnaround and recollections got worse only there.</li><li><strong>Mix</strong>: health plans are most visits; chemistry is almost half of all tests.</li></ul>
+<h2 id="1-generate-and-load-the-data"><a class="anchor" href="#1-generate-and-load-the-data" aria-hidden="true">#</a>1. Generate and load the data</h2>
+<p>The files are in the repository, under <a href="https://github.com/Lima-Ricardo/TinoDB-beta/tree/main/exemplos/laboratorio" target="_blank" rel="noopener"><code>exemplos/laboratorio</code></a>:</p>
+<div class="table-wrap"><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>gerar_dados.py</code></td><td>Generates the visits (plain Python, no extra libraries)</td></tr><tr><td><code>carga.tsql</code></td><td>Creates everything in TinoDB: landing area, star, measures and MVW</td></tr><tr><td><code>tinodb-dashboard-laboratorio.json</code></td><td>The ready dashboard, to <strong>Import</strong></td></tr></tbody></table></div>
+<div class="codebox"><div class="codebar"><span>PowerShell</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-powershell">python gerar_dados.py C:/dados/lab_atendimentos_2026.ndjson
+tino carga.tsql</code></pre></div>
+<p>Or paste the contents of <code>carga.tsql</code> into the <strong>Queries</strong> tab editor and press <strong>Ctrl+Enter</strong>. The load takes a few seconds.</p>
+<h2 id="2-what-the-script-creates"><a class="anchor" href="#2-what-the-script-creates" aria-hidden="true">#</a>2. What the script creates</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="c">-- Landing area: JSON as it comes, without duplicate visits</span>
+<span class="k">CREATE</span> <span class="k">FACT</span> ingestao.lab.atendimentos (_id <span class="k">GUID</span> <span class="k">AUTO</span>, atendimento_id <span class="k">STRING</span> <span class="k">NOT</span> <span class="k">NULL</span>)
+  <span class="k">IDEMPOTENT</span> <span class="k">BY</span> (atendimento_id)
+<span class="k">INSERT</span> <span class="k">BULK</span> <span class="k">INTO</span> ingestao.lab.atendimentos <span class="k">FROM</span> <span class="s">&#x27;C:/dados/lab_atendimentos_2026.ndjson&#x27;</span>
+
+<span class="c">-- Star: three dimensions and a fact with one test per row</span>
+<span class="k">PARSE</span> <span class="k">DIM</span> lab.cadastro.unidades <span class="k">FROM</span> ingestao.lab.atendimentos
+  <span class="k">KEY</span> unidade.id <span class="k">AS</span> unidade_id
+  <span class="k">VALUE</span> unidade.nome <span class="k">AS</span> unidade, unidade.cidade <span class="k">AS</span> cidade, unidade.regiao <span class="k">AS</span> regiao
+
+<span class="k">PARSE</span> <span class="k">FACT</span> lab.fatos.exames <span class="k">FROM</span> ingestao.lab.atendimentos
+  <span class="k">GRAIN</span> exames[]
+  <span class="k">KEYS</span> atendimento_id, data, canal, unidade.id <span class="k">AS</span> unidade_id, convenio.id <span class="k">AS</span> convenio_id,
+       paciente.faixa_etaria <span class="k">AS</span> faixa_etaria, paciente.sexo <span class="k">AS</span> sexo, exames[].codigo <span class="k">AS</span> exame_id
+  <span class="k">MEASURES</span> exames[].valor <span class="k">AS</span> valor, exames[].tat_horas <span class="k">AS</span> tat_horas, exames[].no_prazo <span class="k">AS</span> no_prazo,
+           exames[].critico <span class="k">AS</span> critico, exames[].recoleta <span class="k">AS</span> recoleta</code></pre></div>
+<div class="callout atencao"><p class="callout-title">Load the data before the PARSE rules</p><p><code>PARSE</code> infers column types (date, integer, decimal) from the records <strong>already</strong> in the source. If the rule is created on an empty source, the new columns become text and the automatic calendar does not appear. Load at least a sample first, or run <code>EXPLORE</code> to check.</p></div>
+<p>Result: <code>lab.cadastro.unidades</code> (6), <code>lab.cadastro.convenios</code> (6), <code>lab.cadastro.exames</code> (18), <code>lab.fatos.exames</code> (86,665 rows) and the <code>lab.calendario.datas</code> calendar, generated automatically because the fact has a <code>DATE</code> column.</p>
+<h2 id="3-measures-business-rules-in-the-database"><a class="anchor" href="#3-measures-business-rules-in-the-database" aria-hidden="true">#</a>3. Measures: business rules in the database</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">CREATE</span> <span class="k">MEASURE</span> lab.fatos.faturamento            = <span class="k">SUM</span>(valor)
+<span class="k">CREATE</span> <span class="k">MEASURE</span> lab.fatos.qtd_exames             = <span class="k">COUNT</span>(*)
+<span class="k">CREATE</span> <span class="k">MEASURE</span> lab.fatos.atendimentos           = <span class="k">COUNT</span>(<span class="k">DISTINCT</span> atendimento_id)
+<span class="k">CREATE</span> <span class="k">MEASURE</span> lab.fatos.ticket_medio           = faturamento / atendimentos
+<span class="k">CREATE</span> <span class="k">MEASURE</span> lab.fatos.exames_por_atendimento = CAST(qtd_exames <span class="k">AS</span> DOUBLE) / atendimentos
+<span class="k">CREATE</span> <span class="k">MEASURE</span> lab.fatos.tat_medio              = <span class="k">AVG</span>(tat_horas)
+<span class="k">CREATE</span> <span class="k">MEASURE</span> lab.fatos.pct_no_prazo           = <span class="k">PERCENT</span>(<span class="k">SUM</span>(no_prazo), <span class="k">COUNT</span>(*))
+<span class="k">CREATE</span> <span class="k">MEASURE</span> lab.fatos.pct_critico            = <span class="k">PERCENT</span>(<span class="k">SUM</span>(critico), <span class="k">COUNT</span>(*))
+<span class="k">CREATE</span> <span class="k">MEASURE</span> lab.fatos.pct_recoleta           = <span class="k">PERCENT</span>(<span class="k">SUM</span>(recoleta), <span class="k">COUNT</span>(*))</code></pre></div>
+<div class="callout dica"><p class="callout-title">Tip</p><p>Dividing two counts is integer division in SQL (<code>87000 / 29000 = 2</code>). That is why <code>exames_por_atendimento</code> uses <code>CAST(… AS DOUBLE)</code>: the right answer is 2.94.</p></div>
+<p>And an MVW with monthly performance per unit, ready for fast reads:</p>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">CREATE</span> <span class="k">MVW</span> lab.gold.desempenho_mensal <span class="k">AS</span>
+  <span class="k">SELECT</span> c.mes_ano, u.unidade, faturamento, qtd_exames, atendimentos, tat_medio, pct_no_prazo, pct_recoleta
+  <span class="k">FROM</span> lab.fatos.exames f
+  <span class="k">JOIN</span> lab.calendario.datas c <span class="k">ON</span> f.data = c.data
+  <span class="k">JOIN</span> lab.cadastro.unidades u <span class="k">ON</span> f.unidade_id = u.unidade_id</code></pre></div>
+<h2 id="4-the-dashboard"><a class="anchor" href="#4-the-dashboard" aria-hidden="true">#</a>4. The dashboard</h2>
+<p>In <strong>Dashboards → Import</strong>, choose <code>tinodb-dashboard-laboratorio.json</code>, review it and click <strong>Save dashboard</strong>. It has 22 cards on 3 pages, all in SQL using the database measures.</p>
+<h3 id="visao-geral-overview-page"><a class="anchor" href="#visao-geral-overview-page" aria-hidden="true">#</a>"Visão geral" (overview) page</h3>
+<figure><a href="../../assets/img/pt/lab-visao-geral.jpg" target="_blank" rel="noopener"><img src="../../assets/img/pt/lab-visao-geral.jpg" alt="Overview: revenue, visits, average ticket, on-time rate and mix" loading="lazy"></a><figcaption>Overview: revenue, visits, average ticket, on-time rate and mix</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Card</th><th>Type</th><th>SQL (summary)</th></tr></thead><tbody><tr><td>Faturamento (revenue)</td><td>KPI, currency</td><td><code>SELECT faturamento FROM lab.fatos.exames f</code></td></tr><tr><td>Atendimentos (visits)</td><td>KPI</td><td><code>SELECT atendimentos …</code></td></tr><tr><td>Ticket médio (average ticket)</td><td>KPI, currency, 2 places</td><td><code>SELECT ticket_medio …</code></td></tr><tr><td>Laudos no prazo (on-time reports)</td><td>KPI, percentage</td><td><code>SELECT pct_no_prazo / 100 AS valor …</code></td></tr><tr><td>Revenue per month</td><td>Lines</td><td>calendar <code>mes_ano</code> × <code>faturamento</code></td></tr><tr><td>Revenue per unit</td><td>Bars with labels</td><td><code>unidade</code> × <code>faturamento</code>, sorted</td></tr><tr><td>Tests per department</td><td>Pie</td><td><code>setor</code> × <code>qtd_exames</code></td></tr><tr><td>Visits per plan type</td><td>Pie</td><td><code>tipo_convenio</code> × <code>atendimentos</code></td></tr><tr><td>Top 10 tests</td><td>Table</td><td><code>exame</code>, <code>exames</code>, <code>faturamento</code>, <code>LIMIT 10</code></td></tr></tbody></table></div>
+<h3 id="qualidade-e-prazo-quality-and-turnaround-page"><a class="anchor" href="#qualidade-e-prazo-quality-and-turnaround-page" aria-hidden="true">#</a>"Qualidade e prazo" (quality and turnaround) page</h3>
+<figure><a href="../../assets/img/pt/lab-qualidade.jpg" target="_blank" rel="noopener"><img src="../../assets/img/pt/lab-qualidade.jpg" alt="Quality and turnaround: the July incident in Campinas shows in the line and the table" loading="lazy"></a><figcaption>Quality and turnaround: the July incident in Campinas shows in the line and the table</figcaption></figure>
+<p>Here is the incident: the orange line (Campinas) drops from ~94% to 69% of on-time reports in July, while the other units stay stable. The table reads the <code>lab.gold.desempenho_mensal</code> MVW filtered to July and confirms it: Campinas at 6.5% recollection, against less than 2.5% elsewhere.</p>
+<h3 id="epidemiologia-page"><a class="anchor" href="#epidemiologia-page" aria-hidden="true">#</a>"Epidemiologia" page</h3>
+<figure><a href="../../assets/img/pt/lab-epidemiologia.jpg" target="_blank" rel="noopener"><img src="../../assets/img/pt/lab-epidemiologia.jpg" alt="Epidemiology: dengue, age group, sex, respiratory tests and home collection" loading="lazy"></a><figcaption>Epidemiology: dengue, age group, sex, respiratory tests and home collection</figcaption></figure>
+<p>Dengue serology grows sixfold between March and May; respiratory tests double in June and July.</p>
+<h2 id="5-in-operations"><a class="anchor" href="#5-in-operations" aria-hidden="true">#</a>5. In operations</h2>
+<ul><li><strong>Presentation / TV mode</strong> on a screen in the quality room, with the schedule <em>by interval, every 30 minutes</em>.</li><li>New visits arrive through the <a href="dev-api-http.html">HTTP API</a>: the <code>PARSE</code> rules update the star in the same batch and the dashboard shows them on the next refresh. No ETL.</li><li>The same model serves Power BI, if management prefers it: measures become DAX in the <a href="analista-power-bi.html">TMDL</a>.</li></ul>
+    </article>
+    <nav class="prevnext"><a class="prev" href="graficos-aparencia.html"><small>Previous</small>Appearance, pages, layout and TV mode</a><a class="next" href="graficos-boas-praticas.html"><small>Next</small>Best practices and choosing a chart</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Found a problem on this page? Open an issue</a></p>
+  </main>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#the-scenario">The scenario</a></li><li class="l2"><a href="#1-generate-and-load-the-data">1. Generate and load the data</a></li><li class="l2"><a href="#2-what-the-script-creates">2. What the script creates</a></li><li class="l2"><a href="#3-measures-business-rules-in-the-database">3. Measures: business rules in the database</a></li><li class="l2"><a href="#4-the-dashboard">4. The dashboard</a></li><li class="l3"><a href="#visao-geral-overview-page">&quot;Visão geral&quot; (overview) page</a></li><li class="l3"><a href="#qualidade-e-prazo-quality-and-turnaround-page">&quot;Qualidade e prazo&quot; (quality and turnaround) page</a></li><li class="l3"><a href="#epidemiologia-page">&quot;Epidemiologia&quot; page</a></li><li class="l2"><a href="#5-in-operations">5. In operations</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · public beta v2.0.0-beta.1 · free software for testing, closed source, no warranty.</div><div class="cols"><a href="../../docs/en/introducao.html">Docs</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Security</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "No results";</script>
+<script src="../../assets/js/site.js?v=541fa77bfc"></script>
+</body>
+</html>
