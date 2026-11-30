@@ -9,6 +9,17 @@ encontram tudo pronto e relacionado.
 > o backup ligado. Relate o que encontrar em
 > [Issues](https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose).
 
+## 📘 Documentação
+
+**Site e manual completo:** https://lima-ricardo.github.io/TinoDB-beta/
+
+| | Português | English |
+|---|---|---|
+| Manual (por perfil: usuário, analista, desenvolvedor, engenheiro, DBA) | [Abrir](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/introducao.html) | [Open](https://lima-ricardo.github.io/TinoDB-beta/docs/en/introducao.html) |
+| Instalar passo a passo | [Instalar e atualizar](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/instalacao.html) | [Install and upgrade](https://lima-ricardo.github.io/TinoDB-beta/docs/en/instalacao.html) |
+| Para quem nunca usou um banco | [Primeiros passos](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/usuario-primeiros-passos.html) | [First steps](https://lima-ricardo.github.io/TinoDB-beta/docs/en/usuario-primeiros-passos.html) |
+| Todos os comandos | [Referência A–Z](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/referencia-comandos.html) | [A–Z reference](https://lima-ricardo.github.io/TinoDB-beta/docs/en/referencia-comandos.html) |
+
 ## Downloads
 
 | Sistema | Arquivo |
