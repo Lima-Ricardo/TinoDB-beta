@@ -1,6 +1,20 @@
+🇧🇷 **Português** · [🇺🇸 English](README.en.md)
+
 # TinoDB 2.0 · beta pública
 
 > **Grava como NoSQL, consulta como estrela.**
+
+## 📘 Documentação: https://lima-ricardo.github.io/TinoDB-beta/
+
+| | Português | English |
+|---|---|---|
+| 🌐 Site (landing, download e manual com busca) | [Abrir o site](https://lima-ricardo.github.io/TinoDB-beta/) | [Open the website](https://lima-ricardo.github.io/TinoDB-beta/en/index.html) |
+| 📖 Manual completo, por perfil | [Manual no site](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/introducao.html) | [Docs on the website](https://lima-ricardo.github.io/TinoDB-beta/docs/en/introducao.html) |
+| 📄 O mesmo manual aqui no repositório | [docs/pt](docs/pt/README.md) | [docs/en](docs/en/README.md) |
+
+O manual é organizado por perfil (**usuário geral**, **analista de dados**, **desenvolvedor**, **engenheiro de dados** e **DBA**) e explica cada funcionalidade com o que ela é, para que serve, a sintaxe e exemplos, com telas do produto.
+
+---
 
 O TinoDB é um banco de dados que recebe **JSON** das suas aplicações e APIs do
 jeito que elas já mandam, e entrega os mesmos dados ao analítico já
@@ -10,9 +24,6 @@ com interface web, sem pipeline de ETL no meio.
 
 Esta é a **beta pública da versão 2.0**. Ela é gratuita e existe para você
 testar e **nos contar o que encontrar** nas [Issues](https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose).
-
-📘 **Site e manual completo (português e inglês):** https://lima-ricardo.github.io/TinoDB-beta/
-— guias por perfil (usuário, analista, desenvolvedor, engenheiro de dados e DBA), todos os comandos com sintaxe e exemplos.
 
 ## Baixar
 
@@ -46,26 +57,24 @@ Get-FileHash .\tinodb-v2.0.0-beta.1-windows-x64-instalador.exe -Algorithm SHA256
 5. Power BI: *Obter dados → Banco de dados PostgreSQL*, servidor
    `localhost:8466`, banco = o catálogo.
 
-Onde fica cada coisa: programa em `C:\Program Files\TinoDB`; dados,
-configuração e logs em `C:\ProgramData\TinoDB`. **Atualizar** = rodar o
-instalador da versão nova (os dados ficam). **Desinstalar** (Configurações →
-Aplicativos) remove o programa e o serviço e mantém os dados.
+Passo a passo com telas: [Instalar e atualizar](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/instalacao.html) · para quem nunca usou um banco: [Primeiros passos](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/usuario-primeiros-passos.html).
 
 **Linux:** `sudo apt install ./tinodb_…_amd64.deb` ou `sudo dnf install ./tinodb-…x86_64.rpm`
 (serviço `tinodb` já ligado, dados em `/var/lib/tinodb`).
 **Portátil (Windows, Linux, macOS):** descompacte e rode `tino servir`.
 
-## Primeiros passos
+## Por onde começar no manual
 
-- **[Manual completo no site](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/introducao.html)** ([English](https://lima-ricardo.github.io/TinoDB-beta/docs/en/introducao.html)): o guia com tudo, por perfil, com telas e exemplos.
-- **[Comece aqui](docs/COMECE-AQUI.md)**: do JSON à estrela em 5 minutos.
-- Guias: [analista](docs/GUIA-ANALISTA.md) (Excel, Power BI) ·
-  [DBA](docs/GUIA-DBA.md) (instalar, proteger, backup) ·
-  [desenvolvedor](docs/GUIA-DESENVOLVEDOR.md) (API, regras de modelagem).
-- [Referência completa](docs/REFERENCIA.md): comandos, configuração, API, Power BI.
-- [Limitações conhecidas](docs/LIMITACOES.md): leia antes de pôr dados importantes.
-- [Notas da v2.0.0-beta.1](docs/NOTAS-2.0.0-beta.1.md): novidades e como atualizar da 0.x.
-- Dados de exemplo: [`exemplos/pedidos_api.ndjson`](exemplos/pedidos_api.ndjson).
+| Você é… | Comece por |
+|---|---|
+| Nunca usou um banco de dados | [Primeiros passos](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/usuario-primeiros-passos.html) |
+| Analista (Excel, Power BI) | [Consultas SQL](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/analista-sql.html) e [Power BI](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/analista-power-bi.html) |
+| Desenvolvedor | [Conectar pelo protocolo Postgres](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/dev-conexao.html) e [API HTTP](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/dev-api-http.html) |
+| Engenheiro de dados | [Do JSON à estrela](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/eng-explore-parse.html) |
+| DBA | [Serviço e configuração](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/dba-servico-config.html) |
+| Quer ver tudo funcionando | [Do JSON à estrela em 10 minutos](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/inicio-rapido.html) |
+
+Também: [todos os comandos (A–Z)](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/referencia-comandos.html) · [limitações da beta](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/limitacoes.html) · [notas da v2.0.0-beta.1](docs/NOTAS-2.0.0-beta.1.md) · dados de exemplo: [`exemplos/pedidos_api.ndjson`](exemplos/pedidos_api.ndjson).
 
 ## Relatar um problema ou sugerir
 
@@ -73,6 +82,7 @@ Aplicativos) remove o programa e o serviço e mantém os dados.
    senhas, chaves nem dados das tabelas).
 2. Abra uma **[issue](https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose)**
    e escolha o tipo: problema, problema na instalação, sugestão ou dúvida.
+   Pode escrever em português ou em inglês.
 3. Conte o que fez, o que esperava e o que aconteceu, e cole o relatório.
 
 O repositório é **público**: não anexe dados pessoais, senhas nem

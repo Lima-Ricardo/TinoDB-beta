@@ -1,32 +1,33 @@
-name: Sugestão
-description: Uma ideia, um recurso que falta ou algo que poderia ser mais simples.
-title: "[Sugestão] "
+name: Sugestão · Suggestion
+description: Uma ideia, um recurso que falta ou algo que poderia ser mais simples · An idea, a missing feature or something that could be simpler.
+title: "[Sugestão/Suggestion] "
 labels: ["sugestão"]
 body:
   - type: textarea
     id: problema
     attributes:
-      label: Qual problema isso resolve?
-      description: Conte o seu caso de uso (o que você está tentando fazer).
+      label: Qual problema isso resolve? · What problem does it solve?
+      description: Conte o seu caso de uso · Describe your use case.
     validations:
       required: true
   - type: textarea
     id: proposta
     attributes:
-      label: Como você imagina
-      description: Comando, tela ou comportamento que ajudaria.
+      label: Como você imagina · How you picture it
+      description: Comando, tela ou comportamento que ajudaria · Command, screen or behavior that would help.
     validations:
       required: true
   - type: textarea
     id: hoje
     attributes:
-      label: Como você contorna hoje
+      label: Como você contorna hoje · How you work around it today
   - type: dropdown
     id: perfil
     attributes:
-      label: Seu perfil
+      label: Seu perfil · Your role
       options:
-        - Analista (Excel, Power BI)
-        - DBA / infraestrutura
-        - Desenvolvedor (API, integração)
-        - Outro
+        - Analista (Excel, Power BI) · Analyst (Excel, Power BI)
+        - DBA / infraestrutura · DBA / infrastructure
+        - Desenvolvedor (API, integração) · Developer (API, integration)
+        - Engenheiro de dados · Data engineer
+        - Outro · Other

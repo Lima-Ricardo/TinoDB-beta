@@ -1,63 +1,63 @@
-name: Problema na instalação
-description: O instalador, o pacote ou o serviço não instalou, não iniciou ou não atualizou.
-title: "[Instalação] "
+name: Problema na instalação · Installation problem
+description: O instalador, o pacote ou o serviço não instalou, não iniciou ou não atualizou · The installer, package or service didn't install, start or upgrade.
+title: "[Instalação/Install] "
 labels: ["instalação", "triagem"]
 body:
   - type: markdown
     attributes:
       value: |
-        **Windows:** o log da instalação fica em `%TEMP%\Setup Log*.txt` e o do serviço em
-        `C:\Program Files\TinoDB\instalacao-servico.log` e `C:\ProgramData\TinoDB\logs\`.
-        **Linux:** `systemctl status tinodb` e `journalctl -u tinodb -n 100`.
+        📘 Guia de instalação · Installation guide: [português](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/instalacao.html) · [English](https://lima-ricardo.github.io/TinoDB-beta/docs/en/instalacao.html)
+        **Windows:** log da instalação · installer log: `%TEMP%\Setup Log*.txt`; serviço · service: `C:\Program Files\TinoDB\instalacao-servico.log` e/and `C:\ProgramData\TinoDB\logs\`.
+        **Linux:** `systemctl status tinodb` e/and `journalctl -u tinodb -n 100`.
   - type: input
     id: arquivo
     attributes:
-      label: Arquivo baixado
+      label: Arquivo baixado · Downloaded file
       placeholder: "tinodb-v2.0.0-beta.1-windows-x64-instalador.exe"
     validations:
       required: true
   - type: dropdown
     id: sistema
     attributes:
-      label: Sistema
+      label: Sistema · Operating system
       options:
         - Windows 11
         - Windows 10
         - Windows Server
         - Linux (Debian/Ubuntu)
         - Linux (Red Hat/Fedora/Rocky/SUSE)
-        - Linux (outro)
+        - Linux (outro · other)
         - macOS
     validations:
       required: true
   - type: dropdown
     id: situacao
     attributes:
-      label: Situação
+      label: Situação · Situation
       options:
-        - Instalação nova
-        - Atualizando de uma versão anterior (0.1 / 0.2)
-        - Atualizando de outra beta da 2.0
-        - Desinstalando
+        - Instalação nova · New installation
+        - Atualizando da 0.1 / 0.2 · Upgrading from 0.1 / 0.2
+        - Atualizando de outra beta da 2.0 · Upgrading from another 2.0 beta
+        - Desinstalando · Uninstalling
     validations:
       required: true
   - type: textarea
     id: aconteceu
     attributes:
-      label: O que aconteceu
-      description: Em que etapa parou e a mensagem exibida (pode colar print).
+      label: O que aconteceu · What happened
+      description: Em que etapa parou e a mensagem exibida (pode colar print) · Which step it stopped at and the message shown (screenshots welcome).
     validations:
       required: true
   - type: textarea
     id: logs
     attributes:
       label: Logs
-      description: As últimas linhas dos logs indicados acima e, se o programa chegou a instalar, o resultado de `tino diagnostico`.
+      description: As últimas linhas dos logs acima e, se instalou, `tino diagnostico` · The last lines of the logs above and, if it installed, `tino diagnostico`.
       render: text
   - type: checkboxes
     id: confirmacao
     attributes:
-      label: Confirmação
+      label: Confirmação · Confirmation
       options:
-        - label: Não incluí dados pessoais, senhas nem informações confidenciais.
+        - label: Não incluí dados pessoais, senhas nem informações confidenciais · I did not include personal data, passwords or confidential information.
           required: true

@@ -502,6 +502,125 @@ def gerar_docs(idioma: str) -> list[str]:
     return [p["slug"] for p in ordenadas]
 
 
+# ---------------------------------------------------------------- Manual no repositório (Markdown do GitHub)
+
+SITE = "https://lima-ricardo.github.io/TinoDB-beta"
+OUT_REPO = RAIZ / "out-repo"
+
+
+def ancora_github(titulo: str) -> str:
+    """Âncora que o GitHub gera para um título (mantém acentos)."""
+    t = titulo.replace("`", "").strip().lower()
+    t = re.sub(r"[^\w\- ]", "", t)
+    return t.replace(" ", "-")
+
+
+def titulos(corpo: str) -> dict[str, str]:
+    """Âncora do site → âncora do GitHub, para os títulos de uma página."""
+    mapa: dict[str, str] = {}
+    usados_site: dict[str, int] = {}
+    usados_gh: dict[str, int] = {}
+    dentro_codigo = False
+    for ln in corpo.split("\n"):
+        if ln.startswith("```"):
+            dentro_codigo = not dentro_codigo
+            continue
+        m = re.match(r"(#{2,4}) (.+)$", ln)
+        if dentro_codigo or not m:
+            continue
+        t = m.group(2).strip()
+        s, g = slugify(t), ancora_github(t)
+        ns, ng = usados_site.get(s, 0), usados_gh.get(g, 0)
+        usados_site[s], usados_gh[g] = ns + 1, ng + 1
+        mapa[s if ns == 0 else f"{s}-{ns + 1}"] = g if ng == 0 else f"{g}-{ng}"
+    return mapa
+
+
+REPO_UI = {
+    "pt": {"site": "Leia no site", "outro": "🇺🇸 English", "ant": "Anterior", "prox": "Próximo",
+           "indice": "Índice do manual", "titulo": "Manual do TinoDB 2.0 (beta)",
+           "intro": "O manual completo, organizado por perfil. Também no site, com busca:"},
+    "en": {"site": "Read on the website", "outro": "🇧🇷 Português", "ant": "Previous", "prox": "Next",
+           "indice": "Docs contents", "titulo": "TinoDB 2.0 documentation (beta)",
+           "intro": "The complete documentation, organized by role. Also on the website, with search:"},
+}
+
+
+def exportar_repo() -> None:
+    """Gera docs/pt e docs/en em Markdown do GitHub, a partir do mesmo conteúdo do site."""
+    if OUT_REPO.exists():
+        shutil.rmtree(OUT_REPO)
+    paginas = {i: ler_paginas(i) for i in ("pt", "en")}
+    mapas = {i: {p["slug"]: titulos(p["corpo"]) for p in paginas[i]} for i in paginas}
+    problemas: list[str] = []
+    for idioma, lista in paginas.items():
+        r = REPO_UI[idioma]
+        outro = "en" if idioma == "pt" else "pt"
+        destino = OUT_REPO / "docs" / idioma
+        destino.mkdir(parents=True)
+        por_grupo = {g: [p for p in lista if p["grupo"] == g] for g in ORDEM_GRUPOS}
+        ordenadas = [p for g in ORDEM_GRUPOS for p in por_grupo[g]]
+
+        def trocar_link(m, pagina):
+            rotulo, url = m.group(1), m.group(2)
+            if url.startswith("doc:"):
+                slug, _, a = url[4:].partition("#")
+                slug = slug or pagina
+                alvo = f"{slug}.md" if slug != pagina else ""
+                if a:
+                    gh = mapas[idioma].get(slug, {}).get(a)
+                    if gh is None:
+                        problemas.append(f"{idioma}/{pagina}: {url}")
+                        gh = a
+                    alvo += f"#{gh}"
+                return f"[{rotulo}]({alvo})"
+            if url.startswith("img:"):
+                return f"[{rotulo}](../../site/src/assets/img/{url[4:]})"
+            if url == "release:":
+                return f"[{rotulo}]({RELEASE})"
+            if url == "issues:":
+                return f"[{rotulo}]({ISSUES})"
+            return m.group(0)
+
+        for n, p in enumerate(ordenadas):
+            corpo = p["corpo"].strip("\n")
+            # Avisos: o GitHub só aceita o tipo sozinho na linha ([!EXAMPLE] vira NOTE com título em negrito).
+            def aviso(m):
+                tipo, titulo = m.group(1).upper(), m.group(2).strip()
+                tipo = {"EXAMPLE": "NOTE"}.get(tipo, tipo)
+                return f"> [!{tipo}]" + (f"\n> **{titulo}**" if titulo else "")
+            corpo = re.sub(r"(?m)^> \[!(\w+)\][ \t]*(.*)$", aviso, corpo)
+            corpo = re.sub(r"(?<!!)\[([^\]]+)\]\(([^)\s]+)\)", lambda m: trocar_link(m, p["slug"]), corpo)
+            corpo = re.sub(r"!\[([^\]]*)\]\(img:([^)]+)\)", r"![\1](../../site/src/assets/img/\2)", corpo)
+            nav = []
+            if n > 0:
+                nav.append(f"← {r['ant']}: [{ordenadas[n - 1]['titulo']}]({ordenadas[n - 1]['slug']}.md)")
+            nav.append(f"[{r['indice']}](README.md)")
+            if n + 1 < len(ordenadas):
+                nav.append(f"{r['prox']}: [{ordenadas[n + 1]['titulo']}]({ordenadas[n + 1]['slug']}.md) →")
+            topo = (f"> 📘 **{r['site']}:** [{p['titulo']}]({SITE}/docs/{idioma}/{p['slug']}.html)"
+                    f" · [{r['outro']}](../{outro}/{p['slug']}.md)")
+            texto = (f"# {p['titulo']}\n\n{topo}\n\n" + (f"*{p['resumo']}*\n\n" if p["resumo"] else "")
+                     + corpo + "\n\n---\n\n" + " · ".join(nav) + "\n")
+            (destino / f"{p['slug']}.md").write_text(texto, encoding="utf-8")
+
+        linhas = [f"# {r['titulo']}", "",
+                  f"> 📘 {r['intro']} **[{SITE}/docs/{idioma}/introducao.html]({SITE}/docs/{idioma}/introducao.html)**", "",
+                  f"[{r['outro']}](../{outro}/README.md)", ""]
+        for g in ORDEM_GRUPOS:
+            if not por_grupo[g]:
+                continue
+            linhas += [f"## {GRUPOS[idioma][g]}", "", "| | |", "|---|---|"]
+            for p in por_grupo[g]:
+                resumo = p["resumo"].replace("|", "\\|")
+                linhas.append(f"| [{p['titulo']}]({p['slug']}.md) | {resumo} |")
+            linhas.append("")
+        (destino / "README.md").write_text("\n".join(linhas), encoding="utf-8")
+    if problemas:
+        print("âncoras sem correspondente no Markdown:", problemas)
+    print("ok:", OUT_REPO)
+
+
 def main() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -534,6 +653,7 @@ def main() -> None:
                   '<a class="btn" href="/TinoDB-beta/docs/en/introducao.html">Docs</a></p></main>', "page-404"),
         encoding="utf-8")
     print("ok:", OUT)
+    exportar_repo()
 
 
 if __name__ == "__main__":

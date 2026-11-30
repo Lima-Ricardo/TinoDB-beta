@@ -1,11 +1,14 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Comece aqui (documentação)
-    url: https://github.com/Lima-Ricardo/TinoDB-beta/blob/main/docs/COMECE-AQUI.md
-    about: Instalação, primeiros passos e guias por perfil.
-  - name: Limitações conhecidas
-    url: https://github.com/Lima-Ricardo/TinoDB-beta/blob/main/docs/LIMITACOES.md
-    about: O que a beta ainda não faz (confira antes de relatar).
-  - name: Falha de segurança (relato privado)
+  - name: 📘 Manual (português) — site da documentação
+    url: https://lima-ricardo.github.io/TinoDB-beta/docs/pt/introducao.html
+    about: Instalação, primeiros passos e guias por perfil, com busca.
+  - name: 📘 Documentation (English) — docs website
+    url: https://lima-ricardo.github.io/TinoDB-beta/docs/en/introducao.html
+    about: Installation, first steps and role-based guides, searchable.
+  - name: Limitações conhecidas · Known limitations
+    url: https://lima-ricardo.github.io/TinoDB-beta/docs/pt/limitacoes.html
+    about: O que a beta ainda não faz (confira antes de relatar) · What the beta doesn't do yet (check before reporting).
+  - name: Falha de segurança (relato privado) · Security issue (private report)
     url: https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new
-    about: Não abra issue pública para falhas de segurança.
+    about: Não abra issue pública para falhas de segurança · Don't open a public issue for security problems.

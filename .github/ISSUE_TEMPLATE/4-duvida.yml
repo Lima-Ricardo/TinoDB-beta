@@ -1,26 +1,25 @@
-name: Dúvida
-description: Não sabe como fazer algo no TinoDB.
-title: "[Dúvida] "
+name: Dúvida · Question
+description: Não sabe como fazer algo no TinoDB · Not sure how to do something in TinoDB.
+title: "[Dúvida/Question] "
 labels: ["dúvida"]
 body:
   - type: markdown
     attributes:
       value: |
-        Antes, vale olhar o [Comece aqui](https://github.com/Lima-Ricardo/TinoDB-beta/blob/main/docs/COMECE-AQUI.md)
-        e a [referência](https://github.com/Lima-Ricardo/TinoDB-beta/blob/main/docs/REFERENCIA.md).
+        Antes, vale olhar o manual · Before asking, check the docs: [português](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/introducao.html) · [English](https://lima-ricardo.github.io/TinoDB-beta/docs/en/introducao.html) — e a referência de comandos · and the command reference: [A–Z](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/referencia-comandos.html) · [A–Z (EN)](https://lima-ricardo.github.io/TinoDB-beta/docs/en/referencia-comandos.html).
   - type: textarea
     id: pergunta
     attributes:
-      label: O que você quer fazer
+      label: O que você quer fazer · What you want to do
     validations:
       required: true
   - type: textarea
     id: tentou
     attributes:
-      label: O que já tentou
-      description: Comandos, SQL ou telas que usou (sem dados confidenciais).
+      label: O que já tentou · What you tried
+      description: Comandos, SQL ou telas que usou (sem dados confidenciais) · Commands, SQL or screens you used (no confidential data).
   - type: input
     id: versao
     attributes:
-      label: Versão
+      label: Versão · Version
       placeholder: "TinoDB 2.0.0-beta.1"
