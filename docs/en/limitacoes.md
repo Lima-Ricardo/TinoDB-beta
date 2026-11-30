@@ -20,6 +20,7 @@
 - The console shows up to **5,000 rows** per result.
 - `MATCH … AGAINST`: no `WITH QUERY EXPANSION`; Portuguese analyzer with basic English.
 - MVWs are fully recomputed when the database reopens.
+- **Automatic calendar after a restart:** when the database reopens (service restart), the `…calendario.datas` tables only come back with the first batch that has new data; until then, queries and MVWs that use the calendar fail with "table does not exist". To rebuild it right away, write any record (or run a load) and then `REFRESH`. Fix planned for the next beta.
 - A failing trigger doesn't undo the write that fired it.
 
 ## SQL
@@ -32,6 +33,7 @@
 ## Dashboards
 
 - Schedules run only while the page is open; no global filters, cross-filtering or DAX.
+- Dashboards are private to each account: sharing by link and a viewer role are planned. Full guide: [Charts and dashboards](graficos-visao-geral.md).
 - Definitions are stored by the console and **not included in `BACKUP`**: export them.
 
 ## Import

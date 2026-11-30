@@ -16,7 +16,7 @@ Repeated values on the axis are summed. Hover to see the numbers.
 
 ## Quick board
 
-On the chart, click **Pin to board**. The **Board** tab shows all pinned charts and re-runs their queries when opened. Under **Refresh**, choose *Manual*, 1, 5 or 15 minutes. Each chart respects the viewer's permissions.
+On the chart, click **Pin to board**. The **Board** tab shows all pinned charts and re-runs their queries when opened. Under **Refresh**, choose *Manual*, *30 minutes*, *1 hour* or *2 hours*. Full guide: [Charts and dashboards](graficos-visao-geral.md). Each chart respects the viewer's permissions.
 
 ## Dashboards
 

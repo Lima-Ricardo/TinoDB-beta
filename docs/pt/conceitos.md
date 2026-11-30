@@ -69,4 +69,4 @@ Por padrão o TinoDB só aceita conexões do próprio computador (`127.0.0.1`). 
 
 ---
 
-← Anterior: [O que é o TinoDB](introducao.md) · [Índice do manual](README.md) · Próximo: [Instalar e atualizar](instalacao.md) →
+← Anterior: [O que é o TinoDB](introducao.md) · [Índice do manual](README.md) · Próximo: [Você escolhe: um banco que não impõe](voce-escolhe.md) →

@@ -111,4 +111,4 @@ A suite of 64 common analytical queries runs on every release: 60 work. Not yet:
 
 ---
 
-← Previous: [My account, language and help](usuario-conta-ajuda.md) · [Docs contents](README.md) · Next: [Text: ordering, accents and search](analista-busca-texto.md) →
+← Previous: [Native or external tool?](graficos-ferramentas-externas.md) · [Docs contents](README.md) · Next: [Text: ordering, accents and search](analista-busca-texto.md) →

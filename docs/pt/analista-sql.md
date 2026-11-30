@@ -111,4 +111,4 @@ Uma bateria de 64 consultas comuns de análise roda a cada versão: 60 funcionam
 
 ---
 
-← Anterior: [Minha conta, idioma e ajuda](usuario-conta-ajuda.md) · [Índice do manual](README.md) · Próximo: [Texto: ordem, acentos e busca](analista-busca-texto.md) →
+← Anterior: [Nativo ou ferramenta externa?](graficos-ferramentas-externas.md) · [Índice do manual](README.md) · Próximo: [Texto: ordem, acentos e busca](analista-busca-texto.md) →

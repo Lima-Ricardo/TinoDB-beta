@@ -252,3 +252,13 @@ pre .n { color: #b5e48c; }
 }
 .notfound { max-width: 640px; margin: 80px auto; padding: 0 24px; text-align: center; }
 .notfound h1 { font-size: 4rem; margin: 0; color: var(--blue); }
+
+/* Seção "você escolhe" (gráficos nativos ou ferramenta de BI) */
+.viz { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; align-items: start; margin-top: 28px; }
+.viz-cards { display: grid; gap: 14px; }
+.viz-cards .card { padding: 18px 20px; }
+.viz-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 0; }
+.viz-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+@media (max-width: 900px) { .viz { grid-template-columns: 1fr; } }
+.btn-line { background: var(--bg); color: var(--blue); border: 1px solid #b9cdea; }
+.btn-line:hover { border-color: var(--blue); }

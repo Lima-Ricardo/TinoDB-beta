@@ -278,7 +278,7 @@ Valores repetidos no eixo são somados. Passe o mouse para ver os números.
 
 ## Painel rápido
 
-No gráfico, clique em **Fixar no painel**. A aba **Painel** mostra todos os gráficos fixados e roda as consultas de novo ao abrir. Em **Atualização**, escolha *Manual*, 1, 5 ou 15 minutos. Cada gráfico respeita as permissões de quem está vendo.
+No gráfico, clique em **Fixar no painel**. A aba **Painel** mostra todos os gráficos fixados e roda as consultas de novo ao abrir. Em **Atualização**, escolha *Manual*, *30 minutos*, *1 hora* ou *2 horas*. Guia completo: [Gráficos e dashboards](doc:graficos-visao-geral). Cada gráfico respeita as permissões de quem está vendo.
 
 ## Dashboards
 

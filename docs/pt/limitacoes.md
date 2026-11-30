@@ -19,6 +19,7 @@
 - A interface mostra até **5.000 linhas** por resultado.
 - `MATCH … AGAINST`: sem `WITH QUERY EXPANSION`; analisador de português e o básico do inglês.
 - MVWs são recalculadas inteiras ao reabrir o banco.
+- **Calendário automático depois de reiniciar:** ao reabrir o banco (reiniciar o serviço), as tabelas `…calendario.datas` só voltam no primeiro lote com dados novos; até lá, consultas e MVWs que usam o calendário dão "tabela não existe". Para recriar na hora, grave qualquer registro (ou rode uma carga) e depois `REFRESH`. Correção prevista para a próxima beta.
 - Gatilho que falha não desfaz a gravação que o disparou.
 
 ## SQL
@@ -31,6 +32,7 @@
 ## Dashboards
 
 - Agenda só com a página aberta no navegador; sem filtros globais, seleção cruzada nem DAX.
+- Dashboards privados de cada conta: compartilhar por link e papel de visualizador estão planejados. Guia completo: [Gráficos e dashboards](graficos-visao-geral.md).
 - As definições ficam no console e **não entram no `BACKUP`**: exporte-as.
 
 ## Importação

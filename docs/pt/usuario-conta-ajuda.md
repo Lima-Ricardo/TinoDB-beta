@@ -59,4 +59,4 @@ O botão **?** no topo abre o **guia** da própria interface, com explicações 
 
 ---
 
-← Anterior: [Gráficos, painel e dashboards](usuario-graficos-dashboards.md) · [Índice do manual](README.md) · Próximo: [Consultas SQL](analista-sql.md) →
+← Anterior: [Gráficos, painel e dashboards](usuario-graficos-dashboards.md) · [Índice do manual](README.md) · Próximo: [Visualização nativa: visão geral](graficos-visao-geral.md) →

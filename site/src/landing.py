@@ -67,6 +67,11 @@ T = {
             ("Segurança", "Usuários, papéis, MFA, segurança por linha, colunas sensíveis mascaradas e auditoria."),
             ("Operação", "Backup cifrado com o banco ligado, lixeira com UNDROP, VACUUM, OPTIMIZE e painel do DBA."),
         ],
+        "k_viz": "Você escolhe", "h_viz": "Gráficos nativos ou a sua ferramenta de BI",
+        "i_viz": "O TinoDB não impõe nada. Ele traz <strong>dashboards nativos</strong> (indicadores, gráficos, tabelas, páginas, tema e modo TV), sem instalar nada e sem licença. Se a empresa já usa Power BI, Excel ou outra ferramenta, é só conectar. Os dois caminhos leem os mesmos dados, com as mesmas medidas e permissões.",
+        "viz": [("Nativo", "Gráfico em um clique no resultado, Painel com os gráficos fixados e dashboards completos dentro do próprio banco."), ("Sua ferramenta", "Power BI pelo conector PostgreSQL, com a estrela e as medidas prontas (TMDL); Excel e qualquer cliente Postgres."), ("As duas", "Operação olhando o dashboard nativo na TV; diretoria no Power BI. Mesmo modelo, mesma regra de negócio.")],
+        "viz_btn": "Guia de gráficos e dashboards", "viz_ex": "Ver o exemplo do laboratório",
+        "viz_alt": "Dashboard nativo do TinoDB com dados fictícios de um laboratório",
         "k4": "Para cada perfil", "h_perf": "Um manual feito para quem vai usar",
         "i_perf": "O manual é organizado por perfil, como no Microsoft Learn. Comece pelo seu.",
         "perf": [
@@ -131,6 +136,11 @@ T = {
             ("Security", "Users, roles, MFA, row-level security, masked sensitive columns and auditing."),
             ("Operations", "Encrypted online backups, recycle bin with UNDROP, VACUUM, OPTIMIZE and a DBA dashboard."),
         ],
+        "k_viz": "Your choice", "h_viz": "Native charts or your own BI tool",
+        "i_viz": "TinoDB imposes nothing. It ships <strong>native dashboards</strong> (KPIs, charts, tables, pages, theme and TV mode) with nothing to install and no license. If your company already uses Power BI, Excel or another tool, just connect it. Both paths read the same data, with the same measures and permissions.",
+        "viz": [("Native", "One-click charts on any result, a Board with pinned charts and full dashboards inside the database itself."), ("Your tool", "Power BI through the PostgreSQL connector, with the star schema and measures ready (TMDL); Excel and any Postgres client."), ("Both", "Operations watch the native dashboard on a TV; management uses Power BI. Same model, same business rules.")],
+        "viz_btn": "Charts and dashboards guide", "viz_ex": "See the lab example",
+        "viz_alt": "Native TinoDB dashboard with fictitious lab data",
         "k4": "For every role", "h_perf": "Docs written for the people who use it",
         "i_perf": "The documentation is organized by role, like Microsoft Learn. Start with yours.",
         "perf": [
@@ -175,6 +185,8 @@ def pagina(idioma: str, base: str) -> str:
         f'<ul>{"".join(f"<li>{x}</li>" for x in itens)}</ul><span class="more">{t["mais"]}</span></a>'
         for slug, quem, titulo, itens in t["perf"]
     )
+    viz = "".join(f'<div class="card"><div class="ico">{n + 1}</div><h3>{h}</h3><p>{p}</p></div>' for n, (h, p) in enumerate(t["viz"]))
+    lab = f"{base}assets/img/pt/lab-visao-geral.jpg"
     num = "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in t["num"])
     def tam(t: str) -> str:
         return t if idioma == "pt" else t.replace(",", ".")
@@ -220,17 +232,27 @@ def pagina(idioma: str, base: str) -> str:
   <div class="grid c4">{func}</div>
 </section>
 
-<section class="section alt" id="perfis"><div class="wrap">
+<section class="section alt" id="graficos"><div class="wrap">
+  <span class="kicker">{t['k_viz']}</span><h2>{t['h_viz']}</h2><p class="intro">{t['i_viz']}</p>
+  <div class="viz">
+    <div class="viz-cards">{viz}
+      <p class="viz-links"><a class="btn btn-primary" href="{docs}graficos-visao-geral.html">{t['viz_btn']}</a> <a class="btn btn-line" href="{docs}graficos-exemplo-laboratorio.html">{t['viz_ex']}</a></p>
+    </div>
+    <a class="viz-shot" href="{docs}graficos-exemplo-laboratorio.html"><img src="{lab}" alt="{t['viz_alt']}" loading="lazy"></a>
+  </div>
+</div></section>
+
+<section class="section" id="perfis"><div class="wrap">
   <span class="kicker">{t['k4']}</span><h2>{t['h_perf']}</h2><p class="intro">{t['i_perf']}</p>
   <div class="grid c3">{perf}</div>
 </div></section>
 
-<section class="section" id="numeros">
+<section class="section alt" id="numeros"><div class="wrap">
   <span class="kicker">{t['k5']}</span><h2>{t['h_num']}</h2><p class="intro">{t['i_num']}</p>
   <div class="numbers">{num}</div>
-</section>
+</div></section>
 
-<section class="section alt" id="download"><div class="wrap">
+<section class="section" id="download"><div class="wrap">
   <span class="kicker">{t['k6']}</span><h2>{t['h_dl']}</h2><p class="intro">{t['i_dl']}</p>
   <div class="dl">
     <div class="dl-main">

@@ -59,4 +59,4 @@ The **?** button at the top opens the console's **guide**, explaining each part,
 
 ---
 
-← Previous: [Charts, board and dashboards](usuario-graficos-dashboards.md) · [Docs contents](README.md) · Next: [SQL queries](analista-sql.md) →
+← Previous: [Charts, board and dashboards](usuario-graficos-dashboards.md) · [Docs contents](README.md) · Next: [Native visualization: overview](graficos-visao-geral.md) →

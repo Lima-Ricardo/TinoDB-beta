@@ -14,6 +14,16 @@
 
 O manual é organizado por perfil (**usuário geral**, **analista de dados**, **desenvolvedor**, **engenheiro de dados** e **DBA**) e explica cada funcionalidade com o que ela é, para que serve, a sintaxe e exemplos, com telas do produto.
 
+### 📊 Gráficos nativos ou a sua ferramenta de BI: você escolhe
+
+O TinoDB **não impõe** um caminho. Ele traz **gráficos e dashboards nativos** (indicadores, barras, linhas, pizza, tabelas, páginas, tema, modo TV e agenda), sem instalar nada e sem licença, **e** um conector PostgreSQL para o Power BI, o Excel ou a ferramenta de dataviz que você já usa. Os dois caminhos leem os mesmos dados, com as mesmas medidas e permissões.
+
+![Dashboard nativo do TinoDB com dados fictícios de um laboratório](site/src/assets/img/pt/lab-visao-geral.jpg)
+
+- [Você escolhe: um banco que não impõe](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/voce-escolhe.html)
+- [Guia de gráficos e dashboards](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/graficos-visao-geral.html)
+- [Exemplo completo: laboratório de análises](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/graficos-exemplo-laboratorio.html) · arquivos em [`exemplos/laboratorio`](exemplos/laboratorio/)
+
 ---
 
 O TinoDB é um banco de dados que recebe **JSON** das suas aplicações e APIs do
@@ -72,9 +82,10 @@ Passo a passo com telas: [Instalar e atualizar](https://lima-ricardo.github.io/T
 | Desenvolvedor | [Conectar pelo protocolo Postgres](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/dev-conexao.html) e [API HTTP](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/dev-api-http.html) |
 | Engenheiro de dados | [Do JSON à estrela](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/eng-explore-parse.html) |
 | DBA | [Serviço e configuração](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/dba-servico-config.html) |
+| Quer gráficos e dashboards | [Gráficos e dashboards](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/graficos-visao-geral.html) e o [exemplo do laboratório](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/graficos-exemplo-laboratorio.html) |
 | Quer ver tudo funcionando | [Do JSON à estrela em 10 minutos](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/inicio-rapido.html) |
 
-Também: [todos os comandos (A–Z)](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/referencia-comandos.html) · [limitações da beta](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/limitacoes.html) · [notas da v2.0.0-beta.1](docs/NOTAS-2.0.0-beta.1.md) · dados de exemplo: [`exemplos/pedidos_api.ndjson`](exemplos/pedidos_api.ndjson).
+Também: [todos os comandos (A–Z)](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/referencia-comandos.html) · [limitações da beta](https://lima-ricardo.github.io/TinoDB-beta/docs/pt/limitacoes.html) · [notas da v2.0.0-beta.1](docs/NOTAS-2.0.0-beta.1.md) · dados de exemplo: [`exemplos/pedidos_api.ndjson`](exemplos/pedidos_api.ndjson) e [`exemplos/laboratorio`](exemplos/laboratorio/).
 
 ## Relatar um problema ou sugerir
 

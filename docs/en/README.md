@@ -10,6 +10,7 @@
 |---|---|
 | [What is TinoDB](introducao.md) | TinoDB is a database that writes JSON like a NoSQL store and serves the same data to analytics as facts and dimensions (Kimball model), ready for SQL and Power BI. |
 | [Core concepts](conceitos.md) | The eight concepts that explain how TinoDB thinks: catalog, section and table; fact, dimension and bridge; write engine and analytics; permanent rules; idempotency; quarantine; batch; data format. |
+| [Your choice: a database that doesn't impose](voce-escolhe.md) | TinoDB is not opinionated: it ships with sensible defaults, but you decide. That applies to visualizing data (native charts and dashboards, your own BI tool, or both), to writing, to modeling and to taking your data elsewhere. |
 | [Install and upgrade](instalacao.md) | How to download, install and upgrade TinoDB 2.0 on Windows, Linux and macOS, and where everything lives after installation. |
 | [From JSON to star schema in 10 minutes](inicio-rapido.md) | A short, complete walkthrough: create the landing area, write JSON, let TinoDB suggest the model, create the rules and query the star schema. |
 
@@ -23,6 +24,19 @@
 | [Query without writing SQL](usuario-consultar-sem-sql.md) | How to open a table's data, filter the result and build questions by clicking with the visual builder, without knowing SQL. |
 | [Charts, board and dashboards](usuario-graficos-dashboards.md) | How to turn a result into a chart, pin it to the Board, and build dashboards with pages, cards, indicators and automatic refresh. |
 | [My account, language and help](usuario-conta-ajuda.md) | Change your password, turn on two-step verification, switch language and theme, sign out, and what to do when something does not work. |
+
+## Charts and dashboards
+
+| | |
+|---|---|
+| [Native visualization: overview](graficos-visao-geral.md) | TinoDB has charts and dashboards inside the database itself, with nothing to install. They are optional: you decide whether to use the native visualization, your BI tool, or both. |
+| [Quick chart and Board](graficos-rapido-painel.md) | Turn any result into a chart with one click and pin the important ones to the Board tab, which re-runs the queries on its own. |
+| [Dashboards step by step](graficos-dashboards.md) | Build a dashboard with pages, KPIs, charts and tables: create, test each card, save, edit, copy, export and import. |
+| [Cards, measures and filters](graficos-cartoes.md) | Two ways to calculate a card: ready-made SQL (with the database measures) or context measures built in the dashboard itself; plus visual and page filters. |
+| [Appearance, pages, layout and TV mode](graficos-aparencia.md) | Customize each card and the whole dashboard: format, palette, pages, free layout, theme, logo, Figma background, navigation, schedule and presentation mode. |
+| [Complete example: clinical lab](graficos-exemplo-laboratorio.md) | From JSON to a three-page dashboard: a fictitious lab with 29 thousand visits and 87 thousand tests, modeled as a star, with measures, an MVW and native visualization. |
+| [Best practices and choosing a chart](graficos-boas-praticas.md) | Which chart answers which question, how to keep dashboards fast and secure, and common mistakes. |
+| [Native or external tool?](graficos-ferramentas-externas.md) | When to use TinoDB dashboards, when to use Power BI, Excel or another tool, and how to use both together. |
 
 ## Data analyst
 

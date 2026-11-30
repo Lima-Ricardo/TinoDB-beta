@@ -14,6 +14,16 @@
 
 The docs are organized by role (**general user**, **data analyst**, **developer**, **data engineer** and **DBA**) and explain every feature: what it is, what it is for, its syntax and examples, with product screenshots.
 
+### 📊 Native charts or your own BI tool: your choice
+
+TinoDB **doesn't impose** a path. It ships **native charts and dashboards** (KPIs, bars, lines, pie, tables, pages, theme, TV mode and scheduling) with nothing to install and no license, **and** a PostgreSQL connector for Power BI, Excel or whatever dataviz tool you already use. Both paths read the same data, with the same measures and permissions.
+
+![Native TinoDB dashboard with fictitious lab data](site/src/assets/img/pt/lab-visao-geral.jpg)
+
+- [Your choice: a database that doesn't impose](https://lima-ricardo.github.io/TinoDB-beta/docs/en/voce-escolhe.html)
+- [Charts and dashboards guide](https://lima-ricardo.github.io/TinoDB-beta/docs/en/graficos-visao-geral.html)
+- [Complete example: clinical lab](https://lima-ricardo.github.io/TinoDB-beta/docs/en/graficos-exemplo-laboratorio.html) · files in [`exemplos/laboratorio`](exemplos/laboratorio/)
+
 ---
 
 TinoDB is a database that takes **JSON** from your applications and APIs the
@@ -73,9 +83,10 @@ Step by step with screenshots: [Install and upgrade](https://lima-ricardo.github
 | Developer | [Connect over the Postgres protocol](https://lima-ricardo.github.io/TinoDB-beta/docs/en/dev-conexao.html) and [HTTP API](https://lima-ricardo.github.io/TinoDB-beta/docs/en/dev-api-http.html) |
 | Data engineer | [From JSON to star schema](https://lima-ricardo.github.io/TinoDB-beta/docs/en/eng-explore-parse.html) |
 | DBA | [Service and configuration](https://lima-ricardo.github.io/TinoDB-beta/docs/en/dba-servico-config.html) |
+| Want charts and dashboards | [Charts and dashboards](https://lima-ricardo.github.io/TinoDB-beta/docs/en/graficos-visao-geral.html) and the [lab example](https://lima-ricardo.github.io/TinoDB-beta/docs/en/graficos-exemplo-laboratorio.html) |
 | Want to see it all working | [From JSON to star schema in 10 minutes](https://lima-ricardo.github.io/TinoDB-beta/docs/en/inicio-rapido.html) |
 
-Also: [all commands (A–Z)](https://lima-ricardo.github.io/TinoDB-beta/docs/en/referencia-comandos.html) · [beta limitations](https://lima-ricardo.github.io/TinoDB-beta/docs/en/limitacoes.html) · [v2.0.0-beta.1 release notes](docs/NOTAS-2.0.0-beta.1.md#english) · sample data: [`exemplos/pedidos_api.ndjson`](exemplos/pedidos_api.ndjson).
+Also: [all commands (A–Z)](https://lima-ricardo.github.io/TinoDB-beta/docs/en/referencia-comandos.html) · [beta limitations](https://lima-ricardo.github.io/TinoDB-beta/docs/en/limitacoes.html) · [v2.0.0-beta.1 release notes](docs/NOTAS-2.0.0-beta.1.md#english) · sample data: [`exemplos/pedidos_api.ndjson`](exemplos/pedidos_api.ndjson) and [`exemplos/laboratorio`](exemplos/laboratorio/).
 
 ## Report a problem or suggest something
 

@@ -1,0 +1,521 @@
+{
+ "formato": "tinodb-dashboard-v1",
+ "dashboard": {
+  "id": "",
+  "nome": "Vitalis Diagnósticos · Operação 2026",
+  "catalogo": "lab",
+  "secao": "gold",
+  "atualizada": 0,
+  "intervalo": 1800,
+  "paginas": [
+   {
+    "id": "geral",
+    "nome": "Visão geral"
+   },
+   {
+    "id": "qualidade",
+    "nome": "Qualidade e prazo"
+   },
+   {
+    "id": "epidemio",
+    "nome": "Epidemiologia"
+   }
+  ],
+  "cards": [
+   {
+    "id": "868d40d2-bef0-4c08-be30-cc74a1327cfc",
+    "titulo": "Faturamento",
+    "tipo": "indicador",
+    "sql": "SELECT faturamento FROM lab.fatos.exames f",
+    "grafico": null,
+    "apresentacao": {
+     "pagina": "geral",
+     "formato": "moeda",
+     "casas": 0,
+     "paleta": "oceano",
+     "posicao": {
+      "x": 0,
+      "y": 0,
+      "w": 24.2,
+      "h": 21
+     }
+    }
+   },
+   {
+    "id": "e79c24b7-c985-46f9-8f50-49d91e2bff7a",
+    "titulo": "Atendimentos",
+    "tipo": "indicador",
+    "sql": "SELECT atendimentos FROM lab.fatos.exames f",
+    "grafico": null,
+    "apresentacao": {
+     "pagina": "geral",
+     "casas": 0,
+     "paleta": "floresta",
+     "posicao": {
+      "x": 25.27,
+      "y": 0,
+      "w": 24.2,
+      "h": 21
+     }
+    }
+   },
+   {
+    "id": "1f3cf854-c99d-4531-ac5f-1e5c4e1f7f48",
+    "titulo": "Ticket médio",
+    "tipo": "indicador",
+    "sql": "SELECT ticket_medio FROM lab.fatos.exames f",
+    "grafico": null,
+    "apresentacao": {
+     "pagina": "geral",
+     "formato": "moeda",
+     "casas": 2,
+     "paleta": "executivo",
+     "posicao": {
+      "x": 50.54,
+      "y": 0,
+      "w": 24.2,
+      "h": 21
+     }
+    }
+   },
+   {
+    "id": "c27afd43-2c68-4c66-bd4e-fd18f96d68d9",
+    "titulo": "Laudos no prazo",
+    "tipo": "indicador",
+    "sql": "SELECT pct_no_prazo / 100 AS valor FROM lab.fatos.exames f",
+    "grafico": null,
+    "apresentacao": {
+     "pagina": "geral",
+     "formato": "percentual",
+     "casas": 1,
+     "paleta": "porDoSol",
+     "posicao": {
+      "x": 75.8,
+      "y": 0,
+      "w": 24.2,
+      "h": 21
+     }
+    }
+   },
+   {
+    "id": "6b1f2cab-072f-4aa4-9e4b-ac64bc2cc7bc",
+    "titulo": "Faturamento por mês",
+    "tipo": "grafico",
+    "sql": "SELECT c.mes_ano AS mes, faturamento FROM lab.fatos.exames f JOIN lab.calendario.datas c ON f.data = c.data ORDER BY c.mes_ano",
+    "grafico": {
+     "tipo": "linhas",
+     "x": "mes",
+     "y": [
+      "faturamento"
+     ]
+    },
+    "apresentacao": {
+     "pagina": "geral",
+     "largura": 2,
+     "formato": "moeda",
+     "casas": 0,
+     "subtitulo": "pico em mar–abr com a temporada de dengue",
+     "posicao": {
+      "x": 0,
+      "y": 23,
+      "w": 58,
+      "h": 37
+     }
+    }
+   },
+   {
+    "id": "19663ecd-5669-4f61-9d42-484e6366a83a",
+    "titulo": "Faturamento por unidade",
+    "tipo": "grafico",
+    "sql": "SELECT REPLACE(u.unidade, 'Vitalis ', '') AS unidade, faturamento FROM lab.fatos.exames f JOIN lab.cadastro.unidades u ON f.unidade_id = u.unidade_id ORDER BY faturamento DESC",
+    "grafico": {
+     "tipo": "barras",
+     "x": "unidade",
+     "y": [
+      "faturamento"
+     ]
+    },
+    "apresentacao": {
+     "pagina": "geral",
+     "formato": "moeda",
+     "casas": 0,
+     "rotulos": true,
+     "posicao": {
+      "x": 59,
+      "y": 23,
+      "w": 41,
+      "h": 37
+     }
+    }
+   },
+   {
+    "id": "d195079e-a7be-4e54-a0d8-b23ccefb7cd7",
+    "titulo": "Exames por setor",
+    "tipo": "grafico",
+    "sql": "SELECT e.setor, qtd_exames FROM lab.fatos.exames f JOIN lab.cadastro.exames e ON f.exame_id = e.exame_id ORDER BY qtd_exames DESC",
+    "grafico": {
+     "tipo": "pizza",
+     "x": "setor",
+     "y": [
+      "qtd_exames"
+     ]
+    },
+    "apresentacao": {
+     "pagina": "geral",
+     "paleta": "executivo",
+     "posicao": {
+      "x": 0,
+      "y": 62,
+      "w": 30,
+      "h": 38
+     }
+    }
+   },
+   {
+    "id": "3e422bf5-d87e-474a-8704-6b90b8992376",
+    "titulo": "Atendimentos por tipo de convênio",
+    "tipo": "grafico",
+    "sql": "SELECT v.tipo_convenio, atendimentos FROM lab.fatos.exames f JOIN lab.cadastro.convenios v ON f.convenio_id = v.convenio_id ORDER BY atendimentos DESC",
+    "grafico": {
+     "tipo": "pizza",
+     "x": "tipo_convenio",
+     "y": [
+      "atendimentos"
+     ]
+    },
+    "apresentacao": {
+     "pagina": "geral",
+     "paleta": "floresta",
+     "posicao": {
+      "x": 31,
+      "y": 62,
+      "w": 30,
+      "h": 38
+     }
+    }
+   },
+   {
+    "id": "e81e9613-d589-454a-9ddd-ac9c0e5f2872",
+    "titulo": "Top 10 exames",
+    "tipo": "tabela",
+    "sql": "SELECT e.exame, qtd_exames AS exames, faturamento FROM lab.fatos.exames f JOIN lab.cadastro.exames e ON f.exame_id = e.exame_id ORDER BY faturamento DESC LIMIT 10",
+    "grafico": null,
+    "apresentacao": {
+     "pagina": "geral",
+     "formato": "numero",
+     "casas": 0,
+     "posicao": {
+      "x": 62,
+      "y": 62,
+      "w": 38,
+      "h": 38
+     }
+    }
+   },
+   {
+    "id": "c342a9bc-afa7-4a70-92b9-ee98db2d50e4",
+    "titulo": "Tempo médio de liberação (h)",
+    "tipo": "indicador",
+    "sql": "SELECT tat_medio FROM lab.fatos.exames f",
+    "grafico": null,
+    "apresentacao": {
+     "pagina": "qualidade",
+     "casas": 1,
+     "paleta": "oceano",
+     "posicao": {
+      "x": 0,
+      "y": 0,
+      "w": 24.2,
+      "h": 21
+     }
+    }
+   },
+   {
+    "id": "0ec610ce-faa4-44a1-a2ed-a1c084be9836",
+    "titulo": "Recoletas",
+    "tipo": "indicador",
+    "sql": "SELECT pct_recoleta / 100 AS valor FROM lab.fatos.exames f",
+    "grafico": null,
+    "apresentacao": {
+     "pagina": "qualidade",
+     "formato": "percentual",
+     "casas": 2,
+     "paleta": "porDoSol",
+     "posicao": {
+      "x": 25.27,
+      "y": 0,
+      "w": 24.2,
+      "h": 21
+     }
+    }
+   },
+   {
+    "id": "6f5a759d-cd39-4dc8-bdf1-65219ab5c557",
+    "titulo": "Resultados críticos",
+    "tipo": "indicador",
+    "sql": "SELECT pct_critico / 100 AS valor FROM lab.fatos.exames f",
+    "grafico": null,
+    "apresentacao": {
+     "pagina": "qualidade",
+     "formato": "percentual",
+     "casas": 2,
+     "paleta": "executivo",
+     "posicao": {
+      "x": 50.54,
+      "y": 0,
+      "w": 24.2,
+      "h": 21
+     }
+    }
+   },
+   {
+    "id": "eb3da24b-ba38-458c-a570-90a818bc42a1",
+    "titulo": "Exames por atendimento",
+    "tipo": "indicador",
+    "sql": "SELECT exames_por_atendimento FROM lab.fatos.exames f",
+    "grafico": null,
+    "apresentacao": {
+     "pagina": "qualidade",
+     "casas": 2,
+     "paleta": "floresta",
+     "posicao": {
+      "x": 75.8,
+      "y": 0,
+      "w": 24.2,
+      "h": 21
+     }
+    }
+   },
+   {
+    "id": "9b5f1f68-36ca-43fd-8f71-780fe3b5e565",
+    "titulo": "% de laudos no prazo: Campinas × demais",
+    "tipo": "grafico",
+    "sql": "SELECT c.mes_ano AS mes, 100.0 * SUM(CASE WHEN f.unidade_id = 'U04' THEN f.no_prazo END) / SUM(CASE WHEN f.unidade_id = 'U04' THEN 1 END) AS campinas, 100.0 * SUM(CASE WHEN f.unidade_id <> 'U04' THEN f.no_prazo END) / SUM(CASE WHEN f.unidade_id <> 'U04' THEN 1 END) AS demais_unidades FROM lab.fatos.exames f JOIN lab.calendario.datas c ON f.data = c.data GROUP BY c.mes_ano ORDER BY c.mes_ano",
+    "grafico": {
+     "tipo": "linhas",
+     "x": "mes",
+     "y": [
+      "campinas",
+      "demais_unidades"
+     ]
+    },
+    "apresentacao": {
+     "pagina": "qualidade",
+     "casas": 1,
+     "paleta": "porDoSol",
+     "subtitulo": "julho: analisador de bioquímica parado em Campinas",
+     "posicao": {
+      "x": 0,
+      "y": 23,
+      "w": 55,
+      "h": 37
+     }
+    }
+   },
+   {
+    "id": "fde99cb6-e617-4159-91f3-f205aac14e48",
+    "titulo": "Tempo médio por setor (h)",
+    "tipo": "grafico",
+    "sql": "SELECT e.setor, tat_medio FROM lab.fatos.exames f JOIN lab.cadastro.exames e ON f.exame_id = e.exame_id ORDER BY tat_medio DESC",
+    "grafico": {
+     "tipo": "barras",
+     "x": "setor",
+     "y": [
+      "tat_medio"
+     ]
+    },
+    "apresentacao": {
+     "pagina": "qualidade",
+     "casas": 1,
+     "rotulos": true,
+     "posicao": {
+      "x": 56,
+      "y": 23,
+      "w": 44,
+      "h": 37
+     }
+    }
+   },
+   {
+    "id": "533e950e-c43b-4d46-831c-feeaa408ed72",
+    "titulo": "Recoleta por unidade (%)",
+    "tipo": "grafico",
+    "sql": "SELECT REPLACE(u.unidade, 'Vitalis ', '') AS unidade, pct_recoleta FROM lab.fatos.exames f JOIN lab.cadastro.unidades u ON f.unidade_id = u.unidade_id ORDER BY pct_recoleta DESC",
+    "grafico": {
+     "tipo": "barras",
+     "x": "unidade",
+     "y": [
+      "pct_recoleta"
+     ]
+    },
+    "apresentacao": {
+     "pagina": "qualidade",
+     "casas": 2,
+     "rotulos": true,
+     "paleta": "porDoSol",
+     "posicao": {
+      "x": 0,
+      "y": 62,
+      "w": 42,
+      "h": 38
+     }
+    }
+   },
+   {
+    "id": "b3a842b9-492c-4dce-8d5e-9af7d519b2a2",
+    "titulo": "Desempenho por unidade em julho",
+    "tipo": "tabela",
+    "sql": "SELECT unidade, CAST(qtd_exames AS VARCHAR) AS exames, tat_medio AS \"tempo médio (h)\", pct_no_prazo AS \"% no prazo\", pct_recoleta AS \"% recoleta\" FROM lab.gold.desempenho_mensal WHERE mes_ano = '2026-07' ORDER BY pct_no_prazo",
+    "grafico": null,
+    "apresentacao": {
+     "pagina": "qualidade",
+     "largura": 2,
+     "casas": 1,
+     "subtitulo": "lido da MVW lab.gold.desempenho_mensal",
+     "posicao": {
+      "x": 43,
+      "y": 62,
+      "w": 57,
+      "h": 38
+     }
+    }
+   },
+   {
+    "id": "78e363f6-f19a-47fc-b913-7df843c561a7",
+    "titulo": "Sorologia de dengue por mês",
+    "tipo": "grafico",
+    "sql": "SELECT c.mes_ano AS mes, qtd_exames FROM lab.fatos.exames f JOIN lab.calendario.datas c ON f.data = c.data WHERE f.exame_id = 'DNG' ORDER BY c.mes_ano",
+    "grafico": {
+     "tipo": "linhas",
+     "x": "mes",
+     "y": [
+      "qtd_exames"
+     ]
+    },
+    "apresentacao": {
+     "pagina": "epidemio",
+     "largura": 2,
+     "paleta": "porDoSol",
+     "subtitulo": "exames NS1 solicitados",
+     "posicao": {
+      "x": 0,
+      "y": 0,
+      "w": 62,
+      "h": 48
+     }
+    }
+   },
+   {
+    "id": "9e3229d1-bb3a-460e-9bb1-10f6700e86f0",
+    "titulo": "Atendimentos por faixa etária",
+    "tipo": "grafico",
+    "sql": "SELECT f.faixa_etaria, atendimentos FROM lab.fatos.exames f ORDER BY f.faixa_etaria",
+    "grafico": {
+     "tipo": "barras",
+     "x": "faixa_etaria",
+     "y": [
+      "atendimentos"
+     ]
+    },
+    "apresentacao": {
+     "pagina": "epidemio",
+     "rotulos": true,
+     "posicao": {
+      "x": 63,
+      "y": 0,
+      "w": 37,
+      "h": 48
+     }
+    }
+   },
+   {
+    "id": "1d4eb54b-f057-4b7d-94b6-016e46258ac0",
+    "titulo": "Atendimentos por sexo",
+    "tipo": "grafico",
+    "sql": "SELECT CASE f.sexo WHEN 'F' THEN 'Feminino' ELSE 'Masculino' END AS sexo, atendimentos FROM lab.fatos.exames f ORDER BY sexo",
+    "grafico": {
+     "tipo": "pizza",
+     "x": "sexo",
+     "y": [
+      "atendimentos"
+     ]
+    },
+    "apresentacao": {
+     "pagina": "epidemio",
+     "paleta": "executivo",
+     "posicao": {
+      "x": 0,
+      "y": 50,
+      "w": 33,
+      "h": 50
+     }
+    }
+   },
+   {
+    "id": "54064419-fb7b-442f-b73e-e41e199749e7",
+    "titulo": "Exames respiratórios (RT-PCR) por mês",
+    "tipo": "grafico",
+    "sql": "SELECT c.mes_ano AS mes, qtd_exames FROM lab.fatos.exames f JOIN lab.calendario.datas c ON f.data = c.data WHERE f.exame_id = 'COV' ORDER BY c.mes_ano",
+    "grafico": {
+     "tipo": "barras",
+     "x": "mes",
+     "y": [
+      "qtd_exames"
+     ]
+    },
+    "apresentacao": {
+     "pagina": "epidemio",
+     "paleta": "executivo",
+     "subtitulo": "alta no inverno (jun–jul)",
+     "posicao": {
+      "x": 34,
+      "y": 50,
+      "w": 32,
+      "h": 50
+     }
+    }
+   },
+   {
+    "id": "f67204f7-0400-4cd5-8c16-e1da2b2d978a",
+    "titulo": "Coleta domiciliar por região",
+    "tipo": "grafico",
+    "sql": "SELECT u.regiao, atendimentos FROM lab.fatos.exames f JOIN lab.cadastro.unidades u ON f.unidade_id = u.unidade_id WHERE f.canal = 'Domiciliar' ORDER BY atendimentos DESC",
+    "grafico": {
+     "tipo": "barras",
+     "x": "regiao",
+     "y": [
+      "atendimentos"
+     ]
+    },
+    "apresentacao": {
+     "pagina": "epidemio",
+     "paleta": "floresta",
+     "rotulos": true,
+     "posicao": {
+      "x": 67,
+      "y": 50,
+      "w": 33,
+      "h": 50
+     }
+    }
+   }
+  ],
+  "medidas": [],
+  "opcoes": {
+   "fuso": "America/Sao_Paulo",
+   "agenda": {
+    "tipo": "intervalo",
+    "minutos": 30,
+    "hora": "07:00",
+    "dias": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "dia": 1
+   }
+  }
+ }
+}

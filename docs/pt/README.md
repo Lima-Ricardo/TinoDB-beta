@@ -10,6 +10,7 @@
 |---|---|
 | [O que é o TinoDB](introducao.md) | O TinoDB é um banco de dados que grava JSON como um NoSQL e entrega os mesmos dados ao analítico como fato e dimensão (modelo Kimball), prontos para SQL e para o Power BI. |
 | [Conceitos essenciais](conceitos.md) | Os oito conceitos que explicam como o TinoDB pensa: catálogo, seção e tabela; fato, dimensão e ponte; motor de gravação e analítico; regras permanentes; idempotência; quarentena; lote; formato dos dados. |
+| [Você escolhe: um banco que não impõe](voce-escolhe.md) | O TinoDB não é arbitrário: traz padrões prontos, mas quem decide é você. Isso vale para visualizar os dados (gráficos e dashboards nativos, sua ferramenta de BI ou as duas), para gravar, para modelar e para levar os dados para fora. |
 | [Instalar e atualizar](instalacao.md) | Como baixar, instalar e atualizar o TinoDB 2.0 no Windows, no Linux e no macOS, e onde fica cada coisa depois de instalado. |
 | [Do JSON à estrela em 10 minutos](inicio-rapido.md) | Um roteiro completo e curto: criar a área de pouso, gravar JSON, deixar o TinoDB sugerir a modelagem, criar as regras e consultar em estrela. |
 
@@ -23,6 +24,19 @@
 | [Consultar sem escrever SQL](usuario-consultar-sem-sql.md) | Como abrir os dados de uma tabela, filtrar o resultado e montar perguntas clicando, com o construtor visual, sem saber SQL. |
 | [Gráficos, painel e dashboards](usuario-graficos-dashboards.md) | Como transformar um resultado em gráfico, fixá-lo no Painel e montar dashboards com várias páginas, cartões, indicadores e atualização automática. |
 | [Minha conta, idioma e ajuda](usuario-conta-ajuda.md) | Trocar a senha, ligar a verificação em duas etapas, mudar o idioma e o tema, sair, e o que fazer quando algo não funciona. |
+
+## Gráficos e dashboards
+
+| | |
+|---|---|
+| [Visualização nativa: visão geral](graficos-visao-geral.md) | O TinoDB tem gráficos e dashboards dentro do próprio banco, sem instalar nada. São opcionais: você decide se usa a visualização nativa, a sua ferramenta de BI ou as duas. |
+| [Gráfico rápido e Painel](graficos-rapido-painel.md) | Transforme qualquer resultado em gráfico com um clique e fixe os que importam na aba Painel, que roda as consultas de novo sozinha. |
+| [Dashboards passo a passo](graficos-dashboards.md) | Monte um dashboard com páginas, indicadores, gráficos e tabelas: criar, testar cada cartão, salvar, editar, copiar, exportar e importar. |
+| [Cartões, medidas e filtros](graficos-cartoes.md) | Dois modos de calcular um cartão: SQL pronto (com as medidas do banco) ou medidas por contexto, montadas no próprio dashboard; mais filtros de visual e de página. |
+| [Aparência, páginas, layout e modo TV](graficos-aparencia.md) | Personalize cada cartão e o dashboard inteiro: formato, paleta, páginas, layout livre, tema, logo, fundo do Figma, navegação, agenda e modo apresentação. |
+| [Exemplo completo: laboratório de análises](graficos-exemplo-laboratorio.md) | Do JSON ao dashboard de três páginas: um laboratório fictício com 29 mil atendimentos e 87 mil exames, modelado em estrela, com medidas, MVW e visualização nativa. |
+| [Boas práticas e escolha do gráfico](graficos-boas-praticas.md) | Qual gráfico responde qual pergunta, como deixar os dashboards rápidos e seguros, e erros comuns. |
+| [Nativo ou ferramenta externa?](graficos-ferramentas-externas.md) | Quando usar os dashboards do TinoDB, quando usar Power BI, Excel ou outra ferramenta, e como usar as duas coisas juntas. |
 
 ## Analista de dados
 

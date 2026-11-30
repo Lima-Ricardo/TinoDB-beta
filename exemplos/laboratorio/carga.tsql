@@ -1,0 +1,62 @@
+-- Exemplo Laboratório Vitalis · Vitalis lab example
+-- 1) python gerar_dados.py C:/dados/lab_atendimentos_2026.ndjson
+-- 2) Rode este script no editor (aba Consultas) ou com: tino carga.tsql
+--    Run this script in the editor (Queries tab) or with: tino carga.tsql
+-- Ajuste o caminho do INSERT BULK · Adjust the INSERT BULK path.
+
+-- Área de pouso: o JSON entra como vem · Landing area: JSON as it comes
+CREATE CATALOG IF NOT EXISTS ingestao
+CREATE SECTION IF NOT EXISTS ingestao.lab
+CREATE FACT ingestao.lab.atendimentos (_id GUID AUTO, atendimento_id STRING NOT NULL) IDEMPOTENT BY (atendimento_id)
+
+-- Os dados entram ANTES das regras PARSE: os tipos (DATE, INT, DECIMAL) são deduzidos dos registros existentes.
+-- Load data BEFORE the PARSE rules: types (DATE, INT, DECIMAL) are inferred from existing records.
+INSERT BULK INTO ingestao.lab.atendimentos FROM 'C:/dados/lab_atendimentos_2026.ndjson'
+
+-- Estrela · Star schema
+CREATE CATALOG IF NOT EXISTS lab
+CREATE SECTION IF NOT EXISTS lab.cadastro
+CREATE SECTION IF NOT EXISTS lab.fatos
+CREATE SECTION IF NOT EXISTS lab.gold
+
+PARSE DIM lab.cadastro.unidades FROM ingestao.lab.atendimentos
+  KEY unidade.id AS unidade_id
+  VALUE unidade.nome AS unidade, unidade.cidade AS cidade, unidade.regiao AS regiao
+
+PARSE DIM lab.cadastro.convenios FROM ingestao.lab.atendimentos
+  KEY convenio.id AS convenio_id
+  VALUE convenio.nome AS convenio, convenio.tipo AS tipo_convenio
+
+PARSE DIM lab.cadastro.exames FROM ingestao.lab.atendimentos
+  KEY exames[].codigo AS exame_id
+  VALUE exames[].nome AS exame, exames[].setor AS setor, exames[].meta_horas AS meta_horas
+
+PARSE FACT lab.fatos.exames FROM ingestao.lab.atendimentos
+  GRAIN exames[]
+  KEYS atendimento_id, data, canal, unidade.id AS unidade_id, convenio.id AS convenio_id,
+       paciente.faixa_etaria AS faixa_etaria, paciente.sexo AS sexo, exames[].codigo AS exame_id
+  MEASURES exames[].valor AS valor, exames[].tat_horas AS tat_horas, exames[].no_prazo AS no_prazo,
+           exames[].critico AS critico, exames[].recoleta AS recoleta
+
+-- Medidas: as contas ficam no banco · Measures: business math lives in the database
+CREATE MEASURE lab.fatos.faturamento = SUM(valor)
+CREATE MEASURE lab.fatos.qtd_exames = COUNT(*)
+CREATE MEASURE lab.fatos.atendimentos = COUNT(DISTINCT atendimento_id)
+CREATE MEASURE lab.fatos.ticket_medio = faturamento / atendimentos
+CREATE MEASURE lab.fatos.exames_por_atendimento = CAST(qtd_exames AS DOUBLE) / atendimentos
+CREATE MEASURE lab.fatos.tat_medio = AVG(tat_horas)
+CREATE MEASURE lab.fatos.pct_no_prazo = PERCENT(SUM(no_prazo), COUNT(*))
+CREATE MEASURE lab.fatos.pct_critico = PERCENT(SUM(critico), COUNT(*))
+CREATE MEASURE lab.fatos.pct_recoleta = PERCENT(SUM(recoleta), COUNT(*))
+COMMENT ON TABLE lab.fatos.exames IS 'Uma linha por exame realizado em um atendimento'
+COMMENT ON MEASURE lab.fatos.tat_medio IS 'Tempo médio entre a coleta e a liberação do laudo, em horas'
+COMMENT ON MEASURE lab.fatos.pct_no_prazo IS 'Exames liberados dentro da meta de prazo do exame'
+
+-- Resultado pronto, recalculado a cada lote · Precomputed result, refreshed every batch
+REFRESH
+CREATE MVW lab.gold.desempenho_mensal AS
+  SELECT c.mes_ano, u.unidade, faturamento, qtd_exames, atendimentos, tat_medio, pct_no_prazo, pct_recoleta
+  FROM lab.fatos.exames f
+  JOIN lab.calendario.datas c ON f.data = c.data
+  JOIN lab.cadastro.unidades u ON f.unidade_id = u.unidade_id
+REFRESH

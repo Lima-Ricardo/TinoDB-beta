@@ -69,4 +69,4 @@ By default TinoDB only accepts connections from the same computer (`127.0.0.1`).
 
 ---
 
-← Previous: [What is TinoDB](introducao.md) · [Docs contents](README.md) · Next: [Install and upgrade](instalacao.md) →
+← Previous: [What is TinoDB](introducao.md) · [Docs contents](README.md) · Next: [Your choice: a database that doesn't impose](voce-escolhe.md) →

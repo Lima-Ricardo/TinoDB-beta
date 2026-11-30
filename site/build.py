@@ -33,6 +33,7 @@ GRUPOS = {
     "pt": {
         "comecar": "Começar",
         "usuario": "Usuário geral",
+        "graficos": "Gráficos e dashboards",
         "analista": "Analista de dados",
         "dev": "Desenvolvedor",
         "engenheiro": "Engenheiro de dados",
@@ -42,6 +43,7 @@ GRUPOS = {
     "en": {
         "comecar": "Get started",
         "usuario": "General user",
+        "graficos": "Charts and dashboards",
         "analista": "Data analyst",
         "dev": "Developer",
         "engenheiro": "Data engineer",
@@ -49,7 +51,7 @@ GRUPOS = {
         "referencia": "Reference",
     },
 }
-ORDEM_GRUPOS = ["comecar", "usuario", "analista", "dev", "engenheiro", "dba", "referencia"]
+ORDEM_GRUPOS = ["comecar", "usuario", "graficos", "analista", "dev", "engenheiro", "dba", "referencia"]
 
 UI = {
     "pt": {

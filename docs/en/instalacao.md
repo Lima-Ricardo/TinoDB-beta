@@ -113,4 +113,4 @@ Run the new version's installer (or package): the service is stopped, the progra
 
 ---
 
-← Previous: [Core concepts](conceitos.md) · [Docs contents](README.md) · Next: [From JSON to star schema in 10 minutes](inicio-rapido.md) →
+← Previous: [Your choice: a database that doesn't impose](voce-escolhe.md) · [Docs contents](README.md) · Next: [From JSON to star schema in 10 minutes](inicio-rapido.md) →

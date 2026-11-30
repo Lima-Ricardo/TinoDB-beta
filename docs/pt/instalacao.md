@@ -113,4 +113,4 @@ Rode o instalador (ou o pacote) da versão nova: o serviço é parado, o program
 
 ---
 
-← Anterior: [Conceitos essenciais](conceitos.md) · [Índice do manual](README.md) · Próximo: [Do JSON à estrela em 10 minutos](inicio-rapido.md) →
+← Anterior: [Você escolhe: um banco que não impõe](voce-escolhe.md) · [Índice do manual](README.md) · Próximo: [Do JSON à estrela em 10 minutos](inicio-rapido.md) →
