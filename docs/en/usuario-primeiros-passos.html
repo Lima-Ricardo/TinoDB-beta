@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First steps (if you have never used a database) · TinoDB documentation</title>
+<meta name="description" content="Explained from scratch, without jargon: what TinoDB is, how to install it on Windows and how to sign in for the first time. Follow the steps in order, one at a time.">
+<meta property="og:title" content="First steps (if you have never used a database) · TinoDB documentation">
+<meta property="og:description" content="Explained from scratch, without jargon: what TinoDB is, how to install it on Windows and how to sign in for the first time. Follow the steps in order, one at a time.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../en/index.html#proposta" class="">Why TinoDB</a>
+      <a href="../../en/index.html#download" class="">Download</a>
+      <a href="../../docs/en/introducao.html" class="on">Docs</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../pt/usuario-primeiros-passos.html" class="lang" hreflang="pt">Português</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download the beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Docs">
+    <div class="search"><input type="search" id="busca" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Docs contents <span>· First steps (if you have never used a database)</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Get started</summary><ul><li><a href="introducao.html">What is TinoDB</a></li><li><a href="conceitos.html">Core concepts</a></li><li><a href="instalacao.html">Install and upgrade</a></li><li><a href="inicio-rapido.html">From JSON to star schema in 10 minutes</a></li></ul></details><details class="navgroup" open><summary>General user</summary><ul><li><a href="usuario-primeiros-passos.html" class="on" aria-current="page">First steps (if you have never used a database)</a></li><li><a href="usuario-interface.html">Getting to know the console</a></li><li><a href="usuario-importar.html">Import a spreadsheet or file</a></li><li><a href="usuario-consultar-sem-sql.html">Query without writing SQL</a></li><li><a href="usuario-graficos-dashboards.html">Charts, board and dashboards</a></li><li><a href="usuario-conta-ajuda.html">My account, language and help</a></li></ul></details><details class="navgroup"><summary>Data analyst</summary><ul><li><a href="analista-sql.html">SQL queries</a></li><li><a href="analista-busca-texto.html">Text: ordering, accents and search</a></li><li><a href="analista-passado-duplicatas.html">Query the past and remove duplicates</a></li><li><a href="analista-medidas-calendario.html">Measures and automatic calendar</a></li><li><a href="analista-views.html">Views and materialized views</a></li><li><a href="analista-construtor-fluxo.html">Visual flow builder</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel and other tools</a></li></ul></details><details class="navgroup"><summary>Developer</summary><ul><li><a href="dev-conexao.html">Connect over the Postgres protocol</a></li><li><a href="dev-gravar.html">Write data (INSERT)</a></li><li><a href="dev-api-http.html">HTTP API</a></li><li><a href="dev-alterar.html">Update, delete and sync data</a></li><li><a href="dev-funcoes-gatilhos.html">Variables, functions and triggers</a></li><li><a href="dev-erros-transacoes.html">Errors, transactions and cancellation</a></li></ul></details><details class="navgroup"><summary>Data engineer</summary><ul><li><a href="eng-organizacao.html">Catalogs and sections</a></li><li><a href="eng-tabelas.html">Tables, types and quality rules</a></li><li><a href="eng-explore-parse.html">From JSON to star schema: EXPLORE and PARSE</a></li><li><a href="eng-eventos.html">Business events: EMIT, BALANCE and CANCEL</a></li><li><a href="eng-copy.html">Import and export files (COPY)</a></li><li><a href="eng-alter.html">Change structure and rules (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Database as code and tuning</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Service and configuration</a></li><li><a href="dba-rede-tls.html">Network and TLS</a></li><li><a href="dba-usuarios-seguranca.html">Users, roles and security</a></li><li><a href="dba-backup.html">Backup, restore and clone</a></li><li><a href="dba-manutencao.html">Recycle bin and maintenance</a></li><li><a href="dba-monitoramento.html">Monitoring and diagnostics</a></li><li><a href="dba-atualizacao-problemas.html">Upgrade and troubleshooting</a></li></ul></details><details class="navgroup"><summary>Reference</summary><ul><li><a href="referencia-comandos.html">All commands (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuration and variables</a></li><li><a href="referencia-sys.html">The sys catalog and system tables</a></li><li><a href="limitacoes.html">Beta limitations</a></li><li><a href="glossario.html">Glossary</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../en/index.html">Home</a> / <a href="introducao.html">Docs</a> / <span>General user</span></nav>
+    <div class="betanote">You are reading the docs for the <strong>2.0 public beta</strong>. Commands and screens may change before the final release.</div>
+    <article>
+      <h1>First steps (if you have never used a database)</h1>
+      <p class="lead">Explained from scratch, without jargon: what TinoDB is, how to install it on Windows and how to sign in for the first time. Follow the steps in order, one at a time.</p>
+      <h2 id="first-of-all-what-is-this"><a class="anchor" href="#first-of-all-what-is-this" aria-hidden="true">#</a>First of all: what is this?</h2>
+<p>Think of TinoDB as a <strong>very well-organized cabinet for information</strong>. You store data in it (for example, your company's sales list) and then ask for answers: "how much did we sell per customer?", "which product sells the most?".</p>
+<p>Some words you will see:</p>
+<div class="table-wrap"><table><thead><tr><th>Word</th><th>What it means, in plain English</th></tr></thead><tbody><tr><td><strong>Database</strong></td><td>The cabinet where the information is stored</td></tr><tr><td><strong>Table</strong></td><td>A "spreadsheet" inside the cabinet, with rows and columns</td></tr><tr><td><strong>Catalog</strong></td><td>A drawer in the cabinet, holding tables about the same subject (e.g. <code>vendas</code>, "sales")</td></tr><tr><td><strong>Query</strong></td><td>A question you ask the data</td></tr><tr><td><strong>SQL</strong></td><td>The language used to write questions. You do <strong>not</strong> need SQL to get started</td></tr><tr><td><strong>Console</strong></td><td>The TinoDB screen, which opens in your browser (Chrome, Edge…)</td></tr></tbody></table></div>
+<h2 id="step-1-download"><a class="anchor" href="#step-1-download" aria-hidden="true">#</a>Step 1: download</h2>
+<ol><li>Open the <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" target="_blank" rel="noopener">beta download page</a>.</li><li>Click the file ending in <strong><code>-windows-x64-instalador.exe</code></strong> ("instalador" means installer).</li><li>Wait for the download to finish (about 32 MB).</li></ol>
+<h2 id="step-2-install"><a class="anchor" href="#step-2-install" aria-hidden="true">#</a>Step 2: install</h2>
+<ol><li>Double-click the downloaded file.</li><li>A blue window will say <strong>"Windows protected your PC"</strong>. This happens because the program is new and not digitally "signed" yet. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</li><li>Windows asks whether you allow the program to make changes. Click <strong>Yes</strong>.</li><li>On the options screen, keep <strong>Install as a service</strong> ticked ("Instalar como serviço"). This makes TinoDB start by itself when the computer starts.</li><li>Click <strong>Next</strong> until <strong>Finish</strong>.</li></ol>
+<div class="callout nota"><p class="callout-title">Note</p><p>Not sure you are allowed to install software on your work computer? Ask your IT team first. TinoDB needs administrator permission to install.</p></div>
+<h2 id="step-3-open-the-tinodb-screen"><a class="anchor" href="#step-3-open-the-tinodb-screen" aria-hidden="true">#</a>Step 3: open the TinoDB screen</h2>
+<ol><li>Open your browser (Chrome, Edge or Firefox).</li><li>In the address bar, type <strong><code>localhost:8467</code></strong> and press <strong>Enter</strong>.</li></ol>
+<p>"localhost" means "this computer": the TinoDB screen is running on your own machine.</p>
+<figure><a href="../../assets/img/en/login.jpg" target="_blank" rel="noopener"><img src="../../assets/img/en/login.jpg" alt="The TinoDB sign-in screen" loading="lazy"></a><figcaption>The TinoDB sign-in screen</figcaption></figure>
+<h2 id="step-4-sign-in"><a class="anchor" href="#step-4-sign-in" aria-hidden="true">#</a>Step 4: sign in</h2>
+<ul><li><strong>If the sign-in screen appears</strong> (as above): type the username and password that the person responsible for TinoDB at your company gave you, and click <strong>Sign in</strong>.</li><li><strong>If the main screen opens directly</strong>: the database has no users yet (test mode). That is fine for trying it out.</li></ul>
+<div class="callout dica"><p class="callout-title">Tip</p><p>If your account uses two-step verification (MFA), after the password TinoDB asks for the <strong>6-digit code</strong> from the authenticator app on your phone (Google or Microsoft Authenticator).</p></div>
+<h2 id="step-5-look-around"><a class="anchor" href="#step-5-look-around" aria-hidden="true">#</a>Step 5: look around</h2>
+<p>You are in. Now:</p>
+<ol><li>Learn each part of the screen in <a href="usuario-interface.html">Getting to know the console</a>.</li><li>Bring in your data with <a href="usuario-importar.html">Import a spreadsheet</a>.</li><li>Ask questions without SQL in <a href="usuario-consultar-sem-sql.html">Query without writing SQL</a>.</li></ol>
+<h2 id="if-something-goes-wrong"><a class="anchor" href="#if-something-goes-wrong" aria-hidden="true">#</a>If something goes wrong</h2>
+<div class="table-wrap"><table><thead><tr><th>What happened</th><th>What to do</th></tr></thead><tbody><tr><td>The browser says "this site can't be reached"</td><td>TinoDB is not running. Restart the computer or ask the person responsible to check the service</td></tr><tr><td>I forgot my password</td><td>Ask the administrator (DBA) to set a new one</td></tr><tr><td>"User locked"</td><td>After 5 wrong passwords the account is locked for 15 minutes. Wait, or ask the DBA to unlock it</td></tr><tr><td>Anything else</td><td>See <a href="usuario-conta-ajuda.html">My account, language and help</a></td></tr></tbody></table></div>
+    </article>
+    <nav class="prevnext"><a class="prev" href="inicio-rapido.html"><small>Previous</small>From JSON to star schema in 10 minutes</a><a class="next" href="usuario-interface.html"><small>Next</small>Getting to know the console</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Found a problem on this page? Open an issue</a></p>
+  </main>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#first-of-all-what-is-this">First of all: what is this?</a></li><li class="l2"><a href="#step-1-download">Step 1: download</a></li><li class="l2"><a href="#step-2-install">Step 2: install</a></li><li class="l2"><a href="#step-3-open-the-tinodb-screen">Step 3: open the TinoDB screen</a></li><li class="l2"><a href="#step-4-sign-in">Step 4: sign in</a></li><li class="l2"><a href="#step-5-look-around">Step 5: look around</a></li><li class="l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · public beta v2.0.0-beta.1 · free software for testing, closed source, no warranty.</div><div class="cols"><a href="../../docs/en/introducao.html">Docs</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Security</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "No results";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

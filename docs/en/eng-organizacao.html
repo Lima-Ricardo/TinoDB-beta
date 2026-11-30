@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogs and sections · TinoDB documentation</title>
+<meta name="description" content="How to organize the database in catalogs and sections (including bronze, silver and gold layers), rename without copying data, drop with safeguards and empty tables.">
+<meta property="og:title" content="Catalogs and sections · TinoDB documentation">
+<meta property="og:description" content="How to organize the database in catalogs and sections (including bronze, silver and gold layers), rename without copying data, drop with safeguards and empty tables.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../en/index.html#proposta" class="">Why TinoDB</a>
+      <a href="../../en/index.html#download" class="">Download</a>
+      <a href="../../docs/en/introducao.html" class="on">Docs</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../pt/eng-organizacao.html" class="lang" hreflang="pt">Português</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download the beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Docs">
+    <div class="search"><input type="search" id="busca" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Docs contents <span>· Catalogs and sections</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Get started</summary><ul><li><a href="introducao.html">What is TinoDB</a></li><li><a href="conceitos.html">Core concepts</a></li><li><a href="instalacao.html">Install and upgrade</a></li><li><a href="inicio-rapido.html">From JSON to star schema in 10 minutes</a></li></ul></details><details class="navgroup"><summary>General user</summary><ul><li><a href="usuario-primeiros-passos.html">First steps (if you have never used a database)</a></li><li><a href="usuario-interface.html">Getting to know the console</a></li><li><a href="usuario-importar.html">Import a spreadsheet or file</a></li><li><a href="usuario-consultar-sem-sql.html">Query without writing SQL</a></li><li><a href="usuario-graficos-dashboards.html">Charts, board and dashboards</a></li><li><a href="usuario-conta-ajuda.html">My account, language and help</a></li></ul></details><details class="navgroup"><summary>Data analyst</summary><ul><li><a href="analista-sql.html">SQL queries</a></li><li><a href="analista-busca-texto.html">Text: ordering, accents and search</a></li><li><a href="analista-passado-duplicatas.html">Query the past and remove duplicates</a></li><li><a href="analista-medidas-calendario.html">Measures and automatic calendar</a></li><li><a href="analista-views.html">Views and materialized views</a></li><li><a href="analista-construtor-fluxo.html">Visual flow builder</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel and other tools</a></li></ul></details><details class="navgroup"><summary>Developer</summary><ul><li><a href="dev-conexao.html">Connect over the Postgres protocol</a></li><li><a href="dev-gravar.html">Write data (INSERT)</a></li><li><a href="dev-api-http.html">HTTP API</a></li><li><a href="dev-alterar.html">Update, delete and sync data</a></li><li><a href="dev-funcoes-gatilhos.html">Variables, functions and triggers</a></li><li><a href="dev-erros-transacoes.html">Errors, transactions and cancellation</a></li></ul></details><details class="navgroup" open><summary>Data engineer</summary><ul><li><a href="eng-organizacao.html" class="on" aria-current="page">Catalogs and sections</a></li><li><a href="eng-tabelas.html">Tables, types and quality rules</a></li><li><a href="eng-explore-parse.html">From JSON to star schema: EXPLORE and PARSE</a></li><li><a href="eng-eventos.html">Business events: EMIT, BALANCE and CANCEL</a></li><li><a href="eng-copy.html">Import and export files (COPY)</a></li><li><a href="eng-alter.html">Change structure and rules (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Database as code and tuning</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Service and configuration</a></li><li><a href="dba-rede-tls.html">Network and TLS</a></li><li><a href="dba-usuarios-seguranca.html">Users, roles and security</a></li><li><a href="dba-backup.html">Backup, restore and clone</a></li><li><a href="dba-manutencao.html">Recycle bin and maintenance</a></li><li><a href="dba-monitoramento.html">Monitoring and diagnostics</a></li><li><a href="dba-atualizacao-problemas.html">Upgrade and troubleshooting</a></li></ul></details><details class="navgroup"><summary>Reference</summary><ul><li><a href="referencia-comandos.html">All commands (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuration and variables</a></li><li><a href="referencia-sys.html">The sys catalog and system tables</a></li><li><a href="limitacoes.html">Beta limitations</a></li><li><a href="glossario.html">Glossary</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../en/index.html">Home</a> / <a href="introducao.html">Docs</a> / <span>Data engineer</span></nav>
+    <div class="betanote">You are reading the docs for the <strong>2.0 public beta</strong>. Commands and screens may change before the final release.</div>
+    <article>
+      <h1>Catalogs and sections</h1>
+      <p class="lead">How to organize the database in catalogs and sections (including bronze, silver and gold layers), rename without copying data, drop with safeguards and empty tables.</p>
+      <h2 id="create"><a class="anchor" href="#create" aria-hidden="true">#</a>Create</h2>
+<p>The order is mandatory: <strong>catalog → section → table</strong>.</p>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">CREATE</span> <span class="k">CATALOG</span> [<span class="k">IF</span> <span class="k">NOT</span> <span class="k">EXISTS</span>] bronze
+<span class="k">CREATE</span> <span class="k">SECTION</span> [<span class="k">IF</span> <span class="k">NOT</span> <span class="k">EXISTS</span>] bronze.vendas
+<span class="k">SHOW</span> <span class="k">CATALOGS</span>
+<span class="k">SHOW</span> <span class="k">SECTIONS</span> [bronze]</code></pre></div>
+<p>In the console, the <strong>+</strong> button on the toolbar creates a catalog or section.</p>
+<h2 id="organization-patterns"><a class="anchor" href="#organization-patterns" aria-hidden="true">#</a>Organization patterns</h2>
+<div class="table-wrap"><table><thead><tr><th>Pattern</th><th>Example</th></tr></thead><tbody><tr><td>By subject</td><td><code>vendas.cadastro</code>, <code>vendas.fatos</code>, <code>estoque.cadastro</code></td></tr><tr><td>Medallion</td><td><code>bronze.api</code> (raw JSON) → <code>silver.vendas</code> (clean) → <code>gold.vendas</code> (aggregates and MVWs)</td></tr><tr><td>By system</td><td><code>erp.financeiro</code>, <code>crm.contatos</code>, <code>site.eventos</code>, combined with cross-catalog JOINs</td></tr><tr><td>Landing + model</td><td><code>ingestao.api</code> (landing areas) and <code>vendas.cadastro</code> / <code>vendas.fatos</code> (generated by rules)</td></tr></tbody></table></div>
+<p>In Power BI, each catalog is a database and each section a schema.</p>
+<h2 id="rename"><a class="anchor" href="#rename" aria-hidden="true">#</a>Rename</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">ALTER</span> <span class="k">CATALOG</span> bronze <span class="k">RENAME</span> <span class="k">TO</span> catalogo_bronze
+<span class="k">ALTER</span> <span class="k">SECTION</span> catalogo_bronze.vendas <span class="k">RENAME</span> <span class="k">TO</span> comercial
+<span class="k">ALTER</span> <span class="k">TABLE</span> catalogo_bronze.comercial.pedidos <span class="k">RENAME</span> <span class="k">TO</span> pedidos_api                     <span class="c">-- same section</span>
+<span class="k">ALTER</span> <span class="k">TABLE</span> catalogo_bronze.comercial.pedidos_api <span class="k">RENAME</span> <span class="k">TO</span> catalogo_bronze.api.pedidos <span class="c">-- another section</span></code></pre></div>
+<p>Renaming is <strong>instant</strong>: records are not copied. <code>PARSE</code> rules, measures and MVWs pick up the new names by themselves. Renaming a catalog changes the database name in Power BI connections.</p>
+<h2 id="drop-and-empty"><a class="anchor" href="#drop-and-empty" aria-hidden="true">#</a>Drop and empty</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">TRUNCATE</span> [<span class="k">TABLE</span>] bronze.vendas.pedidos            <span class="c">-- deletes records; table, model and rules stay</span>
+<span class="k">DROP</span> <span class="k">TABLE</span> [<span class="k">IF</span> <span class="k">EXISTS</span>] bronze.vendas.pedidos [<span class="k">CASCADE</span>]
+<span class="k">DROP</span> <span class="k">SECTION</span> [<span class="k">IF</span> <span class="k">EXISTS</span>] bronze.vendas [<span class="k">CASCADE</span>]
+<span class="k">DROP</span> <span class="k">CATALOG</span> [<span class="k">IF</span> <span class="k">EXISTS</span>] bronze [<span class="k">CASCADE</span>]</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Situation</th><th>Behavior</th></tr></thead><tbody><tr><td>Section without catalog, or table without section</td><td>Refused, naming the missing command</td></tr><tr><td><code>DROP CATALOG</code> / <code>DROP SECTION</code> with content</td><td>Refused with the list; <code>CASCADE</code> drops everything</td></tr><tr><td><code>DROP TABLE</code> used by a <code>PARSE</code> rule</td><td>Refused with the list of rules; <code>CASCADE</code> drops the table and the rules (generated tables stay)</td></tr><tr><td><code>TRUNCATE</code> on a rule source</td><td>Generated tables keep their data</td></tr><tr><td>Console</td><td><code>DROP</code> and <code>TRUNCATE</code> ask for confirmation</td></tr><tr><td>Reserved</td><td><code>sys</code>, <code>datafusion</code>, <code>information_schema</code> and <code>pg_catalog</code> can't be created; the <code>calendario</code> section belongs to the automatic calendar</td></tr><tr><td>Undo</td><td>Every <code>DROP</code> goes to the recycle bin and comes back with <code>UNDROP</code> for 7 days (<a href="dba-manutencao.html">Recycle bin and maintenance</a>)</td></tr></tbody></table></div>
+<p><code>TRUNCATE</code> and dropping a section or catalog are DBA-only; an engineer drops the tables they created.</p>
+    </article>
+    <nav class="prevnext"><a class="prev" href="dev-erros-transacoes.html"><small>Previous</small>Errors, transactions and cancellation</a><a class="next" href="eng-tabelas.html"><small>Next</small>Tables, types and quality rules</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Found a problem on this page? Open an issue</a></p>
+  </main>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#create">Create</a></li><li class="l2"><a href="#organization-patterns">Organization patterns</a></li><li class="l2"><a href="#rename">Rename</a></li><li class="l2"><a href="#drop-and-empty">Drop and empty</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · public beta v2.0.0-beta.1 · free software for testing, closed source, no warranty.</div><div class="cols"><a href="../../docs/en/introducao.html">Docs</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Security</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "No results";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect over the Postgres protocol · TinoDB documentation</title>
+<meta name="description" content="TinoDB speaks the PostgreSQL protocol on port 8466: any Postgres driver connects, queries and writes. Connection strings and examples in Python, .NET, Node.js, Java and Rust.">
+<meta property="og:title" content="Connect over the Postgres protocol · TinoDB documentation">
+<meta property="og:description" content="TinoDB speaks the PostgreSQL protocol on port 8466: any Postgres driver connects, queries and writes. Connection strings and examples in Python, .NET, Node.js, Java and Rust.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../en/index.html#proposta" class="">Why TinoDB</a>
+      <a href="../../en/index.html#download" class="">Download</a>
+      <a href="../../docs/en/introducao.html" class="on">Docs</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../pt/dev-conexao.html" class="lang" hreflang="pt">Português</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download the beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Docs">
+    <div class="search"><input type="search" id="busca" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Docs contents <span>· Connect over the Postgres protocol</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Get started</summary><ul><li><a href="introducao.html">What is TinoDB</a></li><li><a href="conceitos.html">Core concepts</a></li><li><a href="instalacao.html">Install and upgrade</a></li><li><a href="inicio-rapido.html">From JSON to star schema in 10 minutes</a></li></ul></details><details class="navgroup"><summary>General user</summary><ul><li><a href="usuario-primeiros-passos.html">First steps (if you have never used a database)</a></li><li><a href="usuario-interface.html">Getting to know the console</a></li><li><a href="usuario-importar.html">Import a spreadsheet or file</a></li><li><a href="usuario-consultar-sem-sql.html">Query without writing SQL</a></li><li><a href="usuario-graficos-dashboards.html">Charts, board and dashboards</a></li><li><a href="usuario-conta-ajuda.html">My account, language and help</a></li></ul></details><details class="navgroup"><summary>Data analyst</summary><ul><li><a href="analista-sql.html">SQL queries</a></li><li><a href="analista-busca-texto.html">Text: ordering, accents and search</a></li><li><a href="analista-passado-duplicatas.html">Query the past and remove duplicates</a></li><li><a href="analista-medidas-calendario.html">Measures and automatic calendar</a></li><li><a href="analista-views.html">Views and materialized views</a></li><li><a href="analista-construtor-fluxo.html">Visual flow builder</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel and other tools</a></li></ul></details><details class="navgroup" open><summary>Developer</summary><ul><li><a href="dev-conexao.html" class="on" aria-current="page">Connect over the Postgres protocol</a></li><li><a href="dev-gravar.html">Write data (INSERT)</a></li><li><a href="dev-api-http.html">HTTP API</a></li><li><a href="dev-alterar.html">Update, delete and sync data</a></li><li><a href="dev-funcoes-gatilhos.html">Variables, functions and triggers</a></li><li><a href="dev-erros-transacoes.html">Errors, transactions and cancellation</a></li></ul></details><details class="navgroup"><summary>Data engineer</summary><ul><li><a href="eng-organizacao.html">Catalogs and sections</a></li><li><a href="eng-tabelas.html">Tables, types and quality rules</a></li><li><a href="eng-explore-parse.html">From JSON to star schema: EXPLORE and PARSE</a></li><li><a href="eng-eventos.html">Business events: EMIT, BALANCE and CANCEL</a></li><li><a href="eng-copy.html">Import and export files (COPY)</a></li><li><a href="eng-alter.html">Change structure and rules (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Database as code and tuning</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Service and configuration</a></li><li><a href="dba-rede-tls.html">Network and TLS</a></li><li><a href="dba-usuarios-seguranca.html">Users, roles and security</a></li><li><a href="dba-backup.html">Backup, restore and clone</a></li><li><a href="dba-manutencao.html">Recycle bin and maintenance</a></li><li><a href="dba-monitoramento.html">Monitoring and diagnostics</a></li><li><a href="dba-atualizacao-problemas.html">Upgrade and troubleshooting</a></li></ul></details><details class="navgroup"><summary>Reference</summary><ul><li><a href="referencia-comandos.html">All commands (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuration and variables</a></li><li><a href="referencia-sys.html">The sys catalog and system tables</a></li><li><a href="limitacoes.html">Beta limitations</a></li><li><a href="glossario.html">Glossary</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../en/index.html">Home</a> / <a href="introducao.html">Docs</a> / <span>Developer</span></nav>
+    <div class="betanote">You are reading the docs for the <strong>2.0 public beta</strong>. Commands and screens may change before the final release.</div>
+    <article>
+      <h1>Connect over the Postgres protocol</h1>
+      <p class="lead">TinoDB speaks the PostgreSQL protocol on port 8466: any Postgres driver connects, queries and writes. Connection strings and examples in Python, .NET, Node.js, Java and Rust.</p>
+      <h2 id="connection-details"><a class="anchor" href="#connection-details" aria-hidden="true">#</a>Connection details</h2>
+<div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody><tr><td>Host</td><td><code>localhost</code> (or the server name)</td></tr><tr><td>Port</td><td><code>8466</code></td></tr><tr><td>Database (<code>dbname</code>)</td><td>The <strong>catalog</strong> (e.g. <code>vendas</code>)</td></tr><tr><td>User / password</td><td>TinoDB's (<code>CREATE USER</code>); with MFA, <code>password:123456</code></td></tr><tr><td>SSL</td><td><code>require</code> (the connector has TLS); mandatory outside <code>127.0.0.1</code></td></tr></tbody></table></div>
+<div class="codebox"><div class="codebar"><span>Text</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-text">host=server port=<span class="n">8466</span> dbname=vendas user=service@company.com password=… sslmode=require</code></pre></div>
+<p>Connected to <code>dbname=vendas</code>, the name <code>fatos.itens</code> means <code>vendas.fatos.itens</code> (in queries and writes). Full names from other catalogs keep working.</p>
+<h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true">#</a>Examples</h2>
+<div class="codebox"><div class="codebar"><span>Python</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-python">import psycopg   <span class="c"># psycopg 3</span>
+with psycopg.connect(<span class="s">&quot;host=localhost port=8466 dbname=vendas user=app password=… sslmode=require&quot;</span>) as c:
+    for row in c.execute(
+        <span class="s">&quot;SELECT cidade, SUM(qtd * valor_unitario) FROM fatos.itens f &quot;</span>
+        <span class="s">&quot;JOIN cadastro.clientes c ON f.cliente_id = c.cliente_id&quot;</span>):
+        print(row)
+    c.execute(<span class="s">&quot;INSERT INTO cadastro.produtos (produto_id, descricao, preco) VALUES (%s, %s, %s)&quot;</span>,
+              (<span class="s">&quot;P99&quot;</span>, <span class="s">&quot;Fermento C&quot;</span>, <span class="s">&quot;12.50&quot;</span>))</code></pre></div>
+<div class="codebox"><div class="codebar"><span>C#</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-csharp"><span class="c">// Npgsql (.NET) — the same driver Power BI uses</span>
+var cs = <span class="s">&quot;Host=localhost;Port=8466;Database=vendas;Username=app;Password=…;SSL Mode=Require;Trust Server Certificate=true&quot;</span>;
+await using var con = new NpgsqlConnection(cs);
+await con.OpenAsync();
+await using var cmd = new NpgsqlCommand(<span class="s">&quot;SELECT pedido_id, qtd FROM fatos.itens WHERE qtd &gt; @q&quot;</span>, con);
+cmd.Parameters.AddWithValue(<span class="s">&quot;q&quot;</span>, <span class="n">2</span>);
+await using var r = await cmd.ExecuteReaderAsync();
+while (await r.ReadAsync()) Console.WriteLine($<span class="s">&quot;{r.GetString(0)} {r.GetInt64(1)}&quot;</span>);</code></pre></div>
+<div class="codebox"><div class="codebar"><span>JavaScript</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-js"><span class="c">// node-postgres</span>
+const { Client } = require(<span class="s">&#x27;pg&#x27;</span>);
+const c = new Client({ host: <span class="s">&#x27;localhost&#x27;</span>, port: <span class="n">8466</span>, database: <span class="s">&#x27;vendas&#x27;</span>, user: <span class="s">&#x27;app&#x27;</span>, password: <span class="s">&#x27;…&#x27;</span>, ssl: { rejectUnauthorized: false } });
+await c.connect();
+const { rows } = await c.query(<span class="s">&#x27;SELECT cliente_id, SUM(qtd) AS q FROM fatos.itens WHERE status = $1&#x27;</span>, [<span class="s">&#x27;faturado&#x27;</span>]);</code></pre></div>
+<div class="codebox"><div class="codebar"><span>Java</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-java"><span class="c">// JDBC (pgjdbc)</span>
+String url = <span class="s">&quot;jdbc:postgresql://localhost:8466/vendas?sslmode=require&quot;</span>;
+try (Connection c = DriverManager.getConnection(url, <span class="s">&quot;app&quot;</span>, <span class="s">&quot;…&quot;</span>);
+     PreparedStatement ps = c.prepareStatement(<span class="s">&quot;SELECT * FROM fatos.itens WHERE pedido_id = ?&quot;</span>)) {
+  ps.setString(<span class="n">1</span>, <span class="s">&quot;PC-1001&quot;</span>);
+  ResultSet rs = ps.executeQuery();
+}</code></pre></div>
+<div class="codebox"><div class="codebar"><span>Rust</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-rust"><span class="c">// tokio-postgres</span>
+let (client, connection) = tokio_postgres::connect(
+    <span class="s">&quot;host=localhost port=8466 dbname=vendas user=app password=…&quot;</span>, NoTls).await?;
+tokio::spawn(connection);
+let rows = client.query(<span class="s">&quot;SELECT pedido_id FROM fatos.itens WHERE qtd &gt; $1&quot;</span>, &amp;[&amp;<span class="n">2</span>i64]).await?;</code></pre></div>
+<h2 id="what-works-through-the-connector"><a class="anchor" href="#what-works-through-the-connector" aria-hidden="true">#</a>What works through the connector</h2>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Status</th></tr></thead><tbody><tr><td>Simple and extended (prepared) protocol, with <code>$1</code>, <code>%s</code>, <code>?</code> parameters</td><td>Yes</td></tr><tr><td>SQL queries</td><td>Yes</td></tr><tr><td>Standard <code>INSERT</code> and <code>INSERT … VALUE {json}</code></td><td>Yes, through the same rules as JSON</td></tr><tr><td>TinoDB commands (<code>COPY</code>, <code>REFRESH</code>, <code>SHOW TABLES</code>, <code>MERGE</code>…)</td><td>Yes</td></tr><tr><td>Cancel (driver <code>cancel()</code>, stop button) and <code>SET statement_timeout</code></td><td>Yes</td></tr><tr><td>PostgreSQL error codes (SQLSTATE)</td><td>Yes (see <a href="dev-erros-transacoes.html">Errors, transactions and cancellation</a>)</td></tr><tr><td><code>RETURNING</code>, <code>ON CONFLICT</code>, <code>INSERT … SELECT</code>, <code>COPY FROM STDIN</code></td><td>Not yet</td></tr></tbody></table></div>
+<p><strong>Tested for real:</strong> Npgsql (.NET and Power BI), psycopg 3 and pg8000 (Python), node-postgres, tokio-postgres (Rust) and JDBC/DBeaver. <strong>Not tested yet:</strong> psql, ODBC and pgAdmin.</p>
+<h2 id="write-responses"><a class="anchor" href="#write-responses" aria-hidden="true">#</a>Write responses</h2>
+<p>Write commands answer like Postgres, with the count (<code>INSERT 0 2</code>, <code>UPDATE 1</code>, JDBC's <code>executeUpdate</code>). TinoDB's message (written, repeated, rejected) arrives as a <strong>NOTICE</strong>: in DBeaver, the Output tab; in drivers, the connection notices.</p>
+    </article>
+    <nav class="prevnext"><a class="prev" href="analista-excel-ferramentas.html"><small>Previous</small>Excel and other tools</a><a class="next" href="dev-gravar.html"><small>Next</small>Write data (INSERT)</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Found a problem on this page? Open an issue</a></p>
+  </main>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#connection-details">Connection details</a></li><li class="l2"><a href="#examples">Examples</a></li><li class="l2"><a href="#what-works-through-the-connector">What works through the connector</a></li><li class="l2"><a href="#write-responses">Write responses</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · public beta v2.0.0-beta.1 · free software for testing, closed source, no warranty.</div><div class="cols"><a href="../../docs/en/introducao.html">Docs</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Security</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "No results";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

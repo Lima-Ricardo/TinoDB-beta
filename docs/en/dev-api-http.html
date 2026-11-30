@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTTP API · TinoDB documentation</title>
+<meta name="description" content="Write to and query TinoDB over HTTP with scoped, expiring keys (tokens): creating keys, routes, formats, errors, limits and examples in curl, Python and JavaScript.">
+<meta property="og:title" content="HTTP API · TinoDB documentation">
+<meta property="og:description" content="Write to and query TinoDB over HTTP with scoped, expiring keys (tokens): creating keys, routes, formats, errors, limits and examples in curl, Python and JavaScript.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../en/index.html#proposta" class="">Why TinoDB</a>
+      <a href="../../en/index.html#download" class="">Download</a>
+      <a href="../../docs/en/introducao.html" class="on">Docs</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../pt/dev-api-http.html" class="lang" hreflang="pt">Português</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download the beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Docs">
+    <div class="search"><input type="search" id="busca" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Docs contents <span>· HTTP API</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Get started</summary><ul><li><a href="introducao.html">What is TinoDB</a></li><li><a href="conceitos.html">Core concepts</a></li><li><a href="instalacao.html">Install and upgrade</a></li><li><a href="inicio-rapido.html">From JSON to star schema in 10 minutes</a></li></ul></details><details class="navgroup"><summary>General user</summary><ul><li><a href="usuario-primeiros-passos.html">First steps (if you have never used a database)</a></li><li><a href="usuario-interface.html">Getting to know the console</a></li><li><a href="usuario-importar.html">Import a spreadsheet or file</a></li><li><a href="usuario-consultar-sem-sql.html">Query without writing SQL</a></li><li><a href="usuario-graficos-dashboards.html">Charts, board and dashboards</a></li><li><a href="usuario-conta-ajuda.html">My account, language and help</a></li></ul></details><details class="navgroup"><summary>Data analyst</summary><ul><li><a href="analista-sql.html">SQL queries</a></li><li><a href="analista-busca-texto.html">Text: ordering, accents and search</a></li><li><a href="analista-passado-duplicatas.html">Query the past and remove duplicates</a></li><li><a href="analista-medidas-calendario.html">Measures and automatic calendar</a></li><li><a href="analista-views.html">Views and materialized views</a></li><li><a href="analista-construtor-fluxo.html">Visual flow builder</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel and other tools</a></li></ul></details><details class="navgroup" open><summary>Developer</summary><ul><li><a href="dev-conexao.html">Connect over the Postgres protocol</a></li><li><a href="dev-gravar.html">Write data (INSERT)</a></li><li><a href="dev-api-http.html" class="on" aria-current="page">HTTP API</a></li><li><a href="dev-alterar.html">Update, delete and sync data</a></li><li><a href="dev-funcoes-gatilhos.html">Variables, functions and triggers</a></li><li><a href="dev-erros-transacoes.html">Errors, transactions and cancellation</a></li></ul></details><details class="navgroup"><summary>Data engineer</summary><ul><li><a href="eng-organizacao.html">Catalogs and sections</a></li><li><a href="eng-tabelas.html">Tables, types and quality rules</a></li><li><a href="eng-explore-parse.html">From JSON to star schema: EXPLORE and PARSE</a></li><li><a href="eng-eventos.html">Business events: EMIT, BALANCE and CANCEL</a></li><li><a href="eng-copy.html">Import and export files (COPY)</a></li><li><a href="eng-alter.html">Change structure and rules (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Database as code and tuning</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Service and configuration</a></li><li><a href="dba-rede-tls.html">Network and TLS</a></li><li><a href="dba-usuarios-seguranca.html">Users, roles and security</a></li><li><a href="dba-backup.html">Backup, restore and clone</a></li><li><a href="dba-manutencao.html">Recycle bin and maintenance</a></li><li><a href="dba-monitoramento.html">Monitoring and diagnostics</a></li><li><a href="dba-atualizacao-problemas.html">Upgrade and troubleshooting</a></li></ul></details><details class="navgroup"><summary>Reference</summary><ul><li><a href="referencia-comandos.html">All commands (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuration and variables</a></li><li><a href="referencia-sys.html">The sys catalog and system tables</a></li><li><a href="limitacoes.html">Beta limitations</a></li><li><a href="glossario.html">Glossary</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../en/index.html">Home</a> / <a href="introducao.html">Docs</a> / <span>Developer</span></nav>
+    <div class="betanote">You are reading the docs for the <strong>2.0 public beta</strong>. Commands and screens may change before the final release.</div>
+    <article>
+      <h1>HTTP API</h1>
+      <p class="lead">Write to and query TinoDB over HTTP with scoped, expiring keys (tokens): creating keys, routes, formats, errors, limits and examples in curl, Python and JavaScript.</p>
+      <h2 id="when-to-use-it"><a class="anchor" href="#when-to-use-it" aria-hidden="true">#</a>When to use it</h2>
+<p>For applications that don't want a PostgreSQL driver: webhooks, serverless functions, IoT collectors, integrations in any language. The API lives on the <strong>same port as the console (8467)</strong>. From other computers, <strong>HTTPS</strong> only.</p>
+<h2 id="keys-tokens"><a class="anchor" href="#keys-tokens" aria-hidden="true">#</a>Keys (tokens)</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">CREATE</span> <span class="k">TOKEN</span> app_vendas <span class="k">FOR</span> <span class="s">&#x27;service@company.com&#x27;</span> <span class="k">READ</span> <span class="k">WRITE</span> <span class="k">ON</span> <span class="k">CATALOG</span> vendas <span class="k">EXPIRES</span> <span class="k">IN</span> <span class="n">90</span> <span class="k">DAYS</span>
+<span class="k">CREATE</span> <span class="k">TOKEN</span> painel <span class="k">FOR</span> <span class="s">&#x27;ana@company.com&#x27;</span>                     <span class="c">-- default: read-only (READ), 90 days</span>
+<span class="k">CREATE</span> <span class="k">TOKEN</span> coletor <span class="k">FOR</span> <span class="s">&#x27;iot@company.com&#x27;</span> <span class="k">WRITE</span> <span class="k">ON</span> <span class="k">TABLE</span> ingestao.iot.leituras <span class="k">EXPIRES</span> <span class="k">IN</span> <span class="n">30</span> <span class="k">DAYS</span>
+<span class="k">SHOW</span> <span class="k">TOKENS</span>                                                    <span class="c">-- name, user, scope, reach, expiry, last use</span>
+<span class="k">DROP</span> <span class="k">TOKEN</span> app_vendas                                          <span class="c">-- revoke immediately</span></code></pre></div>
+<p>Also in the console: <strong>Administration → API keys</strong>.</p>
+<figure><a href="../../assets/img/en/apikeys.jpg" target="_blank" rel="noopener"><img src="../../assets/img/en/apikeys.jpg" alt="Creating an API key in the console" loading="lazy"></a><figcaption>Creating an API key in the console</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Rule</th><th>How it works</th></tr></thead><tbody><tr><td>Shown once</td><td><code>CREATE TOKEN</code> shows the key (<code>tino_&lt;id&gt;_&lt;secret&gt;</code>) only at that moment; the database stores only the SHA-256 digest</td></tr><tr><td>Scope</td><td><code>READ</code> (query), <code>WRITE</code> (write) or <code>READ WRITE</code></td></tr><tr><td>Reach</td><td><code>ON CATALOG c</code>, <code>ON SECTION c.s</code>, <code>ON TABLE c.s.t</code> or all of the user's access</td></tr><tr><td>Never more than its owner</td><td>Each use applies the user's <strong>current</strong> roles, RLS and <code>SENSITIVE</code> masking</td></tr><tr><td>Expiry</td><td>1 to 365 days (default 90). Expired, revoked, user locked or dropped: refused immediately</td></tr><tr><td>Who creates</td><td>Each user creates and revokes their own; the DBA, anyone's</td></tr><tr><td>Backup</td><td>Keys are not in backups: after restoring on another machine, create new keys</td></tr></tbody></table></div>
+<div class="callout atencao"><p class="callout-title">Warning</p><p>Keep the key in a secrets vault (environment variable, Key Vault, Secrets Manager). Never in code or in Git.</p></div>
+<h2 id="routes"><a class="anchor" href="#routes" aria-hidden="true">#</a>Routes</h2>
+<p>All take the key in the <code>Authorization: Bearer &lt;key&gt;</code> header (except <code>/saude</code>) and answer JSON.</p>
+<div class="table-wrap"><table><thead><tr><th>Route</th><th>Does</th></tr></thead><tbody><tr><td><code>GET /api/v1/saude</code></td><td><code>{&quot;status&quot;:&quot;ok&quot;,&quot;versao&quot;:&quot;…&quot;}</code>, no key (health check). Answers <strong>503</strong> if the database needs recovery or is shutting down</td></tr><tr><td><code>POST /api/v1/consulta</code></td><td>Body <code>{&quot;sql&quot;: &quot;SELECT …&quot;, &quot;limite&quot;: 10000}</code> → columns and rows as typed JSON objects (<code>colunas</code>, <code>linhas</code>). <code>SELECT</code> only, up to 100,000 rows. Numbers above 15 digits come as text</td></tr><tr><td><code>POST /api/v1/tabelas/{catalog.section.table}/registros</code></td><td>Writes one object, a list, or NDJSON (<code>Content-Type: application/x-ndjson</code>) through the normal write path. Returns <code>gravados</code>, <code>atualizados</code>, <code>inalterados</code>, <code>repetidos</code>, <code>recusados</code> and <code>mensagem</code></td></tr></tbody></table></div>
+<h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true">#</a>Examples</h2>
+<div class="codebox"><div class="codebar"><span>Bash</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-bash"><span class="c"># Write</span>
+curl -H <span class="s">&quot;Authorization: Bearer $KEY&quot;</span> -H <span class="s">&quot;Content-Type: application/json&quot;</span> \
+     -d <span class="s">&#x27;[{&quot;pedido_id&quot;:&quot;P1&quot;,&quot;valor&quot;:10.5},{&quot;pedido_id&quot;:&quot;P2&quot;,&quot;valor&quot;:20}]&#x27;</span> \
+     http://localhost:<span class="n">8467</span>/api/v1/tabelas/ingestao.api.pedidos/registros
+
+<span class="c"># Query</span>
+curl -H <span class="s">&quot;Authorization: Bearer $KEY&quot;</span> \
+     -d <span class="s">&#x27;{&quot;sql&quot;:&quot;SELECT cidade, receita FROM vendas.fatos.itens f JOIN vendas.cadastro.clientes c ON f.cliente_id = c.cliente_id&quot;}&#x27;</span> \
+     http://localhost:<span class="n">8467</span>/api/v1/consulta</code></pre></div>
+<div class="codebox"><div class="codebar"><span>Python</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-python">import os, requests
+key = os.environ[<span class="s">&quot;TINO_KEY&quot;</span>]
+r = requests.post(<span class="s">&quot;http://localhost:8467/api/v1/tabelas/ingestao.api.pedidos/registros&quot;</span>,
+                  headers={<span class="s">&quot;Authorization&quot;</span>: f<span class="s">&quot;Bearer {key}&quot;</span>}, json=orders)   <span class="c"># object or list</span>
+r.raise_for_status()
+print(r.json())        <span class="c"># {&quot;gravados&quot;: 2, &quot;repetidos&quot;: 0, &quot;recusados&quot;: 0, &quot;mensagem&quot;: &quot;...&quot;}</span>
+
+r = requests.post(<span class="s">&quot;http://localhost:8467/api/v1/consulta&quot;</span>,
+                  headers={<span class="s">&quot;Authorization&quot;</span>: f<span class="s">&quot;Bearer {key}&quot;</span>},
+                  json={<span class="s">&quot;sql&quot;</span>: <span class="s">&quot;SELECT numero, valor FROM vendas.f.pedidos&quot;</span>})
+for row in r.json()[<span class="s">&quot;linhas&quot;</span>]:
+    print(row[<span class="s">&quot;numero&quot;</span>], row[<span class="s">&quot;valor&quot;</span>])</code></pre></div>
+<div class="codebox"><div class="codebar"><span>JavaScript</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-js">const r = await fetch(<span class="s">&#x27;http://localhost:8467/api/v1/consulta&#x27;</span>, {
+  method: <span class="s">&#x27;POST&#x27;</span>,
+  headers: { Authorization: `Bearer ${process.env.TINO_KEY}`, <span class="s">&#x27;Content-Type&#x27;</span>: <span class="s">&#x27;application/json&#x27;</span> },
+  body: JSON.stringify({ sql: <span class="s">&#x27;SELECT COUNT(*) AS n FROM vendas.fatos.itens&#x27;</span> }),
+});
+const { linhas } = await r.json();</code></pre></div>
+<h2 id="errors-and-limits"><a class="anchor" href="#errors-and-limits" aria-hidden="true">#</a>Errors and limits</h2>
+<p>Errors come as <code>{&quot;erro&quot;: &quot;…&quot;}</code> with the right HTTP status:</p>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>When</th></tr></thead><tbody><tr><td>400</td><td>Invalid body or SQL</td></tr><tr><td>401</td><td>Key missing, invalid, expired or revoked</td></tr><tr><td>403</td><td>The key or the user cannot do that</td></tr><tr><td>404</td><td>Table or route does not exist</td></tr><tr><td>413</td><td>Body larger than the limit</td></tr><tr><td>429</td><td>Too many requests</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Protection</th><th>Default (configurable in <code>tino.toml</code>)</th></tr></thead><tbody><tr><td>Requests per minute per address</td><td><code>[api] requisicoes_por_minuto = 600</code></td></tr><tr><td>Maximum body size</td><td><code>[api] tamanho_maximo_mb = 32</code></td></tr><tr><td>Brute force</td><td>10 invalid keys in 5 min block the address for 15 min</td></tr><tr><td>Secrecy</td><td>The key never appears in logs, history or error messages</td></tr></tbody></table></div>
+    </article>
+    <nav class="prevnext"><a class="prev" href="dev-gravar.html"><small>Previous</small>Write data (INSERT)</a><a class="next" href="dev-alterar.html"><small>Next</small>Update, delete and sync data</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Found a problem on this page? Open an issue</a></p>
+  </main>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#when-to-use-it">When to use it</a></li><li class="l2"><a href="#keys-tokens">Keys (tokens)</a></li><li class="l2"><a href="#routes">Routes</a></li><li class="l2"><a href="#examples">Examples</a></li><li class="l2"><a href="#errors-and-limits">Errors and limits</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · public beta v2.0.0-beta.1 · free software for testing, closed source, no warranty.</div><div class="cols"><a href="../../docs/en/introducao.html">Docs</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Security</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "No results";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

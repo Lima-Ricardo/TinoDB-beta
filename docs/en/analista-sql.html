@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL queries · TinoDB documentation</title>
+<meta name="description" content="Everything TinoDB&#x27;s query SQL accepts: three-level names, star and cross-catalog JOINs, automatic GROUP BY, TOP, functions, JSON, inspection commands and data freshness.">
+<meta property="og:title" content="SQL queries · TinoDB documentation">
+<meta property="og:description" content="Everything TinoDB&#x27;s query SQL accepts: three-level names, star and cross-catalog JOINs, automatic GROUP BY, TOP, functions, JSON, inspection commands and data freshness.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../en/index.html#proposta" class="">Why TinoDB</a>
+      <a href="../../en/index.html#download" class="">Download</a>
+      <a href="../../docs/en/introducao.html" class="on">Docs</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../pt/analista-sql.html" class="lang" hreflang="pt">Português</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download the beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Docs">
+    <div class="search"><input type="search" id="busca" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Docs contents <span>· SQL queries</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Get started</summary><ul><li><a href="introducao.html">What is TinoDB</a></li><li><a href="conceitos.html">Core concepts</a></li><li><a href="instalacao.html">Install and upgrade</a></li><li><a href="inicio-rapido.html">From JSON to star schema in 10 minutes</a></li></ul></details><details class="navgroup"><summary>General user</summary><ul><li><a href="usuario-primeiros-passos.html">First steps (if you have never used a database)</a></li><li><a href="usuario-interface.html">Getting to know the console</a></li><li><a href="usuario-importar.html">Import a spreadsheet or file</a></li><li><a href="usuario-consultar-sem-sql.html">Query without writing SQL</a></li><li><a href="usuario-graficos-dashboards.html">Charts, board and dashboards</a></li><li><a href="usuario-conta-ajuda.html">My account, language and help</a></li></ul></details><details class="navgroup" open><summary>Data analyst</summary><ul><li><a href="analista-sql.html" class="on" aria-current="page">SQL queries</a></li><li><a href="analista-busca-texto.html">Text: ordering, accents and search</a></li><li><a href="analista-passado-duplicatas.html">Query the past and remove duplicates</a></li><li><a href="analista-medidas-calendario.html">Measures and automatic calendar</a></li><li><a href="analista-views.html">Views and materialized views</a></li><li><a href="analista-construtor-fluxo.html">Visual flow builder</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel and other tools</a></li></ul></details><details class="navgroup"><summary>Developer</summary><ul><li><a href="dev-conexao.html">Connect over the Postgres protocol</a></li><li><a href="dev-gravar.html">Write data (INSERT)</a></li><li><a href="dev-api-http.html">HTTP API</a></li><li><a href="dev-alterar.html">Update, delete and sync data</a></li><li><a href="dev-funcoes-gatilhos.html">Variables, functions and triggers</a></li><li><a href="dev-erros-transacoes.html">Errors, transactions and cancellation</a></li></ul></details><details class="navgroup"><summary>Data engineer</summary><ul><li><a href="eng-organizacao.html">Catalogs and sections</a></li><li><a href="eng-tabelas.html">Tables, types and quality rules</a></li><li><a href="eng-explore-parse.html">From JSON to star schema: EXPLORE and PARSE</a></li><li><a href="eng-eventos.html">Business events: EMIT, BALANCE and CANCEL</a></li><li><a href="eng-copy.html">Import and export files (COPY)</a></li><li><a href="eng-alter.html">Change structure and rules (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Database as code and tuning</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Service and configuration</a></li><li><a href="dba-rede-tls.html">Network and TLS</a></li><li><a href="dba-usuarios-seguranca.html">Users, roles and security</a></li><li><a href="dba-backup.html">Backup, restore and clone</a></li><li><a href="dba-manutencao.html">Recycle bin and maintenance</a></li><li><a href="dba-monitoramento.html">Monitoring and diagnostics</a></li><li><a href="dba-atualizacao-problemas.html">Upgrade and troubleshooting</a></li></ul></details><details class="navgroup"><summary>Reference</summary><ul><li><a href="referencia-comandos.html">All commands (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuration and variables</a></li><li><a href="referencia-sys.html">The sys catalog and system tables</a></li><li><a href="limitacoes.html">Beta limitations</a></li><li><a href="glossario.html">Glossary</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../en/index.html">Home</a> / <a href="introducao.html">Docs</a> / <span>Data analyst</span></nav>
+    <div class="betanote">You are reading the docs for the <strong>2.0 public beta</strong>. Commands and screens may change before the final release.</div>
+    <article>
+      <h1>SQL queries</h1>
+      <p class="lead">Everything TinoDB's query SQL accepts: three-level names, star and cross-catalog JOINs, automatic GROUP BY, TOP, functions, JSON, inspection commands and data freshness.</p>
+      <h2 id="the-basics"><a class="anchor" href="#the-basics" aria-hidden="true">#</a>The basics</h2>
+<p>TinoDB uses the <strong>DataFusion</strong> engine: standard analytical SQL (PostgreSQL style), with a few extras.</p>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">SELECT</span> c.cidade, <span class="k">SUM</span>(f.qtd * f.valor_unitario) <span class="k">AS</span> revenue
+<span class="k">FROM</span> vendas.fatos.itens f
+<span class="k">JOIN</span> vendas.cadastro.clientes c <span class="k">ON</span> f.cliente_id = c.cliente_id
+<span class="k">WHERE</span> f.data &gt;= <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> revenue DESC</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Rule</th><th>Detail</th></tr></thead><tbody><tr><td>Names</td><td>Always <code>catalog.section.table</code>. Through the connector with <code>dbname=vendas</code>, <code>section.table</code> is enough</td></tr><tr><td><code>;</code></td><td>Optional at the end of each command</td></tr><tr><td>Case</td><td>Keywords are case-insensitive</td></tr><tr><td>Several commands</td><td>You can run several at once; each becomes a result tab</td></tr><tr><td>Selection</td><td>Select part of the text and <strong>Ctrl+Enter</strong> runs only that</td></tr></tbody></table></div>
+<h2 id="automatic-group-by"><a class="anchor" href="#automatic-group-by" aria-hidden="true">#</a>Automatic GROUP BY</h2>
+<p>You don't need to write <code>GROUP BY</code>: TinoDB groups by the columns that are not aggregates.</p>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">SELECT</span> cidade, <span class="k">SUM</span>(valor) <span class="k">FROM</span> vendas.fatos.itens f
+<span class="k">JOIN</span> vendas.cadastro.clientes c <span class="k">ON</span> f.cliente_id = c.cliente_id
+<span class="c">-- same as ... GROUP BY cidade</span></code></pre></div>
+<p>If you write <code>GROUP BY</code>, it is respected.</p>
+<h2 id="top-n"><a class="anchor" href="#top-n" aria-hidden="true">#</a>TOP n</h2>
+<p>SQL Server's <code>TOP</code> works too (it becomes <code>LIMIT</code>):</p>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">SELECT</span> <span class="k">TOP</span> <span class="n">100</span> * <span class="k">FROM</span> vendas.fatos.itens
+<span class="k">SELECT</span> <span class="k">TOP</span> (<span class="n">10</span>) cliente_id, <span class="k">SUM</span>(qtd) <span class="k">AS</span> q <span class="k">FROM</span> vendas.fatos.itens <span class="k">ORDER</span> <span class="k">BY</span> q DESC</code></pre></div>
+<h2 id="cross-catalog-joins"><a class="anchor" href="#cross-catalog-joins" aria-hidden="true">#</a>Cross-catalog JOINs</h2>
+<p>Since every table has a full name, you can combine different systems in one query:</p>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">SELECT</span> e.produto, e.saldo, v.receita
+<span class="k">FROM</span> estoque.cadastro.saldos e
+<span class="k">JOIN</span> vendas.gold.receita_por_produto v <span class="k">ON</span> e.produto = v.produto_id</code></pre></div>
+<h2 id="useful-functions"><a class="anchor" href="#useful-functions" aria-hidden="true">#</a>Useful functions</h2>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Examples</th></tr></thead><tbody><tr><td>Text</td><td><code>UPPER</code>, <code>LOWER</code>, <code>TRIM</code>, <code>LENGTH</code>, <code>CONCAT</code>, <code>SUBSTR</code>, <code>REPLACE</code>, <code>unaccent</code></td></tr><tr><td>Number</td><td><code>ROUND</code>, <code>ABS</code>, <code>CEIL</code>, <code>FLOOR</code>, <code>COALESCE</code></td></tr><tr><td>Date</td><td><code>current_date</code>, <code>date_trunc(&#x27;month&#x27;, data)</code>, <code>extract(year FROM data)</code>, <code>to_char(data, &#x27;DD/MM/YYYY&#x27;)</code></td></tr><tr><td>Aggregate</td><td><code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>, <code>COUNT</code>, <code>COUNT(DISTINCT …)</code>, <code>MEDIAN</code></td></tr><tr><td>Window</td><td><code>ROW_NUMBER()</code>, <code>RANK()</code>, <code>SUM(...) OVER (PARTITION BY … ORDER BY …)</code></td></tr><tr><td>Condition</td><td><code>CASE WHEN … THEN … ELSE … END</code></td></tr></tbody></table></div>
+<p>Date difference: <code>current_date - data</code> (<code>age()</code> does not exist yet). Numeric <code>to_char</code> does not exist yet: format in your BI tool or use <code>ROUND</code>.</p>
+<h2 id="json-fields"><a class="anchor" href="#json-fields" aria-hidden="true">#</a>JSON fields</h2>
+<p>JSON columns (or free fields that came from JSON) use PostgreSQL operators:</p>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">SELECT</span> doc -&gt;&gt; <span class="s">&#x27;status&#x27;</span> <span class="k">AS</span> status,            <span class="c">-- text</span>
+       doc -&gt; <span class="s">&#x27;itens&#x27;</span> -&gt; <span class="n">0</span> <span class="k">AS</span> first_item,     <span class="c">-- JSON</span>
+       json_extract_path_text(doc, <span class="s">&#x27;cliente&#x27;</span>, <span class="s">&#x27;nome&#x27;</span>) <span class="k">AS</span> customer
+<span class="k">FROM</span> ingestao.api.eventos</code></pre></div>
+<h2 id="commands-to-explore-the-database"><a class="anchor" href="#commands-to-explore-the-database" aria-hidden="true">#</a>Commands to explore the database</h2>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Shows</th></tr></thead><tbody><tr><td><code>SHOW CATALOGS</code></td><td>Catalogs</td></tr><tr><td><code>SHOW SECTIONS [catalog]</code></td><td>Sections</td></tr><tr><td><code>SHOW TABLES</code></td><td>Tables and their type (FACT, DIMENSION, BRIDGE, MVW, VIEW)</td></tr><tr><td><code>DESCRIBE table</code></td><td>Fields, types, key, idempotency and comments</td></tr><tr><td><code>SHOW RULES</code></td><td>Active <code>PARSE DIM</code> / <code>PARSE FACT</code> rules</td></tr><tr><td><code>SHOW MEASURES</code></td><td>Measures</td></tr><tr><td><code>SHOW CREATE TABLE table</code></td><td>The command that creates the table (or the rule that generates it)</td></tr><tr><td><code>EXPLORE table [LIMIT n]</code></td><td>Field profiling with modeling suggestions</td></tr><tr><td><code>EXPLAIN [ANALYZE] SELECT …</code></td><td>The query plan and warnings (see <a href="eng-codigo-otimizacao.html#explain">Database as code and tuning</a>)</td></tr></tbody></table></div>
+<h2 id="how-fresh-the-data-is"><a class="anchor" href="#how-fresh-the-data-is" aria-hidden="true">#</a>How fresh the data is</h2>
+<p>Queries read the analytics layer, published in <strong>batches every 20 seconds</strong>. The footer of every result says "data from the last batch, N s ago" and warns about unpublished writes. To publish right now:</p>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">REFRESH</span></code></pre></div>
+<h2 id="screen-limits"><a class="anchor" href="#screen-limits" aria-hidden="true">#</a>Screen limits</h2>
+<p>The console shows up to <strong>5,000 rows</strong> per result, and the CSV and Excel buttons export those rows. To get everything, use Power BI, Excel connected to the database, or <code>COPY (SELECT …) TO</code> (DBA).</p>
+<h2 id="postgresql-compatibility"><a class="anchor" href="#postgresql-compatibility" aria-hidden="true">#</a>PostgreSQL compatibility</h2>
+<p>A suite of 64 common analytical queries runs on every release: 60 work. Not yet: <code>age()</code>, numeric <code>to_char</code>, <code>WITH RECURSIVE t(n)</code> with column names in <code>WITH</code> (name them in the <code>SELECT</code>), and two result columns with the same name (use <code>AS</code>).</p>
+    </article>
+    <nav class="prevnext"><a class="prev" href="usuario-conta-ajuda.html"><small>Previous</small>My account, language and help</a><a class="next" href="analista-busca-texto.html"><small>Next</small>Text: ordering, accents and search</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Found a problem on this page? Open an issue</a></p>
+  </main>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#the-basics">The basics</a></li><li class="l2"><a href="#automatic-group-by">Automatic GROUP BY</a></li><li class="l2"><a href="#top-n">TOP n</a></li><li class="l2"><a href="#cross-catalog-joins">Cross-catalog JOINs</a></li><li class="l2"><a href="#useful-functions">Useful functions</a></li><li class="l2"><a href="#json-fields">JSON fields</a></li><li class="l2"><a href="#commands-to-explore-the-database">Commands to explore the database</a></li><li class="l2"><a href="#how-fresh-the-data-is">How fresh the data is</a></li><li class="l2"><a href="#screen-limits">Screen limits</a></li><li class="l2"><a href="#postgresql-compatibility">PostgreSQL compatibility</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · public beta v2.0.0-beta.1 · free software for testing, closed source, no warranty.</div><div class="cols"><a href="../../docs/en/introducao.html">Docs</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Security</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "No results";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

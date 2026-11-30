@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gráficos, painel e dashboards · Manual do TinoDB</title>
+<meta name="description" content="Como transformar um resultado em gráfico, fixá-lo no Painel e montar dashboards com várias páginas, cartões, indicadores e atualização automática.">
+<meta property="og:title" content="Gráficos, painel e dashboards · Manual do TinoDB">
+<meta property="og:description" content="Como transformar um resultado em gráfico, fixá-lo no Painel e montar dashboards com várias páginas, cartões, indicadores e atualização automática.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../index.html#proposta" class="">Proposta</a>
+      <a href="../../index.html#download" class="">Download</a>
+      <a href="../../docs/pt/introducao.html" class="on">Manual</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../en/usuario-graficos-dashboards.html" class="lang" hreflang="en">English</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Baixar a beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Manual">
+    <div class="search"><input type="search" id="busca" placeholder="Procurar no manual" autocomplete="off" aria-label="Procurar no manual"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Índice do manual <span>· Gráficos, painel e dashboards</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Começar</summary><ul><li><a href="introducao.html">O que é o TinoDB</a></li><li><a href="conceitos.html">Conceitos essenciais</a></li><li><a href="instalacao.html">Instalar e atualizar</a></li><li><a href="inicio-rapido.html">Do JSON à estrela em 10 minutos</a></li></ul></details><details class="navgroup" open><summary>Usuário geral</summary><ul><li><a href="usuario-primeiros-passos.html">Primeiros passos (para quem nunca usou um banco)</a></li><li><a href="usuario-interface.html">Conhecendo a interface</a></li><li><a href="usuario-importar.html">Importar uma planilha ou arquivo</a></li><li><a href="usuario-consultar-sem-sql.html">Consultar sem escrever SQL</a></li><li><a href="usuario-graficos-dashboards.html" class="on" aria-current="page">Gráficos, painel e dashboards</a></li><li><a href="usuario-conta-ajuda.html">Minha conta, idioma e ajuda</a></li></ul></details><details class="navgroup"><summary>Analista de dados</summary><ul><li><a href="analista-sql.html">Consultas SQL</a></li><li><a href="analista-busca-texto.html">Texto: ordem, acentos e busca</a></li><li><a href="analista-passado-duplicatas.html">Consultar o passado e tirar duplicatas</a></li><li><a href="analista-medidas-calendario.html">Medidas e calendário automático</a></li><li><a href="analista-views.html">Views e views materializadas</a></li><li><a href="analista-construtor-fluxo.html">Construtor visual em fluxo</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel e outras ferramentas</a></li></ul></details><details class="navgroup"><summary>Desenvolvedor</summary><ul><li><a href="dev-conexao.html">Conectar pelo protocolo Postgres</a></li><li><a href="dev-gravar.html">Gravar dados (INSERT)</a></li><li><a href="dev-api-http.html">API HTTP</a></li><li><a href="dev-alterar.html">Alterar, apagar e sincronizar dados</a></li><li><a href="dev-funcoes-gatilhos.html">Variáveis, funções e gatilhos</a></li><li><a href="dev-erros-transacoes.html">Erros, transações e cancelamento</a></li></ul></details><details class="navgroup"><summary>Engenheiro de dados</summary><ul><li><a href="eng-organizacao.html">Catálogos e seções</a></li><li><a href="eng-tabelas.html">Tabelas, tipos e regras de qualidade</a></li><li><a href="eng-explore-parse.html">Do JSON à estrela: EXPLORE e PARSE</a></li><li><a href="eng-eventos.html">Eventos de negócio: EMIT, BALANCE e CANCEL</a></li><li><a href="eng-copy.html">Importar e exportar arquivos (COPY)</a></li><li><a href="eng-alter.html">Mudar estrutura e regras (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Banco como código e otimização</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Serviço e configuração</a></li><li><a href="dba-rede-tls.html">Rede e TLS</a></li><li><a href="dba-usuarios-seguranca.html">Usuários, papéis e segurança</a></li><li><a href="dba-backup.html">Backup, restauração e cópia</a></li><li><a href="dba-manutencao.html">Lixeira e manutenção</a></li><li><a href="dba-monitoramento.html">Monitoramento e diagnóstico</a></li><li><a href="dba-atualizacao-problemas.html">Atualizar e resolver problemas</a></li></ul></details><details class="navgroup"><summary>Referência</summary><ul><li><a href="referencia-comandos.html">Todos os comandos (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuração e variáveis</a></li><li><a href="referencia-sys.html">Catálogo sys e tabelas do sistema</a></li><li><a href="limitacoes.html">Limitações da beta</a></li><li><a href="glossario.html">Glossário</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../index.html">Início</a> / <a href="introducao.html">Manual</a> / <span>Usuário geral</span></nav>
+    <div class="betanote">Você está lendo o manual da <strong>beta pública 2.0</strong>. Comandos e telas podem mudar até a versão final.</div>
+    <article>
+      <h1>Gráficos, painel e dashboards</h1>
+      <p class="lead">Como transformar um resultado em gráfico, fixá-lo no Painel e montar dashboards com várias páginas, cartões, indicadores e atualização automática.</p>
+      <h2 id="grafico-rapido"><a class="anchor" href="#grafico-rapido" aria-hidden="true">#</a>Gráfico rápido</h2>
+<ol><li>Rode uma consulta.</li><li>No resultado, troque de <strong>Tabela</strong> para <strong>Gráfico</strong>.</li><li>Escolha <strong>Barras</strong>, <strong>Linhas</strong> ou <strong>Pizza</strong>. O TinoDB sugere o eixo (data → linhas; texto → barras) e os valores; dá para trocar.</li></ol>
+<figure><a href="../../assets/img/pt/grafico.jpg" target="_blank" rel="noopener"><img src="../../assets/img/pt/grafico.jpg" alt="O mesmo resultado como gráfico de barras" loading="lazy"></a><figcaption>O mesmo resultado como gráfico de barras</figcaption></figure>
+<p>Valores repetidos no eixo são somados. Passe o mouse para ver os números.</p>
+<h2 id="painel-rapido"><a class="anchor" href="#painel-rapido" aria-hidden="true">#</a>Painel rápido</h2>
+<p>No gráfico, clique em <strong>Fixar no painel</strong>. A aba <strong>Painel</strong> mostra todos os gráficos fixados e roda as consultas de novo ao abrir. Em <strong>Atualização</strong>, escolha <em>Manual</em>, 1, 5 ou 15 minutos. Cada gráfico respeita as permissões de quem está vendo.</p>
+<h2 id="dashboards"><a class="anchor" href="#dashboards" aria-hidden="true">#</a>Dashboards</h2>
+<p>Para algo mais completo, use a aba <strong>Dashboards</strong>. Cada dashboard é <strong>privado da sua conta</strong>.</p>
+<figure><a href="../../assets/img/pt/dashboard.jpg" target="_blank" rel="noopener"><img src="../../assets/img/pt/dashboard.jpg" alt="Criando um dashboard" loading="lazy"></a><figcaption>Criando um dashboard</figcaption></figure>
+<h3 id="criar"><a class="anchor" href="#criar" aria-hidden="true">#</a>Criar</h3>
+<ol><li><strong>Dashboards → Novo dashboard</strong>.</li><li>Informe <em>catálogo de painéis</em>, <em>seção / setor</em> e <em>nome</em> (só organizam; não dão acesso a dados).</li><li><strong>Adicione um cartão</strong>: escolha uma consulta salva ou escreva um <code>SELECT</code>.</li><li><strong>Testar e configurar</strong>: escolha <strong>tabela</strong>, <strong>gráfico</strong> (barras, linhas ou pizza) ou <strong>indicador</strong> (um número grande; a consulta deve devolver 1 linha e 1 coluna).</li><li><strong>Salvar dashboard</strong>. Ele abre em modo de exibição; <strong>Editar</strong> volta à edição.</li></ol>
+<h3 id="o-que-da-para-personalizar"><a class="anchor" href="#o-que-da-para-personalizar" aria-hidden="true">#</a>O que dá para personalizar</h3>
+<div class="table-wrap"><table><thead><tr><th>Recurso</th><th>Detalhe</th></tr></thead><tbody><tr><td>Páginas</td><td>Até 12 por dashboard; só a página aberta roda as consultas</td></tr><tr><td>Cartões</td><td>Subtítulo, destaque, meia página ou página inteira, quatro paletas, rótulos, legenda, formato número/moeda/percentual com 0 a 6 casas</td></tr><tr><td>Layout</td><td>Mover e redimensionar os visuais, alinhar em grade, desfazer até 20 mudanças; setas do teclado movem</td></tr><tr><td>Fundo</td><td>Imagem PNG, JPEG ou WebP (por exemplo exportada do Figma), até 8 MB por página</td></tr><tr><td>Tema</td><td>Cores de fundo, cartões, texto e destaque, quatro fontes, cantos, sombra, transparência e logo da empresa</td></tr><tr><td>Navegação</td><td>Áreas transparentes clicáveis que levam a outra página</td></tr><tr><td>Medidas reutilizáveis</td><td>Soma, média, mínimo, máximo, contagem, distintos e razão de somas, calculadas por contexto</td></tr><tr><td>Filtros</td><td>Filtro de visual e de página (igualdade)</td></tr><tr><td>Apresentação</td><td>Modo TV (16:9), sai com o botão ou <strong>Esc</strong></td></tr><tr><td>Atualização</td><td>Manual ou agenda (a cada 30 min ou mais, diária, semanal, mensal) enquanto a tela estiver aberta</td></tr><tr><td>Exportar / Importar</td><td>Guarda a definição em JSON; <em>Salvar como</em> cria uma cópia</td></tr></tbody></table></div>
+<div class="callout importante"><p class="callout-title">Importante</p><p>Nesta beta, a agenda só roda com a página aberta no navegador, e os dashboards ficam guardados no console (não entram no <code>BACKUP</code> do banco). Use <strong>Exportar</strong> para guardar uma cópia.</p></div>
+    </article>
+    <nav class="prevnext"><a class="prev" href="usuario-consultar-sem-sql.html"><small>Anterior</small>Consultar sem escrever SQL</a><a class="next" href="usuario-conta-ajuda.html"><small>Próximo</small>Minha conta, idioma e ajuda</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Encontrou um erro nesta página? Abra uma issue</a></p>
+  </main>
+  <aside class="toc" aria-label="Nesta página"><p>Nesta página</p><ul><li class="l2"><a href="#grafico-rapido">Gráfico rápido</a></li><li class="l2"><a href="#painel-rapido">Painel rápido</a></li><li class="l2"><a href="#dashboards">Dashboards</a></li><li class="l3"><a href="#criar">Criar</a></li><li class="l3"><a href="#o-que-da-para-personalizar">O que dá para personalizar</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · beta pública v2.0.0-beta.1 · software gratuito para testes, código fechado, sem garantia.</div><div class="cols"><a href="../../docs/pt/introducao.html">Manual</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Segurança</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "Nada encontrado";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

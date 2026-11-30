@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update, delete and sync data · TinoDB documentation</title>
+<meta name="description" content="UPDATE, DELETE, UNDELETE and MERGE INTO: syntax, safety rules (mandatory WHERE, all or nothing), immutable facts and the change log.">
+<meta property="og:title" content="Update, delete and sync data · TinoDB documentation">
+<meta property="og:description" content="UPDATE, DELETE, UNDELETE and MERGE INTO: syntax, safety rules (mandatory WHERE, all or nothing), immutable facts and the change log.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../en/index.html#proposta" class="">Why TinoDB</a>
+      <a href="../../en/index.html#download" class="">Download</a>
+      <a href="../../docs/en/introducao.html" class="on">Docs</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../pt/dev-alterar.html" class="lang" hreflang="pt">Português</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download the beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Docs">
+    <div class="search"><input type="search" id="busca" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Docs contents <span>· Update, delete and sync data</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Get started</summary><ul><li><a href="introducao.html">What is TinoDB</a></li><li><a href="conceitos.html">Core concepts</a></li><li><a href="instalacao.html">Install and upgrade</a></li><li><a href="inicio-rapido.html">From JSON to star schema in 10 minutes</a></li></ul></details><details class="navgroup"><summary>General user</summary><ul><li><a href="usuario-primeiros-passos.html">First steps (if you have never used a database)</a></li><li><a href="usuario-interface.html">Getting to know the console</a></li><li><a href="usuario-importar.html">Import a spreadsheet or file</a></li><li><a href="usuario-consultar-sem-sql.html">Query without writing SQL</a></li><li><a href="usuario-graficos-dashboards.html">Charts, board and dashboards</a></li><li><a href="usuario-conta-ajuda.html">My account, language and help</a></li></ul></details><details class="navgroup"><summary>Data analyst</summary><ul><li><a href="analista-sql.html">SQL queries</a></li><li><a href="analista-busca-texto.html">Text: ordering, accents and search</a></li><li><a href="analista-passado-duplicatas.html">Query the past and remove duplicates</a></li><li><a href="analista-medidas-calendario.html">Measures and automatic calendar</a></li><li><a href="analista-views.html">Views and materialized views</a></li><li><a href="analista-construtor-fluxo.html">Visual flow builder</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel and other tools</a></li></ul></details><details class="navgroup" open><summary>Developer</summary><ul><li><a href="dev-conexao.html">Connect over the Postgres protocol</a></li><li><a href="dev-gravar.html">Write data (INSERT)</a></li><li><a href="dev-api-http.html">HTTP API</a></li><li><a href="dev-alterar.html" class="on" aria-current="page">Update, delete and sync data</a></li><li><a href="dev-funcoes-gatilhos.html">Variables, functions and triggers</a></li><li><a href="dev-erros-transacoes.html">Errors, transactions and cancellation</a></li></ul></details><details class="navgroup"><summary>Data engineer</summary><ul><li><a href="eng-organizacao.html">Catalogs and sections</a></li><li><a href="eng-tabelas.html">Tables, types and quality rules</a></li><li><a href="eng-explore-parse.html">From JSON to star schema: EXPLORE and PARSE</a></li><li><a href="eng-eventos.html">Business events: EMIT, BALANCE and CANCEL</a></li><li><a href="eng-copy.html">Import and export files (COPY)</a></li><li><a href="eng-alter.html">Change structure and rules (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Database as code and tuning</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Service and configuration</a></li><li><a href="dba-rede-tls.html">Network and TLS</a></li><li><a href="dba-usuarios-seguranca.html">Users, roles and security</a></li><li><a href="dba-backup.html">Backup, restore and clone</a></li><li><a href="dba-manutencao.html">Recycle bin and maintenance</a></li><li><a href="dba-monitoramento.html">Monitoring and diagnostics</a></li><li><a href="dba-atualizacao-problemas.html">Upgrade and troubleshooting</a></li></ul></details><details class="navgroup"><summary>Reference</summary><ul><li><a href="referencia-comandos.html">All commands (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuration and variables</a></li><li><a href="referencia-sys.html">The sys catalog and system tables</a></li><li><a href="limitacoes.html">Beta limitations</a></li><li><a href="glossario.html">Glossary</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../en/index.html">Home</a> / <a href="introducao.html">Docs</a> / <span>Developer</span></nav>
+    <div class="betanote">You are reading the docs for the <strong>2.0 public beta</strong>. Commands and screens may change before the final release.</div>
+    <article>
+      <h1>Update, delete and sync data</h1>
+      <p class="lead">UPDATE, DELETE, UNDELETE and MERGE INTO: syntax, safety rules (mandatory WHERE, all or nothing), immutable facts and the change log.</p>
+      <h2 id="update"><a class="anchor" href="#update" aria-hidden="true">#</a><code>UPDATE</code></h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">UPDATE</span> vendas.cadastro.clientes <span class="k">SET</span> cidade = UPPER(cidade), ativo = <span class="k">FALSE</span> <span class="k">WHERE</span> cidade <span class="k">LIKE</span> <span class="s">&#x27;u%&#x27;</span>
+<span class="k">UPDATE</span> <span class="k">ALL</span> vendas.cadastro.clientes <span class="k">SET</span> ativo = <span class="k">TRUE</span>        <span class="c">-- every record: requires ALL</span></code></pre></div>
+<h2 id="delete-and-undelete"><a class="anchor" href="#delete-and-undelete" aria-hidden="true">#</a><code>DELETE</code> and <code>UNDELETE</code></h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">DELETE</span> <span class="k">FROM</span> vendas.fatos.itens <span class="k">WHERE</span> data &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">DELETE</span> <span class="k">ALL</span> <span class="k">FROM</span> ingestao.api.testes                         <span class="c">-- everything: requires ALL (DBA only)</span>
+
+<span class="k">UNDELETE</span> <span class="k">FROM</span> vendas.fatos.itens                            <span class="c">-- brings deleted rows back</span>
+<span class="k">UNDELETE</span> <span class="k">FROM</span> vendas.fatos.itens <span class="k">WHERE</span> _deleted_at &gt;= <span class="s">&#x27;2026-10-02 14:58&#x27;</span> <span class="k">AND</span> _deleted_by = <span class="s">&#x27;joao&#x27;</span></code></pre></div>
+<h2 id="rules"><a class="anchor" href="#rules" aria-hidden="true">#</a>Rules</h2>
+<div class="table-wrap"><table><thead><tr><th>Rule</th><th>Behavior</th></tr></thead><tbody><tr><td>No <code>WHERE</code></td><td><strong>Refused.</strong> To touch everything, <code>UPDATE ALL</code> or <code>DELETE ALL</code></td></tr><tr><td>Expressions</td><td>Those of <code>CHECK</code>: arithmetic, <code>AND/OR/NOT</code>, <code>LIKE</code>, <code>UPPER</code>, <code>LOWER</code>, <code>TRIM</code>, <code>CONCAT</code>, <code>ROUND</code>, <code>COALESCE</code>…; <code>SET</code> is computed over the record as it was</td></tr><tr><td>All or nothing</td><td>If one record fails a rule (<code>UNIQUE</code>, <code>CHECK</code>, <code>REF</code>), nothing in that batch is written</td></tr><tr><td><code>DELETE</code> is not final</td><td>The record leaves queries and stays <strong>7 days</strong> for <code>UNDELETE</code> (filter by fields, <code>_deleted_at</code> in UTC and <code>_deleted_by</code>)</td></tr><tr><td>Facts</td><td>Immutable: <code>UPDATE</code> only on dimensions and <code>MUTABLE</code> facts; on a regular fact, corrections are adjustments or <code>CANCEL</code>. <code>DELETE</code> works</td></tr><tr><td>Balances</td><td>Tables with <code>BALANCE BY</code> reject <code>UPDATE</code> and <code>DELETE</code>: use <code>CANCEL</code></td></tr><tr><td>Key</td><td><code>PRIMARY KEY</code>, <code>IDEMPOTENT BY</code> and <code>_id</code> don't change in an <code>UPDATE</code></td></tr><tr><td><code>PARSE</code> rules</td><td>Changing the source does not rebuild generated tables (rules apply to new records)</td></tr><tr><td>Change log</td><td>Every write, update and delete keeps the "before", with who and when, for 7 days</td></tr><tr><td>Permission</td><td><code>UPDATE</code>, <code>DELETE … WHERE</code>, <code>UNDELETE</code>: the catalog's engineer. <code>DELETE ALL</code>: DBA only</td></tr></tbody></table></div>
+<h2 id="merge-into-sync"><a class="anchor" href="#merge-into-sync" aria-hidden="true">#</a><code>MERGE INTO</code>: sync</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">MERGE</span> <span class="k">INTO</span> vendas.cadastro.clientes <span class="k">AS</span> t
+<span class="k">USING</span> ingestao.api.clientes <span class="k">AS</span> s                    <span class="c">-- or USING (SELECT ...) AS s</span>
+<span class="k">ON</span> t.cliente_id = s.id                              <span class="c">-- one or more equalities, with AND</span>
+<span class="k">WHEN</span> <span class="k">MATCHED</span> <span class="k">AND</span> s.ativo = <span class="k">FALSE</span> <span class="k">THEN</span> <span class="k">DELETE</span>
+<span class="k">WHEN</span> <span class="k">MATCHED</span> <span class="k">THEN</span> <span class="k">UPDATE</span> <span class="k">SET</span> nome = s.nome, pontos = t.pontos + s.pontos   <span class="c">-- or UPDATE SET *</span>
+<span class="k">WHEN</span> <span class="k">NOT</span> <span class="k">MATCHED</span> <span class="k">THEN</span> <span class="k">INSERT</span> (cliente_id, nome) <span class="k">VALUES</span> (s.id, s.nome)      <span class="c">-- or INSERT *</span></code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Rule</th><th>Behavior</th></tr></thead><tbody><tr><td>Order</td><td>For each source row, the first matching <code>WHEN</code> clause applies</td></tr><tr><td>Aliases</td><td>Expressions see target and source through their aliases</td></tr><tr><td><code>UPDATE SET *</code> / <code>INSERT *</code></td><td>Copies same-named columns / writes the source row as is</td></tr><tr><td>Duplicate source</td><td>Two source rows for the same target record: refused, nothing changes</td></tr><tr><td>Atomicity</td><td>Updates, deletes and inserts in one transaction; if anything fails, nothing changes. Target changed during planning: a retryable refusal</td></tr><tr><td>Inserts</td><td>Go through the normal write path (validation, idempotency, <code>PARSE</code>, <code>EMIT</code>)</td></tr><tr><td>Immutable facts</td><td>Accept <code>MERGE</code> with <code>INSERT</code> and <code>DELETE</code>, not <code>UPDATE</code></td></tr><tr><td>Limit</td><td>Up to 100,000 source records and 64 MiB per <code>MERGE</code></td></tr><tr><td>Result</td><td>Counts what really changed; what <code>MERGE</code> deletes comes back with <code>UNDELETE</code></td></tr><tr><td>Permission</td><td>Model the target catalog and read the source</td></tr></tbody></table></div>
+<div class="callout dica"><p class="callout-title">Tip</p><p><code>MERGE</code> is the replacement for <code>INSERT … ON CONFLICT</code> and <code>INSERT … SELECT</code>, which don't exist yet.</p></div>
+    </article>
+    <nav class="prevnext"><a class="prev" href="dev-api-http.html"><small>Previous</small>HTTP API</a><a class="next" href="dev-funcoes-gatilhos.html"><small>Next</small>Variables, functions and triggers</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Found a problem on this page? Open an issue</a></p>
+  </main>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#update">UPDATE</a></li><li class="l2"><a href="#delete-and-undelete">DELETE and UNDELETE</a></li><li class="l2"><a href="#rules">Rules</a></li><li class="l2"><a href="#merge-into-sync">MERGE INTO: sync</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · public beta v2.0.0-beta.1 · free software for testing, closed source, no warranty.</div><div class="cols"><a href="../../docs/en/introducao.html">Docs</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Security</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "No results";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API HTTP · Manual do TinoDB</title>
+<meta name="description" content="Gravar e consultar o TinoDB por HTTP com chaves (tokens) com escopo, alcance e validade: criação das chaves, rotas, formatos, erros, limites e exemplos em curl, Python e JavaScript.">
+<meta property="og:title" content="API HTTP · Manual do TinoDB">
+<meta property="og:description" content="Gravar e consultar o TinoDB por HTTP com chaves (tokens) com escopo, alcance e validade: criação das chaves, rotas, formatos, erros, limites e exemplos em curl, Python e JavaScript.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../index.html#proposta" class="">Proposta</a>
+      <a href="../../index.html#download" class="">Download</a>
+      <a href="../../docs/pt/introducao.html" class="on">Manual</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../en/dev-api-http.html" class="lang" hreflang="en">English</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Baixar a beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Manual">
+    <div class="search"><input type="search" id="busca" placeholder="Procurar no manual" autocomplete="off" aria-label="Procurar no manual"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Índice do manual <span>· API HTTP</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Começar</summary><ul><li><a href="introducao.html">O que é o TinoDB</a></li><li><a href="conceitos.html">Conceitos essenciais</a></li><li><a href="instalacao.html">Instalar e atualizar</a></li><li><a href="inicio-rapido.html">Do JSON à estrela em 10 minutos</a></li></ul></details><details class="navgroup"><summary>Usuário geral</summary><ul><li><a href="usuario-primeiros-passos.html">Primeiros passos (para quem nunca usou um banco)</a></li><li><a href="usuario-interface.html">Conhecendo a interface</a></li><li><a href="usuario-importar.html">Importar uma planilha ou arquivo</a></li><li><a href="usuario-consultar-sem-sql.html">Consultar sem escrever SQL</a></li><li><a href="usuario-graficos-dashboards.html">Gráficos, painel e dashboards</a></li><li><a href="usuario-conta-ajuda.html">Minha conta, idioma e ajuda</a></li></ul></details><details class="navgroup"><summary>Analista de dados</summary><ul><li><a href="analista-sql.html">Consultas SQL</a></li><li><a href="analista-busca-texto.html">Texto: ordem, acentos e busca</a></li><li><a href="analista-passado-duplicatas.html">Consultar o passado e tirar duplicatas</a></li><li><a href="analista-medidas-calendario.html">Medidas e calendário automático</a></li><li><a href="analista-views.html">Views e views materializadas</a></li><li><a href="analista-construtor-fluxo.html">Construtor visual em fluxo</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel e outras ferramentas</a></li></ul></details><details class="navgroup" open><summary>Desenvolvedor</summary><ul><li><a href="dev-conexao.html">Conectar pelo protocolo Postgres</a></li><li><a href="dev-gravar.html">Gravar dados (INSERT)</a></li><li><a href="dev-api-http.html" class="on" aria-current="page">API HTTP</a></li><li><a href="dev-alterar.html">Alterar, apagar e sincronizar dados</a></li><li><a href="dev-funcoes-gatilhos.html">Variáveis, funções e gatilhos</a></li><li><a href="dev-erros-transacoes.html">Erros, transações e cancelamento</a></li></ul></details><details class="navgroup"><summary>Engenheiro de dados</summary><ul><li><a href="eng-organizacao.html">Catálogos e seções</a></li><li><a href="eng-tabelas.html">Tabelas, tipos e regras de qualidade</a></li><li><a href="eng-explore-parse.html">Do JSON à estrela: EXPLORE e PARSE</a></li><li><a href="eng-eventos.html">Eventos de negócio: EMIT, BALANCE e CANCEL</a></li><li><a href="eng-copy.html">Importar e exportar arquivos (COPY)</a></li><li><a href="eng-alter.html">Mudar estrutura e regras (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Banco como código e otimização</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Serviço e configuração</a></li><li><a href="dba-rede-tls.html">Rede e TLS</a></li><li><a href="dba-usuarios-seguranca.html">Usuários, papéis e segurança</a></li><li><a href="dba-backup.html">Backup, restauração e cópia</a></li><li><a href="dba-manutencao.html">Lixeira e manutenção</a></li><li><a href="dba-monitoramento.html">Monitoramento e diagnóstico</a></li><li><a href="dba-atualizacao-problemas.html">Atualizar e resolver problemas</a></li></ul></details><details class="navgroup"><summary>Referência</summary><ul><li><a href="referencia-comandos.html">Todos os comandos (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuração e variáveis</a></li><li><a href="referencia-sys.html">Catálogo sys e tabelas do sistema</a></li><li><a href="limitacoes.html">Limitações da beta</a></li><li><a href="glossario.html">Glossário</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../index.html">Início</a> / <a href="introducao.html">Manual</a> / <span>Desenvolvedor</span></nav>
+    <div class="betanote">Você está lendo o manual da <strong>beta pública 2.0</strong>. Comandos e telas podem mudar até a versão final.</div>
+    <article>
+      <h1>API HTTP</h1>
+      <p class="lead">Gravar e consultar o TinoDB por HTTP com chaves (tokens) com escopo, alcance e validade: criação das chaves, rotas, formatos, erros, limites e exemplos em curl, Python e JavaScript.</p>
+      <h2 id="quando-usar"><a class="anchor" href="#quando-usar" aria-hidden="true">#</a>Quando usar</h2>
+<p>Para aplicações que não querem um driver PostgreSQL: webhooks, funções serverless, coletores IoT, integrações em qualquer linguagem. A API fica na <strong>mesma porta da interface (8467)</strong>. Fora do próprio computador, só por <strong>HTTPS</strong>.</p>
+<h2 id="chaves-tokens"><a class="anchor" href="#chaves-tokens" aria-hidden="true">#</a>Chaves (tokens)</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">CREATE</span> <span class="k">TOKEN</span> app_vendas <span class="k">FOR</span> <span class="s">&#x27;servico@empresa.com&#x27;</span> <span class="k">READ</span> <span class="k">WRITE</span> <span class="k">ON</span> <span class="k">CATALOG</span> vendas <span class="k">EXPIRES</span> <span class="k">IN</span> <span class="n">90</span> <span class="k">DAYS</span>
+<span class="k">CREATE</span> <span class="k">TOKEN</span> painel <span class="k">FOR</span> <span class="s">&#x27;ana@empresa.com&#x27;</span>                     <span class="c">-- padrão: só leitura (READ), 90 dias</span>
+<span class="k">CREATE</span> <span class="k">TOKEN</span> coletor <span class="k">FOR</span> <span class="s">&#x27;iot@empresa.com&#x27;</span> <span class="k">WRITE</span> <span class="k">ON</span> <span class="k">TABLE</span> ingestao.iot.leituras <span class="k">EXPIRES</span> <span class="k">IN</span> <span class="n">30</span> <span class="k">DAYS</span>
+<span class="k">SHOW</span> <span class="k">TOKENS</span>                                                    <span class="c">-- nome, usuário, escopo, alcance, validade, último uso</span>
+<span class="k">DROP</span> <span class="k">TOKEN</span> app_vendas                                          <span class="c">-- revoga na hora</span></code></pre></div>
+<p>Também pela interface: <strong>Administração → Chaves da API</strong>.</p>
+<figure><a href="../../assets/img/pt/chaves.jpg" target="_blank" rel="noopener"><img src="../../assets/img/pt/chaves.jpg" alt="Criando uma chave da API pela interface" loading="lazy"></a><figcaption>Criando uma chave da API pela interface</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Regra</th><th>Como funciona</th></tr></thead><tbody><tr><td>Mostrada uma vez</td><td><code>CREATE TOKEN</code> mostra a chave (<code>tino_&lt;id&gt;_&lt;segredo&gt;</code>) só naquela hora; o banco guarda apenas o resumo SHA-256</td></tr><tr><td>Escopo</td><td><code>READ</code> (consultar), <code>WRITE</code> (gravar) ou <code>READ WRITE</code></td></tr><tr><td>Alcance</td><td><code>ON CATALOG c</code>, <code>ON SECTION c.s</code>, <code>ON TABLE c.s.t</code> ou todo o acesso do usuário</td></tr><tr><td>Nunca vale mais que o dono</td><td>A cada uso valem os papéis <strong>atuais</strong> do usuário, o RLS e a máscara <code>SENSITIVE</code></td></tr><tr><td>Validade</td><td>1 a 365 dias (padrão 90). Vencida, revogada, usuário bloqueado ou apagado: recusada na hora</td></tr><tr><td>Quem cria</td><td>Cada usuário cria e revoga as suas; o DBA, as de qualquer um</td></tr><tr><td>Backup</td><td>As chaves não vão no backup: depois de restaurar em outra máquina, crie chaves novas</td></tr></tbody></table></div>
+<div class="callout atencao"><p class="callout-title">Atenção</p><p>Guarde a chave num cofre de segredos (variável de ambiente, Key Vault, Secrets Manager). Nunca no código ou no Git.</p></div>
+<h2 id="rotas"><a class="anchor" href="#rotas" aria-hidden="true">#</a>Rotas</h2>
+<p>Todas recebem a chave no cabeçalho <code>Authorization: Bearer &lt;chave&gt;</code> (menos <code>/saude</code>) e respondem JSON.</p>
+<div class="table-wrap"><table><thead><tr><th>Rota</th><th>Faz</th></tr></thead><tbody><tr><td><code>GET /api/v1/saude</code></td><td><code>{&quot;status&quot;:&quot;ok&quot;,&quot;versao&quot;:&quot;…&quot;}</code>, sem chave (monitoramento). Responde <strong>503</strong> se o banco precisa de recuperação ou está desligando</td></tr><tr><td><code>POST /api/v1/consulta</code></td><td>Corpo <code>{&quot;sql&quot;: &quot;SELECT …&quot;, &quot;limite&quot;: 10000}</code> → colunas e linhas como objetos JSON tipados. Só <code>SELECT</code>, até 100 mil linhas. Números acima de 15 dígitos vêm como texto</td></tr><tr><td><code>POST /api/v1/tabelas/{catalogo.secao.tabela}/registros</code></td><td>Grava um objeto, uma lista ou NDJSON (<code>Content-Type: application/x-ndjson</code>) pela gravação normal. Devolve <code>gravados</code>, <code>atualizados</code>, <code>inalterados</code>, <code>repetidos</code>, <code>recusados</code> e a <code>mensagem</code></td></tr></tbody></table></div>
+<h2 id="exemplos"><a class="anchor" href="#exemplos" aria-hidden="true">#</a>Exemplos</h2>
+<div class="codebox"><div class="codebar"><span>Bash</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-bash"><span class="c"># Gravar</span>
+curl -H <span class="s">&quot;Authorization: Bearer $CHAVE&quot;</span> -H <span class="s">&quot;Content-Type: application/json&quot;</span> \
+     -d <span class="s">&#x27;[{&quot;pedido_id&quot;:&quot;P1&quot;,&quot;valor&quot;:10.5},{&quot;pedido_id&quot;:&quot;P2&quot;,&quot;valor&quot;:20}]&#x27;</span> \
+     http://localhost:<span class="n">8467</span>/api/v1/tabelas/ingestao.api.pedidos/registros
+
+<span class="c"># Consultar</span>
+curl -H <span class="s">&quot;Authorization: Bearer $CHAVE&quot;</span> \
+     -d <span class="s">&#x27;{&quot;sql&quot;:&quot;SELECT cidade, receita FROM vendas.fatos.itens f JOIN vendas.cadastro.clientes c ON f.cliente_id = c.cliente_id&quot;}&#x27;</span> \
+     http://localhost:<span class="n">8467</span>/api/v1/consulta</code></pre></div>
+<div class="codebox"><div class="codebar"><span>Python</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-python">import os, requests
+chave = os.environ[<span class="s">&quot;TINO_CHAVE&quot;</span>]
+r = requests.post(<span class="s">&quot;http://localhost:8467/api/v1/tabelas/ingestao.api.pedidos/registros&quot;</span>,
+                  headers={<span class="s">&quot;Authorization&quot;</span>: f<span class="s">&quot;Bearer {chave}&quot;</span>}, json=pedidos)   <span class="c"># objeto ou lista</span>
+r.raise_for_status()
+print(r.json())        <span class="c"># {&quot;gravados&quot;: 2, &quot;repetidos&quot;: 0, &quot;recusados&quot;: 0, &quot;mensagem&quot;: &quot;...&quot;}</span>
+
+r = requests.post(<span class="s">&quot;http://localhost:8467/api/v1/consulta&quot;</span>,
+                  headers={<span class="s">&quot;Authorization&quot;</span>: f<span class="s">&quot;Bearer {chave}&quot;</span>},
+                  json={<span class="s">&quot;sql&quot;</span>: <span class="s">&quot;SELECT numero, valor FROM vendas.f.pedidos&quot;</span>})
+for linha in r.json()[<span class="s">&quot;linhas&quot;</span>]:
+    print(linha[<span class="s">&quot;numero&quot;</span>], linha[<span class="s">&quot;valor&quot;</span>])</code></pre></div>
+<div class="codebox"><div class="codebar"><span>JavaScript</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-js">const r = await fetch(<span class="s">&#x27;http://localhost:8467/api/v1/consulta&#x27;</span>, {
+  method: <span class="s">&#x27;POST&#x27;</span>,
+  headers: { Authorization: `Bearer ${process.env.TINO_CHAVE}`, <span class="s">&#x27;Content-Type&#x27;</span>: <span class="s">&#x27;application/json&#x27;</span> },
+  body: JSON.stringify({ sql: <span class="s">&#x27;SELECT COUNT(*) AS n FROM vendas.fatos.itens&#x27;</span> }),
+});
+const { linhas } = await r.json();</code></pre></div>
+<h2 id="erros-e-limites"><a class="anchor" href="#erros-e-limites" aria-hidden="true">#</a>Erros e limites</h2>
+<p>Erros vêm como <code>{&quot;erro&quot;: &quot;…&quot;}</code> com o código HTTP certo:</p>
+<div class="table-wrap"><table><thead><tr><th>Código</th><th>Quando</th></tr></thead><tbody><tr><td>400</td><td>Corpo ou SQL inválido</td></tr><tr><td>401</td><td>Chave ausente, inválida, vencida ou revogada</td></tr><tr><td>403</td><td>A chave ou o usuário não pode fazer isso</td></tr><tr><td>404</td><td>Tabela ou rota não existe</td></tr><tr><td>413</td><td>Corpo maior que o limite</td></tr><tr><td>429</td><td>Requisições demais</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Proteção</th><th>Padrão (configurável no <code>tino.toml</code>)</th></tr></thead><tbody><tr><td>Requisições por minuto por endereço</td><td><code>[api] requisicoes_por_minuto = 600</code></td></tr><tr><td>Tamanho máximo do corpo</td><td><code>[api] tamanho_maximo_mb = 32</code></td></tr><tr><td>Força bruta</td><td>10 chaves inválidas em 5 min bloqueiam o endereço por 15 min</td></tr><tr><td>Sigilo</td><td>A chave nunca aparece em log, histórico ou mensagem de erro</td></tr></tbody></table></div>
+    </article>
+    <nav class="prevnext"><a class="prev" href="dev-gravar.html"><small>Anterior</small>Gravar dados (INSERT)</a><a class="next" href="dev-alterar.html"><small>Próximo</small>Alterar, apagar e sincronizar dados</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Encontrou um erro nesta página? Abra uma issue</a></p>
+  </main>
+  <aside class="toc" aria-label="Nesta página"><p>Nesta página</p><ul><li class="l2"><a href="#quando-usar">Quando usar</a></li><li class="l2"><a href="#chaves-tokens">Chaves (tokens)</a></li><li class="l2"><a href="#rotas">Rotas</a></li><li class="l2"><a href="#exemplos">Exemplos</a></li><li class="l2"><a href="#erros-e-limites">Erros e limites</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · beta pública v2.0.0-beta.1 · software gratuito para testes, código fechado, sem garantia.</div><div class="cols"><a href="../../docs/pt/introducao.html">Manual</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Segurança</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "Nada encontrado";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

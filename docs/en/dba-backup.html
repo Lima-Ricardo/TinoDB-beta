@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backup, restore and clone · TinoDB documentation</title>
+<meta name="description" content="Online BACKUP and RESTORE, encrypted with AES-256-GCM and verified end to end; automatic backups; the recovery key; restoring on another machine; CLONE.">
+<meta property="og:title" content="Backup, restore and clone · TinoDB documentation">
+<meta property="og:description" content="Online BACKUP and RESTORE, encrypted with AES-256-GCM and verified end to end; automatic backups; the recovery key; restoring on another machine; CLONE.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../en/index.html#proposta" class="">Why TinoDB</a>
+      <a href="../../en/index.html#download" class="">Download</a>
+      <a href="../../docs/en/introducao.html" class="on">Docs</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../pt/dba-backup.html" class="lang" hreflang="pt">Português</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download the beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Docs">
+    <div class="search"><input type="search" id="busca" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Docs contents <span>· Backup, restore and clone</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Get started</summary><ul><li><a href="introducao.html">What is TinoDB</a></li><li><a href="conceitos.html">Core concepts</a></li><li><a href="instalacao.html">Install and upgrade</a></li><li><a href="inicio-rapido.html">From JSON to star schema in 10 minutes</a></li></ul></details><details class="navgroup"><summary>General user</summary><ul><li><a href="usuario-primeiros-passos.html">First steps (if you have never used a database)</a></li><li><a href="usuario-interface.html">Getting to know the console</a></li><li><a href="usuario-importar.html">Import a spreadsheet or file</a></li><li><a href="usuario-consultar-sem-sql.html">Query without writing SQL</a></li><li><a href="usuario-graficos-dashboards.html">Charts, board and dashboards</a></li><li><a href="usuario-conta-ajuda.html">My account, language and help</a></li></ul></details><details class="navgroup"><summary>Data analyst</summary><ul><li><a href="analista-sql.html">SQL queries</a></li><li><a href="analista-busca-texto.html">Text: ordering, accents and search</a></li><li><a href="analista-passado-duplicatas.html">Query the past and remove duplicates</a></li><li><a href="analista-medidas-calendario.html">Measures and automatic calendar</a></li><li><a href="analista-views.html">Views and materialized views</a></li><li><a href="analista-construtor-fluxo.html">Visual flow builder</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel and other tools</a></li></ul></details><details class="navgroup"><summary>Developer</summary><ul><li><a href="dev-conexao.html">Connect over the Postgres protocol</a></li><li><a href="dev-gravar.html">Write data (INSERT)</a></li><li><a href="dev-api-http.html">HTTP API</a></li><li><a href="dev-alterar.html">Update, delete and sync data</a></li><li><a href="dev-funcoes-gatilhos.html">Variables, functions and triggers</a></li><li><a href="dev-erros-transacoes.html">Errors, transactions and cancellation</a></li></ul></details><details class="navgroup"><summary>Data engineer</summary><ul><li><a href="eng-organizacao.html">Catalogs and sections</a></li><li><a href="eng-tabelas.html">Tables, types and quality rules</a></li><li><a href="eng-explore-parse.html">From JSON to star schema: EXPLORE and PARSE</a></li><li><a href="eng-eventos.html">Business events: EMIT, BALANCE and CANCEL</a></li><li><a href="eng-copy.html">Import and export files (COPY)</a></li><li><a href="eng-alter.html">Change structure and rules (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Database as code and tuning</a></li></ul></details><details class="navgroup" open><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Service and configuration</a></li><li><a href="dba-rede-tls.html">Network and TLS</a></li><li><a href="dba-usuarios-seguranca.html">Users, roles and security</a></li><li><a href="dba-backup.html" class="on" aria-current="page">Backup, restore and clone</a></li><li><a href="dba-manutencao.html">Recycle bin and maintenance</a></li><li><a href="dba-monitoramento.html">Monitoring and diagnostics</a></li><li><a href="dba-atualizacao-problemas.html">Upgrade and troubleshooting</a></li></ul></details><details class="navgroup"><summary>Reference</summary><ul><li><a href="referencia-comandos.html">All commands (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuration and variables</a></li><li><a href="referencia-sys.html">The sys catalog and system tables</a></li><li><a href="limitacoes.html">Beta limitations</a></li><li><a href="glossario.html">Glossary</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../en/index.html">Home</a> / <a href="introducao.html">Docs</a> / <span>DBA</span></nav>
+    <div class="betanote">You are reading the docs for the <strong>2.0 public beta</strong>. Commands and screens may change before the final release.</div>
+    <article>
+      <h1>Backup, restore and clone</h1>
+      <p class="lead">Online BACKUP and RESTORE, encrypted with AES-256-GCM and verified end to end; automatic backups; the recovery key; restoring on another machine; CLONE.</p>
+      <h2 id="commands"><a class="anchor" href="#commands" aria-hidden="true">#</a>Commands</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">BACKUP</span> <span class="k">TO</span> <span class="s">&#x27;D:\backups\all.tinobak&#x27;</span>                       <span class="c">-- whole database (includes users and history)</span>
+<span class="k">BACKUP</span> <span class="k">CATALOG</span> vendas <span class="k">TO</span> <span class="s">&#x27;D:\backups\vendas.tinobak&#x27;</span>     <span class="c">-- or SECTION vendas.loja, or a table</span>
+<span class="k">SHOW</span> <span class="k">BACKUP</span> <span class="s">&#x27;D:\backups\vendas.tinobak&#x27;</span>                  <span class="c">-- verifies the file and lists its content</span>
+
+<span class="k">RESTORE</span> <span class="k">FROM</span> <span class="s">&#x27;D:\backups\all.tinobak&#x27;</span>                    <span class="c">-- everything in the file</span>
+<span class="k">RESTORE</span> <span class="k">CATALOG</span> vendas <span class="k">FROM</span> <span class="s">&#x27;D:\backups\all.tinobak&#x27;</span>     <span class="c">-- only part of it</span>
+<span class="k">RESTORE</span> vendas.fatos.itens <span class="k">FROM</span> <span class="s">&#x27;D:\backups\vendas.tinobak&#x27;</span> <span class="k">AS</span> vendas.fatos.itens_yesterday   <span class="c">-- under another name</span>
+<span class="k">RESTORE</span> <span class="k">FROM</span> <span class="s">&#x27;D:\backups\all.tinobak&#x27;</span> <span class="k">KEY</span> <span class="s">&#x27;XXXX-XXXX-…&#x27;</span>  <span class="c">-- on another machine, with the recovery key</span>
+
+<span class="k">CLONE</span> <span class="k">CATALOG</span> vendas <span class="k">AS</span> vendas_dev                       <span class="c">-- independent copy (also SECTION and TABLE)</span>
+<span class="k">SHOW</span> <span class="k">BACKUPS</span>                                             <span class="c">-- automatic backups</span>
+<span class="k">SHOW</span> <span class="k">RECOVERY</span> <span class="k">KEY</span>                                        <span class="c">-- shows the recovery key (DBA)</span></code></pre></div>
+<h2 id="how-it-works"><a class="anchor" href="#how-it-works" aria-hidden="true">#</a>How it works</h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Online</td><td>Reads a snapshot of the whole database at one instant; writes during the backup continue and go into the next one</td></tr><tr><td>Content</td><td>Catalogs, sections, tables with records, idempotency and <code>DEDUPE</code> indexes, cancellations, rules, measures and MVWs; for the whole database, also users (hash only) and the <code>sys</code> logs</td></tr><tr><td>Not included</td><td>API keys (create new ones after restoring elsewhere) and console dashboards (export them)</td></tr><tr><td>Format</td><td>Compressed <code>.tinobak</code> file, works on any system</td></tr><tr><td>Encryption</td><td>AES-256-GCM with the database <strong>master key</strong>: on Windows protected by the OS vault (DPAPI); on Linux with the service, sealed by systemd (<code>systemd-creds</code>, TPM if present); in portable mode, a file only the owner can read</td></tr><tr><td>Recovery key</td><td>Shown on the first backup: <strong>keep it off the server</strong>. It is what lets you restore on another machine</td></tr><tr><td>Verification</td><td>The last line checks the item count: a truncated or corrupted file is refused <strong>before</strong> any change. TinoDB never overwrites a backup</td></tr><tr><td>Restoring over</td><td>Whatever exists today under the same name goes to the recycle bin first: the <code>RESTORE</code> itself can be undone with <code>UNDROP</code></td></tr><tr><td>Safe restore</td><td>The backup is tested in a temporary copy before touching the database; an encrypted recovery checkpoint is kept. An interrupted restore locks the database (<code>restore-incomplete.json</code>) instead of leaving it half done</td></tr><tr><td><code>AS</code></td><td>Restores under another name; rules and MVWs point to the new names</td></tr><tr><td>Permission</td><td>DBA only</td></tr></tbody></table></div>
+<h2 id="automatic-backup"><a class="anchor" href="#automatic-backup" aria-hidden="true">#</a>Automatic backup</h2>
+<p>Every <strong>2 hours</strong>, of the whole database, into the data folder's <code>backups</code> (or <code>[backup] pasta</code>), keeping the <strong>12</strong> most recent. If nothing changed, it skips. Each file is <strong>read back in full</strong> right after being written; a failing one becomes <code>.tinobak.falhou</code> and is logged.</p>
+<div class="table-wrap"><table><thead><tr><th>Variable</th><th>Default</th></tr></thead><tbody><tr><td><code>TINO_BACKUP_PASTA</code></td><td><code>backups</code> inside the data folder (prefer another disk)</td></tr><tr><td><code>TINO_BACKUP_HORAS</code></td><td><code>2</code> (<code>0</code> turns it off)</td></tr><tr><td><code>TINO_BACKUP_MANTER</code></td><td><code>12</code></td></tr></tbody></table></div>
+<h2 id="recovering-from-an-interrupted-restore"><a class="anchor" href="#recovering-from-an-interrupted-restore" aria-hidden="true">#</a>Recovering from an interrupted restore</h2>
+<ol><li>Stop the instance and preserve the whole data folder and <code>restore-incomplete.json</code>.</li><li>Read the checkpoint path from it; have the recovery key at hand.</li><li>Start another instance with a <strong>new, empty data folder</strong> and private ports, and run <code>RESTORE FROM &#x27;&lt;checkpoint&gt;&#x27; KEY &#x27;&lt;key&gt;&#x27;</code>.</li><li>Check tables, counts, permissions and publication before redirecting applications.</li><li>Keep the affected folder for investigation. Never delete the marker just to "unlock" it.</li></ol>
+<div class="callout dica"><p class="callout-title">Tip</p><p>Test restoring now and then on a separate machine, with the recovery key. A backup that was never restored is just a hope.</p></div>
+    </article>
+    <nav class="prevnext"><a class="prev" href="dba-usuarios-seguranca.html"><small>Previous</small>Users, roles and security</a><a class="next" href="dba-manutencao.html"><small>Next</small>Recycle bin and maintenance</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Found a problem on this page? Open an issue</a></p>
+  </main>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#commands">Commands</a></li><li class="l2"><a href="#how-it-works">How it works</a></li><li class="l2"><a href="#automatic-backup">Automatic backup</a></li><li class="l2"><a href="#recovering-from-an-interrupted-restore">Recovering from an interrupted restore</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · public beta v2.0.0-beta.1 · free software for testing, closed source, no warranty.</div><div class="cols"><a href="../../docs/en/introducao.html">Docs</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Security</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "No results";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

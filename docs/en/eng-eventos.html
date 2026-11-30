@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business events: EMIT, BALANCE and CANCEL · TinoDB documentation</title>
+<meta name="description" content="A write generates records in other tables in the same atomic batch (EMIT TO), keeps balances that never go negative (BALANCE BY) and handles reversals and partial returns (CANCEL).">
+<meta property="og:title" content="Business events: EMIT, BALANCE and CANCEL · TinoDB documentation">
+<meta property="og:description" content="A write generates records in other tables in the same atomic batch (EMIT TO), keeps balances that never go negative (BALANCE BY) and handles reversals and partial returns (CANCEL).">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../en/index.html#proposta" class="">Why TinoDB</a>
+      <a href="../../en/index.html#download" class="">Download</a>
+      <a href="../../docs/en/introducao.html" class="on">Docs</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../pt/eng-eventos.html" class="lang" hreflang="pt">Português</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download the beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Docs">
+    <div class="search"><input type="search" id="busca" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Docs contents <span>· Business events: EMIT, BALANCE and CANCEL</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Get started</summary><ul><li><a href="introducao.html">What is TinoDB</a></li><li><a href="conceitos.html">Core concepts</a></li><li><a href="instalacao.html">Install and upgrade</a></li><li><a href="inicio-rapido.html">From JSON to star schema in 10 minutes</a></li></ul></details><details class="navgroup"><summary>General user</summary><ul><li><a href="usuario-primeiros-passos.html">First steps (if you have never used a database)</a></li><li><a href="usuario-interface.html">Getting to know the console</a></li><li><a href="usuario-importar.html">Import a spreadsheet or file</a></li><li><a href="usuario-consultar-sem-sql.html">Query without writing SQL</a></li><li><a href="usuario-graficos-dashboards.html">Charts, board and dashboards</a></li><li><a href="usuario-conta-ajuda.html">My account, language and help</a></li></ul></details><details class="navgroup"><summary>Data analyst</summary><ul><li><a href="analista-sql.html">SQL queries</a></li><li><a href="analista-busca-texto.html">Text: ordering, accents and search</a></li><li><a href="analista-passado-duplicatas.html">Query the past and remove duplicates</a></li><li><a href="analista-medidas-calendario.html">Measures and automatic calendar</a></li><li><a href="analista-views.html">Views and materialized views</a></li><li><a href="analista-construtor-fluxo.html">Visual flow builder</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel and other tools</a></li></ul></details><details class="navgroup"><summary>Developer</summary><ul><li><a href="dev-conexao.html">Connect over the Postgres protocol</a></li><li><a href="dev-gravar.html">Write data (INSERT)</a></li><li><a href="dev-api-http.html">HTTP API</a></li><li><a href="dev-alterar.html">Update, delete and sync data</a></li><li><a href="dev-funcoes-gatilhos.html">Variables, functions and triggers</a></li><li><a href="dev-erros-transacoes.html">Errors, transactions and cancellation</a></li></ul></details><details class="navgroup" open><summary>Data engineer</summary><ul><li><a href="eng-organizacao.html">Catalogs and sections</a></li><li><a href="eng-tabelas.html">Tables, types and quality rules</a></li><li><a href="eng-explore-parse.html">From JSON to star schema: EXPLORE and PARSE</a></li><li><a href="eng-eventos.html" class="on" aria-current="page">Business events: EMIT, BALANCE and CANCEL</a></li><li><a href="eng-copy.html">Import and export files (COPY)</a></li><li><a href="eng-alter.html">Change structure and rules (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Database as code and tuning</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Service and configuration</a></li><li><a href="dba-rede-tls.html">Network and TLS</a></li><li><a href="dba-usuarios-seguranca.html">Users, roles and security</a></li><li><a href="dba-backup.html">Backup, restore and clone</a></li><li><a href="dba-manutencao.html">Recycle bin and maintenance</a></li><li><a href="dba-monitoramento.html">Monitoring and diagnostics</a></li><li><a href="dba-atualizacao-problemas.html">Upgrade and troubleshooting</a></li></ul></details><details class="navgroup"><summary>Reference</summary><ul><li><a href="referencia-comandos.html">All commands (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuration and variables</a></li><li><a href="referencia-sys.html">The sys catalog and system tables</a></li><li><a href="limitacoes.html">Beta limitations</a></li><li><a href="glossario.html">Glossary</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../en/index.html">Home</a> / <a href="introducao.html">Docs</a> / <span>Data engineer</span></nav>
+    <div class="betanote">You are reading the docs for the <strong>2.0 public beta</strong>. Commands and screens may change before the final release.</div>
+    <article>
+      <h1>Business events: EMIT, BALANCE and CANCEL</h1>
+      <p class="lead">A write generates records in other tables in the same atomic batch (EMIT TO), keeps balances that never go negative (BALANCE BY) and handles reversals and partial returns (CANCEL).</p>
+      <h2 id="the-inventory-case"><a class="anchor" href="#the-inventory-case" aria-hidden="true">#</a>The inventory case</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">CREATE</span> <span class="k">FACT</span> estoque.cadastro.movimentos (_id <span class="k">GUID</span> <span class="k">AUTO</span>, produto <span class="k">STRING</span> <span class="k">NOT</span> <span class="k">NULL</span>, qtd <span class="k">INT</span> <span class="k">NOT</span> <span class="k">NULL</span>, origem <span class="k">STRING</span>)
+  <span class="k">BALANCE</span> <span class="k">BY</span> produto <span class="k">INTO</span> estoque.cadastro.saldos <span class="k">CHECK</span> &gt;= <span class="n">0</span>      <span class="c">-- balance per product, never negative</span>
+
+<span class="k">CREATE</span> <span class="k">FACT</span> vendas.loja.estornos (_id <span class="k">GUID</span> <span class="k">AUTO</span>, pedido <span class="k">STRING</span>, motivo <span class="k">STRING</span>, valor <span class="k">DECIMAL</span>(<span class="n">10</span>,<span class="n">2</span>), data <span class="k">DATETIME</span>)
+
+<span class="k">CREATE</span> <span class="k">FACT</span> vendas.loja.pedidos (numero <span class="k">STRING</span> <span class="k">NOT</span> <span class="k">NULL</span>)
+  <span class="k">IDEMPOTENT</span> <span class="k">BY</span> (numero)
+  <span class="k">EMIT</span> <span class="k">TO</span> estoque.cadastro.movimentos
+    <span class="k">FOR</span> <span class="k">EACH</span> item <span class="k">IN</span> itens (produto = item.produto, qtd = -item.qtd, origem = numero)
+  <span class="k">ON</span> <span class="k">CANCEL</span>
+    <span class="k">EMIT</span> <span class="k">TO</span> vendas.loja.estornos (pedido = numero, motivo = :motivo, valor = <span class="k">SUM</span>(itens.valor), data = <span class="k">NOW</span>())
+    <span class="k">EMIT</span> <span class="k">TO</span> estoque.cadastro.movimentos
+      <span class="k">FOR</span> <span class="k">EACH</span> item <span class="k">IN</span> itens (produto = item.produto, qtd = +item.qtd, origem = numero)
+
+<span class="k">CANCEL</span> vendas.loja.pedidos <span class="k">WHERE</span> numero = <span class="s">&#x27;PC-9981&#x27;</span> <span class="k">ITEMS</span> (produto = <span class="s">&#x27;P33&#x27;</span>) <span class="k">MOTIVO</span> <span class="s">&#x27;Damaged&#x27;</span>   <span class="c">-- partial</span>
+<span class="k">CANCEL</span> vendas.loja.pedidos <span class="k">WHERE</span> numero = <span class="s">&#x27;PC-9981&#x27;</span> <span class="k">MOTIVO</span> <span class="s">&#x27;Customer gave up&#x27;</span>                  <span class="c">-- the rest</span></code></pre></div>
+<p>(<code>MOTIVO</code> means "reason".)</p>
+<h2 id="the-pieces"><a class="anchor" href="#the-pieces" aria-hidden="true">#</a>The pieces</h2>
+<div class="table-wrap"><table><thead><tr><th>Rule</th><th>Behavior</th></tr></thead><tbody><tr><td><code>EMIT TO target [FOR EACH item IN list] (field = expression)</code></td><td>One record in the target (or one per item), in the <strong>same atomic batch</strong>. <code>CHECK</code> expressions plus <code>:motivo</code>, <code>NOW()</code>, <code>TODAY()</code>, <code>SUM(list.field)</code>, <code>COUNT(list)</code>, <code>COALESCE(…)</code>. The target can have rules too (chained)</td></tr><tr><td><code>BALANCE BY key [OF field] INTO balances [CHECK &gt;= 0]</code></td><td>Keeps the balance (sum of <code>qtd</code>, or of the <code>OF</code> field) per key; the balance table is created automatically (<code>saldo</code>, <code>atualizado_em</code>)</td></tr><tr><td>Sale without stock</td><td>With <code>CHECK &gt;= 0</code>, the whole operation is <strong>refused</strong> (neither the order nor the movements go in) and goes to quarantine</td></tr><tr><td><code>ON CANCEL</code></td><td>What happens on cancellation (reversal, return)</td></tr><tr><td><code>CANCEL … [ITEMS (field = value)] [MOTIVO &#x27;…&#x27;]</code></td><td>Runs <code>ON CANCEL</code>; partial by item; the same record (or item) can't be cancelled twice. <code>SUM(itens.valor)</code> sums only the cancelled items</td></tr></tbody></table></div>
+<h2 id="change-later"><a class="anchor" href="#change-later" aria-hidden="true">#</a>Change later</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">ALTER</span> <span class="k">RULES</span> vendas.loja.pedidos <span class="k">ADD</span> <span class="k">EMIT</span> <span class="k">TO</span> estoque.cadastro.movimentos <span class="k">FOR</span> <span class="k">EACH</span> item <span class="k">IN</span> itens (produto = item.produto, qtd = -item.qtd)
+<span class="k">ALTER</span> <span class="k">RULES</span> vendas.loja.pedidos <span class="k">DROP</span> <span class="k">EMIT</span> <span class="k">TO</span> estoque.cadastro.movimentos   <span class="c">-- also ADD/DROP ON CANCEL EMIT TO</span></code></pre></div>
+<p>Tables with <code>BALANCE BY</code> reject <code>UPDATE</code> and <code>DELETE</code> so the balance stays correct: use <code>CANCEL</code>.</p>
+    </article>
+    <nav class="prevnext"><a class="prev" href="eng-explore-parse.html"><small>Previous</small>From JSON to star schema: EXPLORE and PARSE</a><a class="next" href="eng-copy.html"><small>Next</small>Import and export files (COPY)</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Found a problem on this page? Open an issue</a></p>
+  </main>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#the-inventory-case">The inventory case</a></li><li class="l2"><a href="#the-pieces">The pieces</a></li><li class="l2"><a href="#change-later">Change later</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · public beta v2.0.0-beta.1 · free software for testing, closed source, no warranty.</div><div class="cols"><a href="../../docs/en/introducao.html">Docs</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Security</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "No results";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

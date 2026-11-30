@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core concepts · TinoDB documentation</title>
+<meta name="description" content="The eight concepts that explain how TinoDB thinks: catalog, section and table; fact, dimension and bridge; write engine and analytics; permanent rules; idempotency; quarantine; batch; data format.">
+<meta property="og:title" content="Core concepts · TinoDB documentation">
+<meta property="og:description" content="The eight concepts that explain how TinoDB thinks: catalog, section and table; fact, dimension and bridge; write engine and analytics; permanent rules; idempotency; quarantine; batch; data format.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../en/index.html#proposta" class="">Why TinoDB</a>
+      <a href="../../en/index.html#download" class="">Download</a>
+      <a href="../../docs/en/introducao.html" class="on">Docs</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../pt/conceitos.html" class="lang" hreflang="pt">Português</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download the beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Docs">
+    <div class="search"><input type="search" id="busca" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Docs contents <span>· Core concepts</span></button>
+    <div class="navwrap"><details class="navgroup" open><summary>Get started</summary><ul><li><a href="introducao.html">What is TinoDB</a></li><li><a href="conceitos.html" class="on" aria-current="page">Core concepts</a></li><li><a href="instalacao.html">Install and upgrade</a></li><li><a href="inicio-rapido.html">From JSON to star schema in 10 minutes</a></li></ul></details><details class="navgroup"><summary>General user</summary><ul><li><a href="usuario-primeiros-passos.html">First steps (if you have never used a database)</a></li><li><a href="usuario-interface.html">Getting to know the console</a></li><li><a href="usuario-importar.html">Import a spreadsheet or file</a></li><li><a href="usuario-consultar-sem-sql.html">Query without writing SQL</a></li><li><a href="usuario-graficos-dashboards.html">Charts, board and dashboards</a></li><li><a href="usuario-conta-ajuda.html">My account, language and help</a></li></ul></details><details class="navgroup"><summary>Data analyst</summary><ul><li><a href="analista-sql.html">SQL queries</a></li><li><a href="analista-busca-texto.html">Text: ordering, accents and search</a></li><li><a href="analista-passado-duplicatas.html">Query the past and remove duplicates</a></li><li><a href="analista-medidas-calendario.html">Measures and automatic calendar</a></li><li><a href="analista-views.html">Views and materialized views</a></li><li><a href="analista-construtor-fluxo.html">Visual flow builder</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel and other tools</a></li></ul></details><details class="navgroup"><summary>Developer</summary><ul><li><a href="dev-conexao.html">Connect over the Postgres protocol</a></li><li><a href="dev-gravar.html">Write data (INSERT)</a></li><li><a href="dev-api-http.html">HTTP API</a></li><li><a href="dev-alterar.html">Update, delete and sync data</a></li><li><a href="dev-funcoes-gatilhos.html">Variables, functions and triggers</a></li><li><a href="dev-erros-transacoes.html">Errors, transactions and cancellation</a></li></ul></details><details class="navgroup"><summary>Data engineer</summary><ul><li><a href="eng-organizacao.html">Catalogs and sections</a></li><li><a href="eng-tabelas.html">Tables, types and quality rules</a></li><li><a href="eng-explore-parse.html">From JSON to star schema: EXPLORE and PARSE</a></li><li><a href="eng-eventos.html">Business events: EMIT, BALANCE and CANCEL</a></li><li><a href="eng-copy.html">Import and export files (COPY)</a></li><li><a href="eng-alter.html">Change structure and rules (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Database as code and tuning</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Service and configuration</a></li><li><a href="dba-rede-tls.html">Network and TLS</a></li><li><a href="dba-usuarios-seguranca.html">Users, roles and security</a></li><li><a href="dba-backup.html">Backup, restore and clone</a></li><li><a href="dba-manutencao.html">Recycle bin and maintenance</a></li><li><a href="dba-monitoramento.html">Monitoring and diagnostics</a></li><li><a href="dba-atualizacao-problemas.html">Upgrade and troubleshooting</a></li></ul></details><details class="navgroup"><summary>Reference</summary><ul><li><a href="referencia-comandos.html">All commands (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuration and variables</a></li><li><a href="referencia-sys.html">The sys catalog and system tables</a></li><li><a href="limitacoes.html">Beta limitations</a></li><li><a href="glossario.html">Glossary</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../en/index.html">Home</a> / <a href="introducao.html">Docs</a> / <span>Get started</span></nav>
+    <div class="betanote">You are reading the docs for the <strong>2.0 public beta</strong>. Commands and screens may change before the final release.</div>
+    <article>
+      <h1>Core concepts</h1>
+      <p class="lead">The eight concepts that explain how TinoDB thinks: catalog, section and table; fact, dimension and bridge; write engine and analytics; permanent rules; idempotency; quarantine; batch; data format.</p>
+      <h2 id="catalog-section-and-table"><a class="anchor" href="#catalog-section-and-table" aria-hidden="true">#</a>Catalog, section and table</h2>
+<p>Every object has a <strong>three-level</strong> name: <code>catalog.section.table</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Level</th><th>What it is</th><th>Example</th><th>In Power BI</th></tr></thead><tbody><tr><td>Catalog</td><td>A "database" per subject or project</td><td><code>vendas</code></td><td>Database</td></tr><tr><td>Section</td><td>A grouping inside the catalog</td><td><code>cadastro</code>, <code>fatos</code>, <code>gold</code></td><td>Schema</td></tr><tr><td>Table</td><td>The data</td><td><code>vendas.fatos.itens</code></td><td>Table</td></tr></tbody></table></div>
+<p>The creation order is mandatory: <strong>catalog → section → table</strong>. It works for a single catalog, for the medallion architecture (<code>bronze</code>, <code>silver</code>, <code>gold</code>) or for one catalog per system. See <a href="eng-organizacao.html">Catalogs and sections</a>.</p>
+<h2 id="fact-dimension-and-bridge-kimball"><a class="anchor" href="#fact-dimension-and-bridge-kimball" aria-hidden="true">#</a>Fact, dimension and bridge (Kimball)</h2>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Stores</th><th>Behavior</th></tr></thead><tbody><tr><td><code>FACT</code></td><td>Events and transactions: orders, items, readings, payments</td><td><strong>Immutable by default</strong>: corrections become reversals or adjustments. <code>MUTABLE</code> allows updates</td></tr><tr><td><code>DIMENSION</code></td><td>Master data: customer, product, branch</td><td>Resending with different data <strong>updates</strong> the record</td></tr><tr><td><code>BRIDGE</code></td><td>Many-to-many relationships</td><td>Links two dimensions or a fact and a dimension</td></tr></tbody></table></div>
+<p>A "star" query joins the fact (the center) with the dimensions (the points). Power BI builds that star by itself from the keys.</p>
+<h2 id="write-engine-and-analytics"><a class="anchor" href="#write-engine-and-analytics" aria-hidden="true">#</a>Write engine and analytics</h2>
+<p>TinoDB has two layers, like a sandwich:</p>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr></thead><tbody><tr><td><strong>Writes</strong> (bottom bread)</td><td>LSM engine (fjall): journal + memtable + compaction, LZ4/ZSTD compression</td><td>Fast, safe writes; the <strong>source of truth</strong></td></tr><tr><td><strong>Analytics</strong> (the filling)</td><td>Columnar Parquet files</td><td>What queries read; derived from the write engine</td></tr><tr><td><strong>Queries</strong> (top bread)</td><td>DataFusion SQL engine</td><td>Reads Parquet; star JOINs</td></tr></tbody></table></div>
+<p>Writes have priority: no heavy query delays a write (queries run on their own threads).</p>
+<h2 id="the-batch-every-20-seconds"><a class="anchor" href="#the-batch-every-20-seconds" aria-hidden="true">#</a>The batch (every 20 seconds)</h2>
+<p>What you write appears in queries at the <strong>next batch</strong>, which runs every 20 seconds and publishes only what changed. To see it immediately, run <code>REFRESH</code>. The footer of every result says how old the data is and warns about writes not yet published.</p>
+<h2 id="permanent-rules"><a class="anchor" href="#permanent-rules" aria-hidden="true">#</a>Permanent rules</h2>
+<p><code>PARSE DIM</code> and <code>PARSE FACT</code> are not one-off loads: they become <strong>rules</strong>. From then on, <strong>every new record</strong> arriving in the source table updates the dimensions and generates the fact rows <strong>in the same atomic batch</strong>: all or nothing. See <a href="eng-explore-parse.html">From JSON to star schema</a>.</p>
+<h2 id="idempotency"><a class="anchor" href="#idempotency" aria-hidden="true">#</a>Idempotency</h2>
+<p><strong>Idempotent</strong> means sending the same thing twice has the same effect as sending it once. With <code>IDEMPOTENT BY (pedido_id)</code>, resending the same order is recognized as <strong>repeated</strong> and does not duplicate, even with concurrent sends. That is what makes retrying after a network error safe.</p>
+<h2 id="quarantine"><a class="anchor" href="#quarantine" aria-hidden="true">#</a>Quarantine</h2>
+<p>Nothing is silently lost. Every rejected record (wrong type, failed <code>CHECK</code>, missing <code>REF</code>, broken JSON line) goes to <strong><code>sys.log.quarentena</code></strong>, with the reason and the original document, so you can fix and resend it. The other records in the batch go in normally.</p>
+<h2 id="data-format-and-versions"><a class="anchor" href="#data-format-and-versions" aria-hidden="true">#</a>Data format and versions</h2>
+<p>The data folder stores the <strong>format</strong> it is written in. 2.0 uses format 2 (ZSTD compression in the write engine). A newer version opens and migrates older folders (with a safety copy first); an older version <strong>refuses</strong> to open newer data, without touching it. See <a href="dba-atualizacao-problemas.html">Upgrade and troubleshooting</a>.</p>
+<h2 id="ports-and-addresses"><a class="anchor" href="#ports-and-addresses" aria-hidden="true">#</a>Ports and addresses</h2>
+<div class="table-wrap"><table><thead><tr><th>Port</th><th>Use</th></tr></thead><tbody><tr><td><strong>8466</strong></td><td>PostgreSQL connector (Power BI, Excel, DBeaver, drivers)</td></tr><tr><td><strong>8467</strong></td><td>Web console and HTTP API</td></tr></tbody></table></div>
+<p>By default TinoDB only accepts connections from the same computer (<code>127.0.0.1</code>). To open it to the network, see <a href="dba-rede-tls.html">Network and TLS</a>.</p>
+    </article>
+    <nav class="prevnext"><a class="prev" href="introducao.html"><small>Previous</small>What is TinoDB</a><a class="next" href="instalacao.html"><small>Next</small>Install and upgrade</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Found a problem on this page? Open an issue</a></p>
+  </main>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#catalog-section-and-table">Catalog, section and table</a></li><li class="l2"><a href="#fact-dimension-and-bridge-kimball">Fact, dimension and bridge (Kimball)</a></li><li class="l2"><a href="#write-engine-and-analytics">Write engine and analytics</a></li><li class="l2"><a href="#the-batch-every-20-seconds">The batch (every 20 seconds)</a></li><li class="l2"><a href="#permanent-rules">Permanent rules</a></li><li class="l2"><a href="#idempotency">Idempotency</a></li><li class="l2"><a href="#quarantine">Quarantine</a></li><li class="l2"><a href="#data-format-and-versions">Data format and versions</a></li><li class="l2"><a href="#ports-and-addresses">Ports and addresses</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · public beta v2.0.0-beta.1 · free software for testing, closed source, no warranty.</div><div class="cols"><a href="../../docs/en/introducao.html">Docs</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Security</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "No results";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

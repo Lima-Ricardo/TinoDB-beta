@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usuários, papéis e segurança · Manual do TinoDB</title>
+<meta name="description" content="Usuários e senhas, os quatro papéis, permissões por catálogo, seção e tabela, segurança por linha (RLS), MFA, colunas sensíveis, auditoria e chaves da API.">
+<meta property="og:title" content="Usuários, papéis e segurança · Manual do TinoDB">
+<meta property="og:description" content="Usuários e senhas, os quatro papéis, permissões por catálogo, seção e tabela, segurança por linha (RLS), MFA, colunas sensíveis, auditoria e chaves da API.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../index.html#proposta" class="">Proposta</a>
+      <a href="../../index.html#download" class="">Download</a>
+      <a href="../../docs/pt/introducao.html" class="on">Manual</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../en/dba-usuarios-seguranca.html" class="lang" hreflang="en">English</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Baixar a beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Manual">
+    <div class="search"><input type="search" id="busca" placeholder="Procurar no manual" autocomplete="off" aria-label="Procurar no manual"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Índice do manual <span>· Usuários, papéis e segurança</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Começar</summary><ul><li><a href="introducao.html">O que é o TinoDB</a></li><li><a href="conceitos.html">Conceitos essenciais</a></li><li><a href="instalacao.html">Instalar e atualizar</a></li><li><a href="inicio-rapido.html">Do JSON à estrela em 10 minutos</a></li></ul></details><details class="navgroup"><summary>Usuário geral</summary><ul><li><a href="usuario-primeiros-passos.html">Primeiros passos (para quem nunca usou um banco)</a></li><li><a href="usuario-interface.html">Conhecendo a interface</a></li><li><a href="usuario-importar.html">Importar uma planilha ou arquivo</a></li><li><a href="usuario-consultar-sem-sql.html">Consultar sem escrever SQL</a></li><li><a href="usuario-graficos-dashboards.html">Gráficos, painel e dashboards</a></li><li><a href="usuario-conta-ajuda.html">Minha conta, idioma e ajuda</a></li></ul></details><details class="navgroup"><summary>Analista de dados</summary><ul><li><a href="analista-sql.html">Consultas SQL</a></li><li><a href="analista-busca-texto.html">Texto: ordem, acentos e busca</a></li><li><a href="analista-passado-duplicatas.html">Consultar o passado e tirar duplicatas</a></li><li><a href="analista-medidas-calendario.html">Medidas e calendário automático</a></li><li><a href="analista-views.html">Views e views materializadas</a></li><li><a href="analista-construtor-fluxo.html">Construtor visual em fluxo</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel e outras ferramentas</a></li></ul></details><details class="navgroup"><summary>Desenvolvedor</summary><ul><li><a href="dev-conexao.html">Conectar pelo protocolo Postgres</a></li><li><a href="dev-gravar.html">Gravar dados (INSERT)</a></li><li><a href="dev-api-http.html">API HTTP</a></li><li><a href="dev-alterar.html">Alterar, apagar e sincronizar dados</a></li><li><a href="dev-funcoes-gatilhos.html">Variáveis, funções e gatilhos</a></li><li><a href="dev-erros-transacoes.html">Erros, transações e cancelamento</a></li></ul></details><details class="navgroup"><summary>Engenheiro de dados</summary><ul><li><a href="eng-organizacao.html">Catálogos e seções</a></li><li><a href="eng-tabelas.html">Tabelas, tipos e regras de qualidade</a></li><li><a href="eng-explore-parse.html">Do JSON à estrela: EXPLORE e PARSE</a></li><li><a href="eng-eventos.html">Eventos de negócio: EMIT, BALANCE e CANCEL</a></li><li><a href="eng-copy.html">Importar e exportar arquivos (COPY)</a></li><li><a href="eng-alter.html">Mudar estrutura e regras (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Banco como código e otimização</a></li></ul></details><details class="navgroup" open><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Serviço e configuração</a></li><li><a href="dba-rede-tls.html">Rede e TLS</a></li><li><a href="dba-usuarios-seguranca.html" class="on" aria-current="page">Usuários, papéis e segurança</a></li><li><a href="dba-backup.html">Backup, restauração e cópia</a></li><li><a href="dba-manutencao.html">Lixeira e manutenção</a></li><li><a href="dba-monitoramento.html">Monitoramento e diagnóstico</a></li><li><a href="dba-atualizacao-problemas.html">Atualizar e resolver problemas</a></li></ul></details><details class="navgroup"><summary>Referência</summary><ul><li><a href="referencia-comandos.html">Todos os comandos (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuração e variáveis</a></li><li><a href="referencia-sys.html">Catálogo sys e tabelas do sistema</a></li><li><a href="limitacoes.html">Limitações da beta</a></li><li><a href="glossario.html">Glossário</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../index.html">Início</a> / <a href="introducao.html">Manual</a> / <span>DBA</span></nav>
+    <div class="betanote">Você está lendo o manual da <strong>beta pública 2.0</strong>. Comandos e telas podem mudar até a versão final.</div>
+    <article>
+      <h1>Usuários, papéis e segurança</h1>
+      <p class="lead">Usuários e senhas, os quatro papéis, permissões por catálogo, seção e tabela, segurança por linha (RLS), MFA, colunas sensíveis, auditoria e chaves da API.</p>
+      <h2 id="como-o-login-comeca"><a class="anchor" href="#como-o-login-comeca" aria-hidden="true">#</a>Como o login começa</h2>
+<p>Enquanto não houver usuários, o banco funciona aberto (para testes). <strong>O primeiro usuário criado vira DBA</strong> e, a partir dele, a interface e o conector pedem usuário e senha. O terminal local (<code>tino</code> no próprio servidor) continua com acesso de administrador.</p>
+<h2 id="comandos"><a class="anchor" href="#comandos" aria-hidden="true">#</a>Comandos</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">CREATE</span> <span class="k">USER</span> <span class="s">&#x27;joao@empresa.com&#x27;</span> <span class="k">PASSWORD</span> <span class="s">&#x27;senha-forte-1&#x27;</span>   <span class="c">-- 8+ caracteres, letras e números/símbolos</span>
+<span class="k">ALTER</span> <span class="k">USER</span> <span class="s">&#x27;joao@empresa.com&#x27;</span> <span class="k">PASSWORD</span> <span class="s">&#x27;outra-senha-2&#x27;</span>    <span class="c">-- cada um pode trocar a própria</span>
+<span class="k">ALTER</span> <span class="k">USER</span> <span class="s">&#x27;joao@empresa.com&#x27;</span> <span class="k">ENABLE</span> <span class="k">MFA</span>                  <span class="c">-- DISABLE MFA desliga</span>
+<span class="k">ALTER</span> <span class="k">USER</span> <span class="s">&#x27;joao@empresa.com&#x27;</span> <span class="k">UNLOCK</span>                      <span class="c">-- desbloqueia (só o DBA)</span>
+<span class="k">DROP</span> <span class="k">USER</span> [<span class="k">IF</span> <span class="k">EXISTS</span>] <span class="s">&#x27;joao@empresa.com&#x27;</span>
+
+<span class="k">GRANT</span> <span class="k">ENGENHEIRO</span> <span class="k">ON</span> <span class="k">CATALOG</span> vendas <span class="k">TO</span> <span class="s">&#x27;joao@empresa.com&#x27;</span>  <span class="c">-- ou ON ALL CATALOGS, ON SECTION c.s, ON TABLE c.s.t</span>
+<span class="k">GRANT</span> <span class="k">LEITOR</span> <span class="k">ON</span> <span class="k">CATALOG</span> vendas <span class="k">TO</span> <span class="s">&#x27;gerente.f03@empresa.com&#x27;</span> <span class="k">RLS</span> <span class="k">BY</span> filial = <span class="n">3</span>   <span class="c">-- só as linhas da filial 3</span>
+<span class="k">GRANT</span> <span class="k">LEITOR</span> <span class="k">ON</span> <span class="k">CATALOG</span> vendas <span class="k">TO</span> <span class="s">&#x27;diretoria@empresa.com&#x27;</span> <span class="k">REQUIRE</span> <span class="k">MFA</span>          <span class="c">-- só vale com MFA ligado</span>
+<span class="k">GRANT</span> <span class="k">UNMASK</span> <span class="k">ON</span> <span class="k">TABLE</span> vendas.cadastro.clientes <span class="k">TO</span> <span class="s">&#x27;auditoria@empresa.com&#x27;</span>       <span class="c">-- vê dados SENSITIVE sem máscara</span>
+<span class="k">REVOKE</span> <span class="k">ENGENHEIRO</span> <span class="k">ON</span> <span class="k">CATALOG</span> vendas <span class="k">FROM</span> <span class="s">&#x27;joao@empresa.com&#x27;</span>
+<span class="k">SHOW</span> <span class="k">USERS</span>
+<span class="k">SHOW</span> <span class="k">GRANTS</span> [<span class="s">&#x27;joao@empresa.com&#x27;</span>]</code></pre></div>
+<p>Pela interface: <strong>Administração → Usuários</strong> (criar, conceder papéis com alcance, RLS e MFA, desbloquear, apagar).</p>
+<figure><a href="../../assets/img/pt/usuarios.jpg" target="_blank" rel="noopener"><img src="../../assets/img/pt/usuarios.jpg" alt="Administração de usuários e papéis" loading="lazy"></a><figcaption>Administração de usuários e papéis</figcaption></figure>
+<h2 id="papeis"><a class="anchor" href="#papeis" aria-hidden="true">#</a>Papéis</h2>
+<div class="table-wrap"><table><thead><tr><th>Papel</th><th>Pode</th></tr></thead><tbody><tr><td><code>LEITOR</code></td><td>Consultar (<code>SELECT</code>, <code>SHOW</code>, <code>DESCRIBE</code>, <code>EXPLORE</code>, <code>EXPORT</code>) nos catálogos liberados, com RLS e máscara</td></tr><tr><td><code>SERVICO</code></td><td>Só gravar (<code>INSERT</code>): aplicações e integrações</td></tr><tr><td><code>ENGENHEIRO</code></td><td>Ler, gravar, criar tabelas, regras, medidas e MVWs, importar, <code>CANCEL</code>; apagar só o que <strong>ele</strong> criou; sem <code>TRUNCATE</code></td></tr><tr><td><code>DBA</code></td><td>Tudo: usuários, <code>TRUNCATE</code>, apagar seção e catálogo, catálogo <code>sys</code>, backup, manutenção, monitoramento</td></tr><tr><td><code>UNMASK</code></td><td>Complemento: ver colunas <code>SENSITIVE</code> sem máscara (o acesso fica registrado)</td></tr></tbody></table></div>
+<p>Papéis valem por catálogo, seção ou tabela; uma tabela liberada sozinha não abre o resto do catálogo. O banco <strong>nunca fica sem um DBA ativo</strong>: um comando que tiraria o último DBA é recusado.</p>
+<h2 id="seguranca-por-linha-rls"><a class="anchor" href="#seguranca-por-linha-rls" aria-hidden="true">#</a>Segurança por linha (RLS)</h2>
+<p><code>RLS BY condição</code> no <code>GRANT LEITOR</code> filtra as linhas que o usuário vê:</p>
+<ul><li>vale nas tabelas que têm a coluna;</li><li>vale nas fatos ligadas por <code>REF</code> a uma dimensão que tem a coluna (filtra pelos registros dela);</li><li>tabelas sem relação aparecem inteiras;</li><li>vale em tabelas, views e MVWs, pela interface, pela API e pelas ferramentas (Power BI incluso).</li></ul>
+<h2 id="senhas-bloqueio-e-mfa"><a class="anchor" href="#senhas-bloqueio-e-mfa" aria-hidden="true">#</a>Senhas, bloqueio e MFA</h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Como funciona</th></tr></thead><tbody><tr><td>Armazenamento</td><td>Hash <strong>Argon2</strong>; nunca aparecem em históricos, monitor ou logs (<code>PASSWORD &#x27;***&#x27;</code>)</td></tr><tr><td>Conector</td><td><strong>SCRAM-SHA-256</strong>: a senha não passa pela conexão; o banco guarda só o verificador. Nome inexistente recebe a mesma conversa (não revela quem existe)</td></tr><tr><td>Política</td><td>Pelo menos 8 caracteres, misturando letras com números ou símbolos</td></tr><tr><td>Bloqueio</td><td>5 tentativas erradas seguidas bloqueiam por 15 minutos (interface e conector)</td></tr><tr><td>MFA</td><td><code>ENABLE MFA</code> mostra a chave (uma vez) para o Google/Microsoft Authenticator. Interface: pede o código. Ferramentas: <code>senha:123456</code>. Para Power BI agendado, use conta de serviço sem MFA</td></tr></tbody></table></div>
+<h2 id="colunas-sensiveis"><a class="anchor" href="#colunas-sensiveis" aria-hidden="true">#</a>Colunas sensíveis</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">ALTER</span> <span class="k">RULES</span> vendas.cadastro.clientes <span class="k">ALTER</span> <span class="k">COLUMN</span> cpf <span class="k">SET</span> <span class="k">SENSITIVE</span>
+<span class="k">GRANT</span> <span class="k">UNMASK</span> <span class="k">ON</span> <span class="k">TABLE</span> vendas.cadastro.clientes <span class="k">TO</span> <span class="s">&#x27;auditoria@empresa.com&#x27;</span></code></pre></div>
+<p>A coluna aparece mascarada (<code>***.***.*89-00</code>) para quem não tem <code>UNMASK</code>, inclusive em MVWs e views que a copiam. Quem lê sem máscara fica registrado em <code>sys.log.historico</code>.</p>
+<h2 id="auditoria"><a class="anchor" href="#auditoria" aria-hidden="true">#</a>Auditoria</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">SELECT</span> * <span class="k">FROM</span> sys.log.historico <span class="k">ORDER</span> <span class="k">BY</span> quando DESC       <span class="c">-- quem fez o quê, quando e de onde</span></code></pre></div>
+<p>Todo comando que muda o banco, com usuário, origem (terminal, interface, postgres, configuração) e resultado; <strong>tentativas negadas também</strong> (comandos e logins). Pela interface: <strong>Administração → Auditoria</strong>, com filtros.</p>
+<figure><a href="../../assets/img/pt/auditoria.jpg" target="_blank" rel="noopener"><img src="../../assets/img/pt/auditoria.jpg" alt="Auditoria: logins, mudanças e tentativas negadas" loading="lazy"></a><figcaption>Auditoria: logins, mudanças e tentativas negadas</figcaption></figure>
+<h2 id="chaves-da-api"><a class="anchor" href="#chaves-da-api" aria-hidden="true">#</a>Chaves da API</h2>
+<p>O DBA vê e revoga as chaves de todos: <code>SHOW TOKENS</code>, <code>DROP TOKEN nome</code>, ou <strong>Administração → Chaves da API</strong>. Detalhes em <a href="dev-api-http.html">API HTTP</a>.</p>
+<h2 id="dados-em-disco"><a class="anchor" href="#dados-em-disco" aria-hidden="true">#</a>Dados em disco</h2>
+<p>Os backups são criptografados. Para os arquivos em uso (pasta de dados), ligue a criptografia do sistema: <strong>BitLocker</strong> (Windows), <strong>LUKS</strong> (Linux) ou <strong>FileVault</strong> (macOS). Não há integração com Active Directory/LDAP/SSO nesta beta.</p>
+    </article>
+    <nav class="prevnext"><a class="prev" href="dba-rede-tls.html"><small>Anterior</small>Rede e TLS</a><a class="next" href="dba-backup.html"><small>Próximo</small>Backup, restauração e cópia</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Encontrou um erro nesta página? Abra uma issue</a></p>
+  </main>
+  <aside class="toc" aria-label="Nesta página"><p>Nesta página</p><ul><li class="l2"><a href="#como-o-login-comeca">Como o login começa</a></li><li class="l2"><a href="#comandos">Comandos</a></li><li class="l2"><a href="#papeis">Papéis</a></li><li class="l2"><a href="#seguranca-por-linha-rls">Segurança por linha (RLS)</a></li><li class="l2"><a href="#senhas-bloqueio-e-mfa">Senhas, bloqueio e MFA</a></li><li class="l2"><a href="#colunas-sensiveis">Colunas sensíveis</a></li><li class="l2"><a href="#auditoria">Auditoria</a></li><li class="l2"><a href="#chaves-da-api">Chaves da API</a></li><li class="l2"><a href="#dados-em-disco">Dados em disco</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · beta pública v2.0.0-beta.1 · software gratuito para testes, código fechado, sem garantia.</div><div class="cols"><a href="../../docs/pt/introducao.html">Manual</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Segurança</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "Nada encontrado";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

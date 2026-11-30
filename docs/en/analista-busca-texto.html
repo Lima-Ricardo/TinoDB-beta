@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text: ordering, accents and search · TinoDB documentation</title>
+<meta name="description" content="Sort names in dictionary order (COLLATE), compare without accents (unaccent) and search by words with relevance, plurals and typo tolerance (MATCH … AGAINST).">
+<meta property="og:title" content="Text: ordering, accents and search · TinoDB documentation">
+<meta property="og:description" content="Sort names in dictionary order (COLLATE), compare without accents (unaccent) and search by words with relevance, plurals and typo tolerance (MATCH … AGAINST).">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../en/index.html#proposta" class="">Why TinoDB</a>
+      <a href="../../en/index.html#download" class="">Download</a>
+      <a href="../../docs/en/introducao.html" class="on">Docs</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../pt/analista-busca-texto.html" class="lang" hreflang="pt">Português</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download the beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Docs">
+    <div class="search"><input type="search" id="busca" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Docs contents <span>· Text: ordering, accents and search</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Get started</summary><ul><li><a href="introducao.html">What is TinoDB</a></li><li><a href="conceitos.html">Core concepts</a></li><li><a href="instalacao.html">Install and upgrade</a></li><li><a href="inicio-rapido.html">From JSON to star schema in 10 minutes</a></li></ul></details><details class="navgroup"><summary>General user</summary><ul><li><a href="usuario-primeiros-passos.html">First steps (if you have never used a database)</a></li><li><a href="usuario-interface.html">Getting to know the console</a></li><li><a href="usuario-importar.html">Import a spreadsheet or file</a></li><li><a href="usuario-consultar-sem-sql.html">Query without writing SQL</a></li><li><a href="usuario-graficos-dashboards.html">Charts, board and dashboards</a></li><li><a href="usuario-conta-ajuda.html">My account, language and help</a></li></ul></details><details class="navgroup" open><summary>Data analyst</summary><ul><li><a href="analista-sql.html">SQL queries</a></li><li><a href="analista-busca-texto.html" class="on" aria-current="page">Text: ordering, accents and search</a></li><li><a href="analista-passado-duplicatas.html">Query the past and remove duplicates</a></li><li><a href="analista-medidas-calendario.html">Measures and automatic calendar</a></li><li><a href="analista-views.html">Views and materialized views</a></li><li><a href="analista-construtor-fluxo.html">Visual flow builder</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel and other tools</a></li></ul></details><details class="navgroup"><summary>Developer</summary><ul><li><a href="dev-conexao.html">Connect over the Postgres protocol</a></li><li><a href="dev-gravar.html">Write data (INSERT)</a></li><li><a href="dev-api-http.html">HTTP API</a></li><li><a href="dev-alterar.html">Update, delete and sync data</a></li><li><a href="dev-funcoes-gatilhos.html">Variables, functions and triggers</a></li><li><a href="dev-erros-transacoes.html">Errors, transactions and cancellation</a></li></ul></details><details class="navgroup"><summary>Data engineer</summary><ul><li><a href="eng-organizacao.html">Catalogs and sections</a></li><li><a href="eng-tabelas.html">Tables, types and quality rules</a></li><li><a href="eng-explore-parse.html">From JSON to star schema: EXPLORE and PARSE</a></li><li><a href="eng-eventos.html">Business events: EMIT, BALANCE and CANCEL</a></li><li><a href="eng-copy.html">Import and export files (COPY)</a></li><li><a href="eng-alter.html">Change structure and rules (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Database as code and tuning</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Service and configuration</a></li><li><a href="dba-rede-tls.html">Network and TLS</a></li><li><a href="dba-usuarios-seguranca.html">Users, roles and security</a></li><li><a href="dba-backup.html">Backup, restore and clone</a></li><li><a href="dba-manutencao.html">Recycle bin and maintenance</a></li><li><a href="dba-monitoramento.html">Monitoring and diagnostics</a></li><li><a href="dba-atualizacao-problemas.html">Upgrade and troubleshooting</a></li></ul></details><details class="navgroup"><summary>Reference</summary><ul><li><a href="referencia-comandos.html">All commands (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuration and variables</a></li><li><a href="referencia-sys.html">The sys catalog and system tables</a></li><li><a href="limitacoes.html">Beta limitations</a></li><li><a href="glossario.html">Glossary</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../en/index.html">Home</a> / <a href="introducao.html">Docs</a> / <span>Data analyst</span></nav>
+    <div class="betanote">You are reading the docs for the <strong>2.0 public beta</strong>. Commands and screens may change before the final release.</div>
+    <article>
+      <h1>Text: ordering, accents and search</h1>
+      <p class="lead">Sort names in dictionary order (COLLATE), compare without accents (unaccent) and search by words with relevance, plurals and typo tolerance (MATCH … AGAINST).</p>
+      <h2 id="dictionary-order-collate"><a class="anchor" href="#dictionary-order-collate" aria-hidden="true">#</a>Dictionary order: <code>COLLATE</code></h2>
+<p>By default, text is compared byte by byte: fast, but <code>Zé</code> comes before <code>ana</code>, and <code>Álvaro</code> after <code>Zuleica</code>. With <code>COLLATE</code>, the order is the dictionary's.</p>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">SELECT</span> nome <span class="k">FROM</span> vendas.cadastro.clientes <span class="k">ORDER</span> <span class="k">BY</span> nome <span class="k">COLLATE</span> <span class="s">&quot;pt-BR&quot;</span>
+<span class="c">--  Álvaro, ana, Ana, Ângela, eduardo, Érico, João, Zuleica</span>
+
+<span class="k">SELECT</span> nome, <span class="k">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> nome <span class="k">COLLATE</span> <span class="s">&quot;pt-BR&quot;</span>) <span class="k">AS</span> position
+<span class="k">FROM</span> vendas.cadastro.clientes
+
+<span class="k">SELECT</span> nome <span class="k">FROM</span> vendas.cadastro.clientes <span class="k">WHERE</span> nome <span class="k">COLLATE</span> <span class="s">&quot;pt-BR&quot;</span> &lt; <span class="s">&#x27;M&#x27;</span></code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Rule</th><th>Detail</th></tr></thead><tbody><tr><td>Three levels</td><td>First the letter without accent or case; on a tie, unaccented before accented (<code>e</code> &lt; <code>é</code>); then lowercase before uppercase</td></tr><tr><td>Languages</td><td>Applies to Latin alphabets: <code>&quot;pt-BR&quot;</code>, <code>&quot;es&quot;</code>, <code>&quot;en&quot;</code>… (the name doesn't change the rule). <code>COLLATE &quot;C&quot;</code> is byte order</td></tr><tr><td>Where it applies</td><td><code>ORDER BY</code> (including inside <code>OVER</code>) and comparisons (<code>&lt;</code>, <code>&gt;</code>, <code>=</code>). Ignored elsewhere</td></tr><tr><td>Console</td><td>The grid sorts in pt-BR order when you click a header</td></tr></tbody></table></div>
+<h2 id="without-accents-unaccent"><a class="anchor" href="#without-accents-unaccent" aria-hidden="true">#</a>Without accents: <code>unaccent</code></h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">SELECT</span> * <span class="k">FROM</span> vendas.cadastro.clientes <span class="k">WHERE</span> unaccent(lower(nome)) = <span class="s">&#x27;joao&#x27;</span>   <span class="c">-- finds João, JOÃO, joão</span>
+<span class="k">SELECT</span> unaccent(<span class="s">&#x27;Ação&#x27;</span>)                                                         <span class="c">-- Acao</span></code></pre></div>
+<h2 id="full-text-search-match-against"><a class="anchor" href="#full-text-search-match-against" aria-hidden="true">#</a>Full-text search: <code>MATCH … AGAINST</code></h2>
+<p>The same syntax as MySQL, in any query (console, terminal, Power BI and tools through the connector).</p>
+<h3 id="natural-mode-with-relevance"><a class="anchor" href="#natural-mode-with-relevance" aria-hidden="true">#</a>Natural mode (with relevance)</h3>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">SELECT</span> codigo, nome, <span class="k">MATCH</span> (nome, descricao) <span class="k">AGAINST</span> (<span class="s">&#x27;fermentos lacteos&#x27;</span>) <span class="k">AS</span> relevance
+<span class="k">FROM</span> loja.cadastro.produtos
+<span class="k">WHERE</span> <span class="k">MATCH</span> (nome, descricao) <span class="k">AGAINST</span> (<span class="s">&#x27;fermentos lacteos&#x27;</span>)
+<span class="k">ORDER</span> <span class="k">BY</span> relevance DESC</code></pre></div>
+<p>The value is the <strong>relevance</strong> (0 = no match). To require a minimum: <code>WHERE MATCH (nome) AGAINST (&#x27;fermento&#x27;) &gt; 1.2</code>.</p>
+<h3 id="boolean-mode"><a class="anchor" href="#boolean-mode" aria-hidden="true">#</a>Boolean mode</h3>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">SELECT</span> * <span class="k">FROM</span> loja.cadastro.produtos
+<span class="k">WHERE</span> estoque &gt; <span class="n">0</span>
+  <span class="k">AND</span> <span class="k">MATCH</span> (nome, descricao) <span class="k">AGAINST</span> (<span class="s">&#x27;+fermento -vencido &quot;para queijos&quot; lact*&#x27;</span> <span class="k">IN</span> <span class="k">BOOLEAN</span> <span class="k">MODE</span>)</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody><tr><td><code>+word</code></td><td>Required</td></tr><tr><td><code>-word</code></td><td>Forbidden</td></tr><tr><td><code>wor*</code></td><td>Word prefix</td></tr><tr><td><code>&quot;exact phrase&quot;</code></td><td>The words together, in that order</td></tr><tr><td><code>~word</code></td><td>Lowers the word's weight</td></tr></tbody></table></div>
+<h3 id="what-the-analyzer-understands"><a class="anchor" href="#what-the-analyzer-understands" aria-hidden="true">#</a>What the analyzer understands</h3>
+<div class="table-wrap"><table><thead><tr><th>The analyzer…</th><th>Example</th></tr></thead><tbody><tr><td>ignores case and accents</td><td><code>lacteo</code> finds <code>Lácteo</code></td></tr><tr><td>merges singular and plural (Portuguese rules)</td><td><code>fermentos</code> = <code>fermento</code>, <code>pães</code> = <code>pão</code>, <code>papéis</code> = <code>papel</code></td></tr><tr><td>drops stop words</td><td><code>de</code>, <code>para</code>, <code>com</code>, <code>the</code>…</td></tr><tr><td>in natural mode, accepts word prefixes</td><td><code>queij</code> finds <code>queijo</code></td></tr><tr><td>in natural mode, tolerates typos</td><td><code>fremento</code> finds <code>fermento</code></td></tr><tr><td>weighs phrases and short texts more</td><td><code>&quot;cultura liofilizada&quot;</code> scores higher than the loose words</td></tr></tbody></table></div>
+<p>In boolean mode you get exactly what you asked for (no typo tolerance). Columns can be of any type and from different tables in a <code>JOIN</code>. <code>WITH QUERY EXPANSION</code> is not supported yet. The analyzer is built for Portuguese, with basic English.</p>
+    </article>
+    <nav class="prevnext"><a class="prev" href="analista-sql.html"><small>Previous</small>SQL queries</a><a class="next" href="analista-passado-duplicatas.html"><small>Next</small>Query the past and remove duplicates</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Found a problem on this page? Open an issue</a></p>
+  </main>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#dictionary-order-collate">Dictionary order: COLLATE</a></li><li class="l2"><a href="#without-accents-unaccent">Without accents: unaccent</a></li><li class="l2"><a href="#full-text-search-match-against">Full-text search: MATCH … AGAINST</a></li><li class="l3"><a href="#natural-mode-with-relevance">Natural mode (with relevance)</a></li><li class="l3"><a href="#boolean-mode">Boolean mode</a></li><li class="l3"><a href="#what-the-analyzer-understands">What the analyzer understands</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · public beta v2.0.0-beta.1 · free software for testing, closed source, no warranty.</div><div class="cols"><a href="../../docs/en/introducao.html">Docs</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Security</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "No results";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

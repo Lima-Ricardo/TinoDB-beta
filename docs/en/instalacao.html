@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install and upgrade · TinoDB documentation</title>
+<meta name="description" content="How to download, install and upgrade TinoDB 2.0 on Windows, Linux and macOS, and where everything lives after installation.">
+<meta property="og:title" content="Install and upgrade · TinoDB documentation">
+<meta property="og:description" content="How to download, install and upgrade TinoDB 2.0 on Windows, Linux and macOS, and where everything lives after installation.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../en/index.html#proposta" class="">Why TinoDB</a>
+      <a href="../../en/index.html#download" class="">Download</a>
+      <a href="../../docs/en/introducao.html" class="on">Docs</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../pt/instalacao.html" class="lang" hreflang="pt">Português</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download the beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Docs">
+    <div class="search"><input type="search" id="busca" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Docs contents <span>· Install and upgrade</span></button>
+    <div class="navwrap"><details class="navgroup" open><summary>Get started</summary><ul><li><a href="introducao.html">What is TinoDB</a></li><li><a href="conceitos.html">Core concepts</a></li><li><a href="instalacao.html" class="on" aria-current="page">Install and upgrade</a></li><li><a href="inicio-rapido.html">From JSON to star schema in 10 minutes</a></li></ul></details><details class="navgroup"><summary>General user</summary><ul><li><a href="usuario-primeiros-passos.html">First steps (if you have never used a database)</a></li><li><a href="usuario-interface.html">Getting to know the console</a></li><li><a href="usuario-importar.html">Import a spreadsheet or file</a></li><li><a href="usuario-consultar-sem-sql.html">Query without writing SQL</a></li><li><a href="usuario-graficos-dashboards.html">Charts, board and dashboards</a></li><li><a href="usuario-conta-ajuda.html">My account, language and help</a></li></ul></details><details class="navgroup"><summary>Data analyst</summary><ul><li><a href="analista-sql.html">SQL queries</a></li><li><a href="analista-busca-texto.html">Text: ordering, accents and search</a></li><li><a href="analista-passado-duplicatas.html">Query the past and remove duplicates</a></li><li><a href="analista-medidas-calendario.html">Measures and automatic calendar</a></li><li><a href="analista-views.html">Views and materialized views</a></li><li><a href="analista-construtor-fluxo.html">Visual flow builder</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel and other tools</a></li></ul></details><details class="navgroup"><summary>Developer</summary><ul><li><a href="dev-conexao.html">Connect over the Postgres protocol</a></li><li><a href="dev-gravar.html">Write data (INSERT)</a></li><li><a href="dev-api-http.html">HTTP API</a></li><li><a href="dev-alterar.html">Update, delete and sync data</a></li><li><a href="dev-funcoes-gatilhos.html">Variables, functions and triggers</a></li><li><a href="dev-erros-transacoes.html">Errors, transactions and cancellation</a></li></ul></details><details class="navgroup"><summary>Data engineer</summary><ul><li><a href="eng-organizacao.html">Catalogs and sections</a></li><li><a href="eng-tabelas.html">Tables, types and quality rules</a></li><li><a href="eng-explore-parse.html">From JSON to star schema: EXPLORE and PARSE</a></li><li><a href="eng-eventos.html">Business events: EMIT, BALANCE and CANCEL</a></li><li><a href="eng-copy.html">Import and export files (COPY)</a></li><li><a href="eng-alter.html">Change structure and rules (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Database as code and tuning</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Service and configuration</a></li><li><a href="dba-rede-tls.html">Network and TLS</a></li><li><a href="dba-usuarios-seguranca.html">Users, roles and security</a></li><li><a href="dba-backup.html">Backup, restore and clone</a></li><li><a href="dba-manutencao.html">Recycle bin and maintenance</a></li><li><a href="dba-monitoramento.html">Monitoring and diagnostics</a></li><li><a href="dba-atualizacao-problemas.html">Upgrade and troubleshooting</a></li></ul></details><details class="navgroup"><summary>Reference</summary><ul><li><a href="referencia-comandos.html">All commands (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuration and variables</a></li><li><a href="referencia-sys.html">The sys catalog and system tables</a></li><li><a href="limitacoes.html">Beta limitations</a></li><li><a href="glossario.html">Glossary</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../en/index.html">Home</a> / <a href="introducao.html">Docs</a> / <span>Get started</span></nav>
+    <div class="betanote">You are reading the docs for the <strong>2.0 public beta</strong>. Commands and screens may change before the final release.</div>
+    <article>
+      <h1>Install and upgrade</h1>
+      <p class="lead">How to download, install and upgrade TinoDB 2.0 on Windows, Linux and macOS, and where everything lives after installation.</p>
+      <h2 id="download"><a class="anchor" href="#download" aria-hidden="true">#</a>Download</h2>
+<p>All files are on the <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" target="_blank" rel="noopener">v2.0.0-beta.1 beta page</a>. The <code>SHA256SUMS.txt</code> file lets you check the download was not altered.</p>
+<div class="table-wrap"><table><thead><tr><th>System</th><th>File</th><th>Notes</th></tr></thead><tbody><tr><td><strong>Windows 10/11 and Server (64-bit)</strong></td><td><code>tinodb-v2.0.0-beta.1-windows-x64-instalador.exe</code></td><td>Recommended: installs as a service</td></tr><tr><td>Windows portable</td><td><code>tinodb-v2.0.0-beta.1-windows-x64.zip</code></td><td>No install; run <code>tino servir</code></td></tr><tr><td>Debian / Ubuntu</td><td><code>tinodb_2.0.0-beta.1_amd64.deb</code> or <code>_arm64.deb</code></td><td>With a systemd service</td></tr><tr><td>Red Hat / Fedora / Rocky / SUSE</td><td><code>tinodb-2.0.0-beta.1-1.x86_64.rpm</code> or <code>.aarch64.rpm</code></td><td>With a systemd service</td></tr><tr><td>Linux portable</td><td><code>tinodb-v2.0.0-beta.1-linux-x64.tar.gz</code> or <code>-linux-arm64.tar.gz</code></td><td>No install</td></tr><tr><td>macOS</td><td><code>tinodb-v2.0.0-beta.1-macos-arm64.tar.gz</code> or <code>-macos-x64.tar.gz</code></td><td>Portable only, no service, not officially supported</td></tr></tbody></table></div>
+<p>To check the downloaded file on Windows:</p>
+<div class="codebox"><div class="codebar"><span>PowerShell</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-powershell">Get-FileHash .\tinodb-v2.<span class="n">0.0</span>-beta.<span class="n">1</span>-windows-x64-instalador.exe -Algorithm SHA256</code></pre></div>
+<p>Compare the result with the matching line in <code>SHA256SUMS.txt</code>.</p>
+<h2 id="windows-installer"><a class="anchor" href="#windows-installer" aria-hidden="true">#</a>Windows: installer</h2>
+<ol><li>Run <code>tinodb-v2.0.0-beta.1-windows-x64-instalador.exe</code>.</li><li>The executable is not digitally signed yet, so Windows shows <strong>"Windows protected your PC"</strong>. Click <strong>More info → Run anyway</strong>.</li><li>Accept the administrator prompt.</li><li>Tick <strong>Install as a service</strong> (TinoDB starts with Windows and restarts itself if it crashes) and, to use the terminal from any folder, <strong>Add to PATH</strong>.</li><li>Finish and open <strong>http://localhost:8467</strong> in your browser.</li></ol>
+<div class="table-wrap"><table><thead><tr><th>What</th><th>Where</th></tr></thead><tbody><tr><td>Program</td><td><code>C:\Program Files\TinoDB</code></td></tr><tr><td>Data</td><td><code>C:\ProgramData\TinoDB\dados</code> (only system, administrators and the service can access it)</td></tr><tr><td>Configuration</td><td><code>C:\ProgramData\TinoDB\tino.toml</code></td></tr><tr><td>Log</td><td><code>C:\ProgramData\TinoDB\logs\tinodb.log</code></td></tr><tr><td>Service</td><td><code>TinoDB</code> (Windows Services), account <code>NT SERVICE\TinoDB</code></td></tr></tbody></table></div>
+<p><strong>Uninstalling</strong> (Settings → Apps) removes the program and the service and <strong>keeps</strong> data and configuration. The installer screens are in Portuguese in this beta.</p>
+<h2 id="windows-portable"><a class="anchor" href="#windows-portable" aria-hidden="true">#</a>Windows: portable</h2>
+<ol><li>Extract the <code>.zip</code> into a folder (e.g. <code>C:\TinoDB</code>).</li><li>Open PowerShell in that folder and run:</li></ol>
+<div class="codebox"><div class="codebar"><span>PowerShell</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-powershell">.\tino.exe servir</code></pre></div>
+<p>Data goes to <code>%LOCALAPPDATA%\TinoDB</code> (or the folder in the <code>TINO_DADOS</code> variable).</p>
+<h2 id="linux-package"><a class="anchor" href="#linux-package" aria-hidden="true">#</a>Linux: package</h2>
+<div class="codebox"><div class="codebar"><span>Bash</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-bash">sudo apt install ./tinodb_2.<span class="n">0.0</span>-beta.<span class="n">1</span>_amd64.deb        <span class="c"># Debian, Ubuntu</span>
+sudo dnf install ./tinodb-<span class="n">2.0</span>.<span class="n">0</span>-beta.<span class="n">1</span>-<span class="n">1</span>.x86_64.rpm     <span class="c"># Red Hat, Fedora, Rocky</span>
+systemctl status tinodb</code></pre></div>
+<p>The package installs the executable at <code>/usr/bin/tino</code>, the <code>tinodb</code> service (already enabled), the configuration at <code>/etc/tinodb/tino.toml</code> and the data at <code>/var/lib/tinodb</code>. Logs go to the journal: <code>journalctl -u tinodb</code>. Removing the package stops the service and <strong>keeps</strong> data and configuration.</p>
+<h2 id="linux-and-macos-portable"><a class="anchor" href="#linux-and-macos-portable" aria-hidden="true">#</a>Linux and macOS: portable</h2>
+<div class="codebox"><div class="codebar"><span>Bash</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-bash">tar -xzf tinodb-v2.<span class="n">0.0</span>-beta.<span class="n">1</span>-linux-x64.tar.gz
+cd tinodb-v2.<span class="n">0.0</span>-beta.<span class="n">1</span>-linux-x64
+./tino servir</code></pre></div>
+<p>On macOS, allow the unsigned executable the first time:</p>
+<div class="codebox"><div class="codebar"><span>Bash</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-bash">xattr -d com.apple.quarantine tino
+./tino servir</code></pre></div>
+<h2 id="after-installing"><a class="anchor" href="#after-installing" aria-hidden="true">#</a>After installing</h2>
+<div class="table-wrap"><table><thead><tr><th>For</th><th>Use</th></tr></thead><tbody><tr><td>Console</td><td>http://localhost:8467</td></tr><tr><td>Power BI and tools</td><td>server <code>localhost:8466</code></td></tr><tr><td>Show the version</td><td><code>tino --version</code></td></tr><tr><td>Show modes and options</td><td><code>tino --help</code></td></tr><tr><td>Show the active configuration</td><td><code>tino config</code></td></tr></tbody></table></div>
+<div class="callout importante"><p class="callout-title">Important</p><p>Until there are users, the database is open (as for testing). <strong>The first user created becomes DBA</strong> and from then on the console and the connector ask for a username and password. See <a href="dba-usuarios-seguranca.html">Users, roles and security</a>.</p></div>
+<h2 id="executable-modes"><a class="anchor" href="#executable-modes" aria-hidden="true">#</a>Executable modes</h2>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>tino</code></td><td>Interactive terminal (<code>tino&gt;</code>) + connector + console</td></tr><tr><td><code>tino servir</code></td><td>Connector + console, no terminal (to leave running)</td></tr><tr><td><code>tino script.tsql</code></td><td>Runs a script and exits</td></tr><tr><td><code>tino config</code> / <code>tino config exemplo</code> / <code>tino config criar [path]</code></td><td>Shows the configuration, the commented template, or writes a <code>tino.toml</code></td></tr><tr><td><code>tino servico instalar | remover | iniciar | parar | status</code></td><td>Manages the service (install, remove, start, stop, status)</td></tr><tr><td><code>tino diagnostico</code></td><td>Installation report to attach to an issue</td></tr><tr><td><code>tino --config &lt;file&gt;</code></td><td>Uses a specific <code>tino.toml</code></td></tr></tbody></table></div>
+<h2 id="upgrade"><a class="anchor" href="#upgrade" aria-hidden="true">#</a>Upgrade</h2>
+<p>Run the new version's installer (or package): the service is stopped, the program replaced and the service started again. Data stays.</p>
+<ul><li>The first time it opens a folder from an older version, TinoDB makes a <strong>safety copy</strong> (<code>pre-migracao-f&lt;n&gt;-&lt;date&gt;</code> inside the data folder) and migrates the format.</li><li><strong>From 0.x to 2.0:</strong> the folder moves to format 2 and 0.2 can no longer open it. Run a <code>BACKUP</code> first. Details in <a href="dba-atualizacao-problemas.html">Upgrade and troubleshooting</a>.</li></ul>
+    </article>
+    <nav class="prevnext"><a class="prev" href="conceitos.html"><small>Previous</small>Core concepts</a><a class="next" href="inicio-rapido.html"><small>Next</small>From JSON to star schema in 10 minutes</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Found a problem on this page? Open an issue</a></p>
+  </main>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#download">Download</a></li><li class="l2"><a href="#windows-installer">Windows: installer</a></li><li class="l2"><a href="#windows-portable">Windows: portable</a></li><li class="l2"><a href="#linux-package">Linux: package</a></li><li class="l2"><a href="#linux-and-macos-portable">Linux and macOS: portable</a></li><li class="l2"><a href="#after-installing">After installing</a></li><li class="l2"><a href="#executable-modes">Executable modes</a></li><li class="l2"><a href="#upgrade">Upgrade</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · public beta v2.0.0-beta.1 · free software for testing, closed source, no warranty.</div><div class="cols"><a href="../../docs/en/introducao.html">Docs</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Security</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "No results";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

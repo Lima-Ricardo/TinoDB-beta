@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charts, board and dashboards · TinoDB documentation</title>
+<meta name="description" content="How to turn a result into a chart, pin it to the Board, and build dashboards with pages, cards, indicators and automatic refresh.">
+<meta property="og:title" content="Charts, board and dashboards · TinoDB documentation">
+<meta property="og:description" content="How to turn a result into a chart, pin it to the Board, and build dashboards with pages, cards, indicators and automatic refresh.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../en/index.html#proposta" class="">Why TinoDB</a>
+      <a href="../../en/index.html#download" class="">Download</a>
+      <a href="../../docs/en/introducao.html" class="on">Docs</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../pt/usuario-graficos-dashboards.html" class="lang" hreflang="pt">Português</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download the beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Docs">
+    <div class="search"><input type="search" id="busca" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Docs contents <span>· Charts, board and dashboards</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Get started</summary><ul><li><a href="introducao.html">What is TinoDB</a></li><li><a href="conceitos.html">Core concepts</a></li><li><a href="instalacao.html">Install and upgrade</a></li><li><a href="inicio-rapido.html">From JSON to star schema in 10 minutes</a></li></ul></details><details class="navgroup" open><summary>General user</summary><ul><li><a href="usuario-primeiros-passos.html">First steps (if you have never used a database)</a></li><li><a href="usuario-interface.html">Getting to know the console</a></li><li><a href="usuario-importar.html">Import a spreadsheet or file</a></li><li><a href="usuario-consultar-sem-sql.html">Query without writing SQL</a></li><li><a href="usuario-graficos-dashboards.html" class="on" aria-current="page">Charts, board and dashboards</a></li><li><a href="usuario-conta-ajuda.html">My account, language and help</a></li></ul></details><details class="navgroup"><summary>Data analyst</summary><ul><li><a href="analista-sql.html">SQL queries</a></li><li><a href="analista-busca-texto.html">Text: ordering, accents and search</a></li><li><a href="analista-passado-duplicatas.html">Query the past and remove duplicates</a></li><li><a href="analista-medidas-calendario.html">Measures and automatic calendar</a></li><li><a href="analista-views.html">Views and materialized views</a></li><li><a href="analista-construtor-fluxo.html">Visual flow builder</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel and other tools</a></li></ul></details><details class="navgroup"><summary>Developer</summary><ul><li><a href="dev-conexao.html">Connect over the Postgres protocol</a></li><li><a href="dev-gravar.html">Write data (INSERT)</a></li><li><a href="dev-api-http.html">HTTP API</a></li><li><a href="dev-alterar.html">Update, delete and sync data</a></li><li><a href="dev-funcoes-gatilhos.html">Variables, functions and triggers</a></li><li><a href="dev-erros-transacoes.html">Errors, transactions and cancellation</a></li></ul></details><details class="navgroup"><summary>Data engineer</summary><ul><li><a href="eng-organizacao.html">Catalogs and sections</a></li><li><a href="eng-tabelas.html">Tables, types and quality rules</a></li><li><a href="eng-explore-parse.html">From JSON to star schema: EXPLORE and PARSE</a></li><li><a href="eng-eventos.html">Business events: EMIT, BALANCE and CANCEL</a></li><li><a href="eng-copy.html">Import and export files (COPY)</a></li><li><a href="eng-alter.html">Change structure and rules (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Database as code and tuning</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Service and configuration</a></li><li><a href="dba-rede-tls.html">Network and TLS</a></li><li><a href="dba-usuarios-seguranca.html">Users, roles and security</a></li><li><a href="dba-backup.html">Backup, restore and clone</a></li><li><a href="dba-manutencao.html">Recycle bin and maintenance</a></li><li><a href="dba-monitoramento.html">Monitoring and diagnostics</a></li><li><a href="dba-atualizacao-problemas.html">Upgrade and troubleshooting</a></li></ul></details><details class="navgroup"><summary>Reference</summary><ul><li><a href="referencia-comandos.html">All commands (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuration and variables</a></li><li><a href="referencia-sys.html">The sys catalog and system tables</a></li><li><a href="limitacoes.html">Beta limitations</a></li><li><a href="glossario.html">Glossary</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../en/index.html">Home</a> / <a href="introducao.html">Docs</a> / <span>General user</span></nav>
+    <div class="betanote">You are reading the docs for the <strong>2.0 public beta</strong>. Commands and screens may change before the final release.</div>
+    <article>
+      <h1>Charts, board and dashboards</h1>
+      <p class="lead">How to turn a result into a chart, pin it to the Board, and build dashboards with pages, cards, indicators and automatic refresh.</p>
+      <h2 id="quick-chart"><a class="anchor" href="#quick-chart" aria-hidden="true">#</a>Quick chart</h2>
+<ol><li>Run a query.</li><li>In the result, switch from <strong>Table</strong> to <strong>Chart</strong>.</li><li>Pick <strong>Bars</strong>, <strong>Lines</strong> or <strong>Pie</strong>. TinoDB suggests the axis (date → lines; text → bars) and the values; you can change them.</li></ol>
+<figure><a href="../../assets/img/en/chart.jpg" target="_blank" rel="noopener"><img src="../../assets/img/en/chart.jpg" alt="The same result as a bar chart" loading="lazy"></a><figcaption>The same result as a bar chart</figcaption></figure>
+<p>Repeated values on the axis are summed. Hover to see the numbers.</p>
+<h2 id="quick-board"><a class="anchor" href="#quick-board" aria-hidden="true">#</a>Quick board</h2>
+<p>On the chart, click <strong>Pin to board</strong>. The <strong>Board</strong> tab shows all pinned charts and re-runs their queries when opened. Under <strong>Refresh</strong>, choose <em>Manual</em>, 1, 5 or 15 minutes. Each chart respects the viewer's permissions.</p>
+<h2 id="dashboards"><a class="anchor" href="#dashboards" aria-hidden="true">#</a>Dashboards</h2>
+<p>For something more complete, use the <strong>Dashboards</strong> tab. Each dashboard is <strong>private to your account</strong>.</p>
+<figure><a href="../../assets/img/pt/dashboard.jpg" target="_blank" rel="noopener"><img src="../../assets/img/pt/dashboard.jpg" alt="Creating a dashboard" loading="lazy"></a><figcaption>Creating a dashboard</figcaption></figure>
+<h3 id="create"><a class="anchor" href="#create" aria-hidden="true">#</a>Create</h3>
+<ol><li><strong>Dashboards → New dashboard</strong>.</li><li>Fill in <em>dashboard catalog</em>, <em>section / department</em> and <em>name</em> (they only organize; they do not grant data access).</li><li><strong>Add a card</strong>: choose a saved query or write a <code>SELECT</code>.</li><li><strong>Test and configure</strong>: choose <strong>table</strong>, <strong>chart</strong> (bars, lines or pie) or <strong>indicator</strong> (a big number; the query must return 1 row and 1 column).</li><li><strong>Save dashboard</strong>. It opens in view mode; <strong>Edit</strong> goes back to editing.</li></ol>
+<h3 id="what-you-can-customize"><a class="anchor" href="#what-you-can-customize" aria-hidden="true">#</a>What you can customize</h3>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Detail</th></tr></thead><tbody><tr><td>Pages</td><td>Up to 12 per dashboard; only the open page runs queries</td></tr><tr><td>Cards</td><td>Subtitle, highlight, half or full width, four palettes, labels, legend, number/currency/percent format with 0 to 6 decimals</td></tr><tr><td>Layout</td><td>Move and resize visuals, align to a grid, undo up to 20 changes; arrow keys move them</td></tr><tr><td>Background</td><td>PNG, JPEG or WebP image (e.g. exported from Figma), up to 8 MB per page</td></tr><tr><td>Theme</td><td>Background, card, text and accent colors, four fonts, corners, shadow, transparency and company logo</td></tr><tr><td>Navigation</td><td>Transparent clickable areas that go to another page</td></tr><tr><td>Reusable measures</td><td>Sum, average, min, max, count, distinct and ratio of sums, computed per context</td></tr><tr><td>Filters</td><td>Visual and page filters (equality)</td></tr><tr><td>Presentation</td><td>TV mode (16:9); exit with the button or <strong>Esc</strong></td></tr><tr><td>Refresh</td><td>Manual, or a schedule (every 30 min or more, daily, weekly, monthly) while the screen is open</td></tr><tr><td>Export / Import</td><td>Saves the definition as JSON; <em>Save as</em> creates a copy</td></tr></tbody></table></div>
+<div class="callout importante"><p class="callout-title">Important</p><p>In this beta, schedules only run while the page is open in the browser, and dashboards are stored by the console (they are not included in the database <code>BACKUP</code>). Use <strong>Export</strong> to keep a copy.</p></div>
+    </article>
+    <nav class="prevnext"><a class="prev" href="usuario-consultar-sem-sql.html"><small>Previous</small>Query without writing SQL</a><a class="next" href="usuario-conta-ajuda.html"><small>Next</small>My account, language and help</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Found a problem on this page? Open an issue</a></p>
+  </main>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#quick-chart">Quick chart</a></li><li class="l2"><a href="#quick-board">Quick board</a></li><li class="l2"><a href="#dashboards">Dashboards</a></li><li class="l3"><a href="#create">Create</a></li><li class="l3"><a href="#what-you-can-customize">What you can customize</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · public beta v2.0.0-beta.1 · free software for testing, closed source, no warranty.</div><div class="cols"><a href="../../docs/en/introducao.html">Docs</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Security</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "No results";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

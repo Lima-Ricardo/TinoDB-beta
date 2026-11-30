@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI · Manual do TinoDB</title>
+<meta name="description" content="Conectar o Power BI ao TinoDB pelo conector PostgreSQL nativo, com a estrela montada sozinha, TLS, MFA e o modelo pronto em TMDL com medidas em DAX.">
+<meta property="og:title" content="Power BI · Manual do TinoDB">
+<meta property="og:description" content="Conectar o Power BI ao TinoDB pelo conector PostgreSQL nativo, com a estrela montada sozinha, TLS, MFA e o modelo pronto em TMDL com medidas em DAX.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../index.html#proposta" class="">Proposta</a>
+      <a href="../../index.html#download" class="">Download</a>
+      <a href="../../docs/pt/introducao.html" class="on">Manual</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../en/analista-power-bi.html" class="lang" hreflang="en">English</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Baixar a beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Manual">
+    <div class="search"><input type="search" id="busca" placeholder="Procurar no manual" autocomplete="off" aria-label="Procurar no manual"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Índice do manual <span>· Power BI</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Começar</summary><ul><li><a href="introducao.html">O que é o TinoDB</a></li><li><a href="conceitos.html">Conceitos essenciais</a></li><li><a href="instalacao.html">Instalar e atualizar</a></li><li><a href="inicio-rapido.html">Do JSON à estrela em 10 minutos</a></li></ul></details><details class="navgroup"><summary>Usuário geral</summary><ul><li><a href="usuario-primeiros-passos.html">Primeiros passos (para quem nunca usou um banco)</a></li><li><a href="usuario-interface.html">Conhecendo a interface</a></li><li><a href="usuario-importar.html">Importar uma planilha ou arquivo</a></li><li><a href="usuario-consultar-sem-sql.html">Consultar sem escrever SQL</a></li><li><a href="usuario-graficos-dashboards.html">Gráficos, painel e dashboards</a></li><li><a href="usuario-conta-ajuda.html">Minha conta, idioma e ajuda</a></li></ul></details><details class="navgroup" open><summary>Analista de dados</summary><ul><li><a href="analista-sql.html">Consultas SQL</a></li><li><a href="analista-busca-texto.html">Texto: ordem, acentos e busca</a></li><li><a href="analista-passado-duplicatas.html">Consultar o passado e tirar duplicatas</a></li><li><a href="analista-medidas-calendario.html">Medidas e calendário automático</a></li><li><a href="analista-views.html">Views e views materializadas</a></li><li><a href="analista-construtor-fluxo.html">Construtor visual em fluxo</a></li><li><a href="analista-power-bi.html" class="on" aria-current="page">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel e outras ferramentas</a></li></ul></details><details class="navgroup"><summary>Desenvolvedor</summary><ul><li><a href="dev-conexao.html">Conectar pelo protocolo Postgres</a></li><li><a href="dev-gravar.html">Gravar dados (INSERT)</a></li><li><a href="dev-api-http.html">API HTTP</a></li><li><a href="dev-alterar.html">Alterar, apagar e sincronizar dados</a></li><li><a href="dev-funcoes-gatilhos.html">Variáveis, funções e gatilhos</a></li><li><a href="dev-erros-transacoes.html">Erros, transações e cancelamento</a></li></ul></details><details class="navgroup"><summary>Engenheiro de dados</summary><ul><li><a href="eng-organizacao.html">Catálogos e seções</a></li><li><a href="eng-tabelas.html">Tabelas, tipos e regras de qualidade</a></li><li><a href="eng-explore-parse.html">Do JSON à estrela: EXPLORE e PARSE</a></li><li><a href="eng-eventos.html">Eventos de negócio: EMIT, BALANCE e CANCEL</a></li><li><a href="eng-copy.html">Importar e exportar arquivos (COPY)</a></li><li><a href="eng-alter.html">Mudar estrutura e regras (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Banco como código e otimização</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Serviço e configuração</a></li><li><a href="dba-rede-tls.html">Rede e TLS</a></li><li><a href="dba-usuarios-seguranca.html">Usuários, papéis e segurança</a></li><li><a href="dba-backup.html">Backup, restauração e cópia</a></li><li><a href="dba-manutencao.html">Lixeira e manutenção</a></li><li><a href="dba-monitoramento.html">Monitoramento e diagnóstico</a></li><li><a href="dba-atualizacao-problemas.html">Atualizar e resolver problemas</a></li></ul></details><details class="navgroup"><summary>Referência</summary><ul><li><a href="referencia-comandos.html">Todos os comandos (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuração e variáveis</a></li><li><a href="referencia-sys.html">Catálogo sys e tabelas do sistema</a></li><li><a href="limitacoes.html">Limitações da beta</a></li><li><a href="glossario.html">Glossário</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../index.html">Início</a> / <a href="introducao.html">Manual</a> / <span>Analista de dados</span></nav>
+    <div class="betanote">Você está lendo o manual da <strong>beta pública 2.0</strong>. Comandos e telas podem mudar até a versão final.</div>
+    <article>
+      <h1>Power BI</h1>
+      <p class="lead">Conectar o Power BI ao TinoDB pelo conector PostgreSQL nativo, com a estrela montada sozinha, TLS, MFA e o modelo pronto em TMDL com medidas em DAX.</p>
+      <h2 id="conectar"><a class="anchor" href="#conectar" aria-hidden="true">#</a>Conectar</h2>
+<ol><li>No Power BI Desktop: <strong>Obter dados → Banco de dados PostgreSQL</strong>.</li><li><strong>Servidor:</strong> <code>localhost:8466</code> (ou o nome do servidor que o DBA passar, ex.: <code>bd.empresa.local:8466</code>).</li><li><strong>Banco de dados:</strong> o <strong>catálogo</strong> (ex.: <code>vendas</code>).</li><li><strong>Modo:</strong> <strong>Importar</strong> (o DirectQuery ainda não foi testado nesta beta).</li><li><strong>Credenciais:</strong> <em>Banco de dados</em> (Básico) com o usuário e a senha do TinoDB. Com MFA ligado: <code>senha:123456</code> (o código no fim). Sem usuários cadastrados, qualquer usuário e senha.</li><li>Selecione as tabelas e clique em <strong>Carregar</strong>.</li></ol>
+<h2 id="como-o-tinodb-aparece-no-power-bi"><a class="anchor" href="#como-o-tinodb-aparece-no-power-bi" aria-hidden="true">#</a>Como o TinoDB aparece no Power BI</h2>
+<div class="table-wrap"><table><thead><tr><th>No TinoDB</th><th>No Power BI</th></tr></thead><tbody><tr><td>Catálogo (<code>vendas</code>)</td><td>Banco de dados</td></tr><tr><td>Seção (<code>cadastro</code>, <code>fatos</code>)</td><td>Esquema</td></tr><tr><td><code>PRIMARY KEY</code> das dimensões e <code>_linha</code> das fatos</td><td>Chaves primárias</td></tr><tr><td><code>REF</code> ou campo da fato com o mesmo nome da chave de uma dimensão</td><td><strong>Relacionamento 1 para muitos</strong></td></tr><tr><td><code>DATE</code> / <code>DECIMAL</code> / <code>INT</code></td><td>Data / Número decimal / Número inteiro</td></tr><tr><td><code>COMMENT ON</code></td><td>Descrição da tabela, coluna ou medida</td></tr><tr><td>MVW e VIEW</td><td>Tabelas comuns</td></tr></tbody></table></div>
+<p><strong>Resultado:</strong> o Power BI cria os relacionamentos e monta a estrela na exibição de Modelo <strong>sem configuração manual</strong>.</p>
+<h2 id="conexao-criptografada-tls"><a class="anchor" href="#conexao-criptografada-tls" aria-hidden="true">#</a>Conexão criptografada (TLS)</h2>
+<p>O conector tem TLS: a opção "Usar a conexão criptografada" pode ficar marcada. Na primeira abertura, o TinoDB cria uma <strong>autoridade certificadora local</strong>. Para o Windows confiar nela, uma vez, <strong>no seu usuário</strong> (não precisa de administrador):</p>
+<div class="codebox"><div class="codebar"><span>PowerShell</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-powershell"><span class="c"># instalado como serviço (instalador)</span>
+certutil -user -addstore Root C:\ProgramData\TinoDB\dados\tls\ca.crt</code></pre></div>
+<p>No modo portátil, o <code>ca.crt</code> fica na pasta <code>tls</code> dentro da pasta de dados (<code>tino config</code> mostra qual é). Com certificado da empresa, o DBA configura <code>tls.certificado</code> e <code>tls.chave</code> (veja <a href="dba-rede-tls.html">Rede e TLS</a>).</p>
+<h2 id="modelo-pronto-exportacao-tmdl"><a class="anchor" href="#modelo-pronto-exportacao-tmdl" aria-hidden="true">#</a>Modelo pronto: exportação TMDL</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">EXPORT</span> <span class="k">CATALOG</span> vendas <span class="k">TO</span> <span class="k">POWERBI</span> <span class="s">&#x27;C:\projetos\vendas.pbip&#x27;</span></code></pre></div>
+<p>Gera um projeto do Power BI (<code>.pbip</code>) com o <strong>modelo semântico em TMDL</strong>: as tabelas do catálogo (fatos, dimensões, calendário e MVWs) lendo o TinoDB pelo conector, os tipos, os relacionamentos (<code>REF</code>, nomes iguais à chave e o calendário marcado como tabela de datas) e as <strong>medidas em DAX</strong>:</p>
+<div class="table-wrap"><table><thead><tr><th>Medida no TinoDB</th><th>DAX gerado</th></tr></thead><tbody><tr><td><code>SUM(valor)</code></td><td><code>SUM(&#x27;itens&#x27;[valor])</code></td></tr><tr><td><code>SUM(qtd * valor_unitario)</code></td><td><code>SUMX(&#x27;itens&#x27;, &#x27;itens&#x27;[qtd] * &#x27;itens&#x27;[valor_unitario])</code></td></tr><tr><td><code>COUNT(DISTINCT pedido_id)</code></td><td><code>DISTINCTCOUNT(&#x27;itens&#x27;[pedido_id])</code></td></tr><tr><td><code>receita / pedidos</code></td><td><code>DIVIDE([receita], [pedidos])</code></td></tr><tr><td><code>PERCENT OF TOTAL(receita)</code></td><td><code>DIVIDE([receita], CALCULATE([receita], ALL(&#x27;itens&#x27;))) * 100</code></td></tr><tr><td><code>COUNT(CASE WHEN status = &#x27;c&#x27; THEN 1 END)</code></td><td><code>COUNTX(&#x27;itens&#x27;, IF(&#x27;itens&#x27;[status] = &quot;c&quot;, 1, BLANK()))</code></td></tr></tbody></table></div>
+<ul><li>Uma fórmula sem tradução exata (ex.: <code>MEDIAN</code>) <strong>fica de fora com aviso</strong>, nunca vira um DAX errado; para ela, use uma MVW.</li><li>Reexportar troca só o modelo: os visuais do relatório nunca são sobrescritos.</li><li>Quem gera é quem modela o catálogo; o analista abre o <code>.pbip</code> no Power BI Desktop.</li></ul>
+<h2 id="boas-praticas"><a class="anchor" href="#boas-praticas" aria-hidden="true">#</a>Boas práticas</h2>
+<ul><li>Atualização agendada no serviço do Power BI: use uma <strong>conta de serviço sem MFA</strong>, com papel <code>LEITOR</code>.</li><li>Fatos muito grandes: aponte os relatórios para MVWs agregadas.</li><li>Segurança por linha (<code>RLS BY</code>) do TinoDB vale também no Power BI: cada usuário só recebe as linhas dele.</li></ul>
+    </article>
+    <nav class="prevnext"><a class="prev" href="analista-construtor-fluxo.html"><small>Anterior</small>Construtor visual em fluxo</a><a class="next" href="analista-excel-ferramentas.html"><small>Próximo</small>Excel e outras ferramentas</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Encontrou um erro nesta página? Abra uma issue</a></p>
+  </main>
+  <aside class="toc" aria-label="Nesta página"><p>Nesta página</p><ul><li class="l2"><a href="#conectar">Conectar</a></li><li class="l2"><a href="#como-o-tinodb-aparece-no-power-bi">Como o TinoDB aparece no Power BI</a></li><li class="l2"><a href="#conexao-criptografada-tls">Conexão criptografada (TLS)</a></li><li class="l2"><a href="#modelo-pronto-exportacao-tmdl">Modelo pronto: exportação TMDL</a></li><li class="l2"><a href="#boas-praticas">Boas práticas</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · beta pública v2.0.0-beta.1 · software gratuito para testes, código fechado, sem garantia.</div><div class="cols"><a href="../../docs/pt/introducao.html">Manual</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Segurança</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "Nada encontrado";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

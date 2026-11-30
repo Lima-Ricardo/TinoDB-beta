@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medidas e calendário automático · Manual do TinoDB</title>
+<meta name="description" content="Medidas são contas guardadas no banco e usadas como colunas, com GROUP BY automático; o calendário automático dá uma tabela de datas pronta para cada catálogo.">
+<meta property="og:title" content="Medidas e calendário automático · Manual do TinoDB">
+<meta property="og:description" content="Medidas são contas guardadas no banco e usadas como colunas, com GROUP BY automático; o calendário automático dá uma tabela de datas pronta para cada catálogo.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../index.html#proposta" class="">Proposta</a>
+      <a href="../../index.html#download" class="">Download</a>
+      <a href="../../docs/pt/introducao.html" class="on">Manual</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../en/analista-medidas-calendario.html" class="lang" hreflang="en">English</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Baixar a beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Manual">
+    <div class="search"><input type="search" id="busca" placeholder="Procurar no manual" autocomplete="off" aria-label="Procurar no manual"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Índice do manual <span>· Medidas e calendário automático</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Começar</summary><ul><li><a href="introducao.html">O que é o TinoDB</a></li><li><a href="conceitos.html">Conceitos essenciais</a></li><li><a href="instalacao.html">Instalar e atualizar</a></li><li><a href="inicio-rapido.html">Do JSON à estrela em 10 minutos</a></li></ul></details><details class="navgroup"><summary>Usuário geral</summary><ul><li><a href="usuario-primeiros-passos.html">Primeiros passos (para quem nunca usou um banco)</a></li><li><a href="usuario-interface.html">Conhecendo a interface</a></li><li><a href="usuario-importar.html">Importar uma planilha ou arquivo</a></li><li><a href="usuario-consultar-sem-sql.html">Consultar sem escrever SQL</a></li><li><a href="usuario-graficos-dashboards.html">Gráficos, painel e dashboards</a></li><li><a href="usuario-conta-ajuda.html">Minha conta, idioma e ajuda</a></li></ul></details><details class="navgroup" open><summary>Analista de dados</summary><ul><li><a href="analista-sql.html">Consultas SQL</a></li><li><a href="analista-busca-texto.html">Texto: ordem, acentos e busca</a></li><li><a href="analista-passado-duplicatas.html">Consultar o passado e tirar duplicatas</a></li><li><a href="analista-medidas-calendario.html" class="on" aria-current="page">Medidas e calendário automático</a></li><li><a href="analista-views.html">Views e views materializadas</a></li><li><a href="analista-construtor-fluxo.html">Construtor visual em fluxo</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel e outras ferramentas</a></li></ul></details><details class="navgroup"><summary>Desenvolvedor</summary><ul><li><a href="dev-conexao.html">Conectar pelo protocolo Postgres</a></li><li><a href="dev-gravar.html">Gravar dados (INSERT)</a></li><li><a href="dev-api-http.html">API HTTP</a></li><li><a href="dev-alterar.html">Alterar, apagar e sincronizar dados</a></li><li><a href="dev-funcoes-gatilhos.html">Variáveis, funções e gatilhos</a></li><li><a href="dev-erros-transacoes.html">Erros, transações e cancelamento</a></li></ul></details><details class="navgroup"><summary>Engenheiro de dados</summary><ul><li><a href="eng-organizacao.html">Catálogos e seções</a></li><li><a href="eng-tabelas.html">Tabelas, tipos e regras de qualidade</a></li><li><a href="eng-explore-parse.html">Do JSON à estrela: EXPLORE e PARSE</a></li><li><a href="eng-eventos.html">Eventos de negócio: EMIT, BALANCE e CANCEL</a></li><li><a href="eng-copy.html">Importar e exportar arquivos (COPY)</a></li><li><a href="eng-alter.html">Mudar estrutura e regras (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Banco como código e otimização</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Serviço e configuração</a></li><li><a href="dba-rede-tls.html">Rede e TLS</a></li><li><a href="dba-usuarios-seguranca.html">Usuários, papéis e segurança</a></li><li><a href="dba-backup.html">Backup, restauração e cópia</a></li><li><a href="dba-manutencao.html">Lixeira e manutenção</a></li><li><a href="dba-monitoramento.html">Monitoramento e diagnóstico</a></li><li><a href="dba-atualizacao-problemas.html">Atualizar e resolver problemas</a></li></ul></details><details class="navgroup"><summary>Referência</summary><ul><li><a href="referencia-comandos.html">Todos os comandos (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuração e variáveis</a></li><li><a href="referencia-sys.html">Catálogo sys e tabelas do sistema</a></li><li><a href="limitacoes.html">Limitações da beta</a></li><li><a href="glossario.html">Glossário</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../index.html">Início</a> / <a href="introducao.html">Manual</a> / <span>Analista de dados</span></nav>
+    <div class="betanote">Você está lendo o manual da <strong>beta pública 2.0</strong>. Comandos e telas podem mudar até a versão final.</div>
+    <article>
+      <h1>Medidas e calendário automático</h1>
+      <p class="lead">Medidas são contas guardadas no banco e usadas como colunas, com GROUP BY automático; o calendário automático dá uma tabela de datas pronta para cada catálogo.</p>
+      <h2 id="medidas-create-measure"><a class="anchor" href="#medidas-create-measure" aria-hidden="true">#</a>Medidas: <code>CREATE MEASURE</code></h2>
+<p>Uma <strong>medida</strong> é uma conta guardada no banco, com nome, usada como se fosse uma coluna. Todo mundo calcula "receita" do mesmo jeito.</p>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">CREATE</span> <span class="k">MEASURE</span> vendas.fatos.receita  = <span class="k">SUM</span>(qtd * valor_unitario)
+<span class="k">CREATE</span> <span class="k">MEASURE</span> vendas.fatos.pedidos  = <span class="k">COUNT</span>(<span class="k">DISTINCT</span> pedido_id)
+<span class="k">CREATE</span> <span class="k">MEASURE</span> vendas.fatos.ticket   = receita / pedidos                <span class="c">-- medida usando medidas</span>
+<span class="k">CREATE</span> <span class="k">MEASURE</span> vendas.fatos.part     = <span class="k">PERCENT</span> <span class="k">OF</span> <span class="k">TOTAL</span>(receita)        <span class="c">-- % do total</span>
+<span class="k">CREATE</span> <span class="k">MEASURE</span> vendas.fatos.cancel   = <span class="k">PERCENT</span>(<span class="k">COUNT</span>(<span class="k">CASE</span> <span class="k">WHEN</span> status = <span class="s">&#x27;cancelado&#x27;</span> <span class="k">THEN</span> <span class="n">1</span> <span class="k">END</span>), <span class="k">COUNT</span>(*))
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">MEASURE</span> vendas.fatos.receita = <span class="k">SUM</span>(qtd * valor_unitario * <span class="n">0.95</span>)
+<span class="k">DROP</span> <span class="k">MEASURE</span> [<span class="k">IF</span> <span class="k">EXISTS</span>] vendas.fatos.part
+<span class="k">SHOW</span> <span class="k">MEASURES</span></code></pre></div>
+<p>Usando:</p>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">SELECT</span> c.cidade, receita, ticket, part
+<span class="k">FROM</span> vendas.fatos.itens f
+<span class="k">JOIN</span> vendas.cadastro.clientes c <span class="k">ON</span> f.cliente_id = c.cliente_id
+<span class="k">ORDER</span> <span class="k">BY</span> receita DESC</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Regra</th><th>Comportamento</th></tr></thead><tbody><tr><td>Nome</td><td><code>catalogo.secao.medida</code>; na consulta basta o nome curto (ou o completo, se houver duas com o mesmo nome)</td></tr><tr><td>Conflito</td><td>A medida não pode ter o nome de uma coluna do catálogo</td></tr><tr><td>Medida dentro de medida</td><td>Permitido; uma medida que usa a si mesma é recusada</td></tr><tr><td>Funções prontas</td><td><code>PERCENT(parte, total)</code> e <code>PERCENT OF TOTAL(valor)</code></td></tr><tr><td><code>GROUP BY</code></td><td>Automático, pelas colunas que não são medidas</td></tr><tr><td>Renomear / apagar</td><td>As medidas acompanham seção e catálogo; <code>DROP</code> sem <code>CASCADE</code> é recusado se houver medidas</td></tr><tr><td>Power BI</td><td>Viram medidas DAX na exportação TMDL (<a href="analista-power-bi.html#modelo-pronto-exportacao-tmdl">Power BI</a>)</td></tr></tbody></table></div>
+<h2 id="calendario-automatico"><a class="anchor" href="#calendario-automatico" aria-hidden="true">#</a>Calendário automático</h2>
+<p>Todo catálogo com colunas <code>DATE</code> ganha a tabela <strong><code>catalogo.calendario.datas</code></strong>: um dia por linha, cobrindo os anos inteiros dos dados, atualizada a cada lote.</p>
+<div class="table-wrap"><table><thead><tr><th>Coluna</th><th>Exemplo (16/03/2024)</th></tr></thead><tbody><tr><td><code>data</code> (chave)</td><td>2024-03-16</td></tr><tr><td><code>ano</code>, <code>semestre</code>, <code>trimestre</code>, <code>mes</code></td><td>2024, 1, 1, 3</td></tr><tr><td><code>nome_mes</code>, <code>mes_abrev</code></td><td>Março, Mar</td></tr><tr><td><code>ano_mes</code> (número, para ordenar), <code>mes_ano</code></td><td>202403, 2024-03</td></tr><tr><td><code>semana_ano</code>, <code>dia</code>, <code>dia_semana</code> (1 = domingo), <code>nome_dia</code></td><td>11, 16, 7, Sábado</td></tr><tr><td><code>fim_de_semana</code></td><td>true</td></tr></tbody></table></div>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">SELECT</span> c.nome_mes, receita
+<span class="k">FROM</span> vendas.fatos.itens f
+<span class="k">JOIN</span> vendas.calendario.datas c <span class="k">ON</span> f.data = c.data
+<span class="k">ORDER</span> <span class="k">BY</span> c.ano_mes</code></pre></div>
+<p>No Power BI, as fatos com uma coluna <code>data</code> já chegam <strong>ligadas ao calendário</strong> (1 para muitos), e a tabela vem marcada como tabela de datas na exportação TMDL. A seção <code>calendario</code> é reservada.</p>
+    </article>
+    <nav class="prevnext"><a class="prev" href="analista-passado-duplicatas.html"><small>Anterior</small>Consultar o passado e tirar duplicatas</a><a class="next" href="analista-views.html"><small>Próximo</small>Views e views materializadas</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Encontrou um erro nesta página? Abra uma issue</a></p>
+  </main>
+  <aside class="toc" aria-label="Nesta página"><p>Nesta página</p><ul><li class="l2"><a href="#medidas-create-measure">Medidas: CREATE MEASURE</a></li><li class="l2"><a href="#calendario-automatico">Calendário automático</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · beta pública v2.0.0-beta.1 · software gratuito para testes, código fechado, sem garantia.</div><div class="cols"><a href="../../docs/pt/introducao.html">Manual</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Segurança</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "Nada encontrado";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

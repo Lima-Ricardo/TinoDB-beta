@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primeiros passos (para quem nunca usou um banco) · Manual do TinoDB</title>
+<meta name="description" content="Explicado do zero, sem termos técnicos: o que é o TinoDB, como instalar no Windows e como entrar pela primeira vez. Siga na ordem, um passo de cada vez.">
+<meta property="og:title" content="Primeiros passos (para quem nunca usou um banco) · Manual do TinoDB">
+<meta property="og:description" content="Explicado do zero, sem termos técnicos: o que é o TinoDB, como instalar no Windows e como entrar pela primeira vez. Siga na ordem, um passo de cada vez.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../index.html#proposta" class="">Proposta</a>
+      <a href="../../index.html#download" class="">Download</a>
+      <a href="../../docs/pt/introducao.html" class="on">Manual</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../en/usuario-primeiros-passos.html" class="lang" hreflang="en">English</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Baixar a beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Manual">
+    <div class="search"><input type="search" id="busca" placeholder="Procurar no manual" autocomplete="off" aria-label="Procurar no manual"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Índice do manual <span>· Primeiros passos (para quem nunca usou um banco)</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Começar</summary><ul><li><a href="introducao.html">O que é o TinoDB</a></li><li><a href="conceitos.html">Conceitos essenciais</a></li><li><a href="instalacao.html">Instalar e atualizar</a></li><li><a href="inicio-rapido.html">Do JSON à estrela em 10 minutos</a></li></ul></details><details class="navgroup" open><summary>Usuário geral</summary><ul><li><a href="usuario-primeiros-passos.html" class="on" aria-current="page">Primeiros passos (para quem nunca usou um banco)</a></li><li><a href="usuario-interface.html">Conhecendo a interface</a></li><li><a href="usuario-importar.html">Importar uma planilha ou arquivo</a></li><li><a href="usuario-consultar-sem-sql.html">Consultar sem escrever SQL</a></li><li><a href="usuario-graficos-dashboards.html">Gráficos, painel e dashboards</a></li><li><a href="usuario-conta-ajuda.html">Minha conta, idioma e ajuda</a></li></ul></details><details class="navgroup"><summary>Analista de dados</summary><ul><li><a href="analista-sql.html">Consultas SQL</a></li><li><a href="analista-busca-texto.html">Texto: ordem, acentos e busca</a></li><li><a href="analista-passado-duplicatas.html">Consultar o passado e tirar duplicatas</a></li><li><a href="analista-medidas-calendario.html">Medidas e calendário automático</a></li><li><a href="analista-views.html">Views e views materializadas</a></li><li><a href="analista-construtor-fluxo.html">Construtor visual em fluxo</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel e outras ferramentas</a></li></ul></details><details class="navgroup"><summary>Desenvolvedor</summary><ul><li><a href="dev-conexao.html">Conectar pelo protocolo Postgres</a></li><li><a href="dev-gravar.html">Gravar dados (INSERT)</a></li><li><a href="dev-api-http.html">API HTTP</a></li><li><a href="dev-alterar.html">Alterar, apagar e sincronizar dados</a></li><li><a href="dev-funcoes-gatilhos.html">Variáveis, funções e gatilhos</a></li><li><a href="dev-erros-transacoes.html">Erros, transações e cancelamento</a></li></ul></details><details class="navgroup"><summary>Engenheiro de dados</summary><ul><li><a href="eng-organizacao.html">Catálogos e seções</a></li><li><a href="eng-tabelas.html">Tabelas, tipos e regras de qualidade</a></li><li><a href="eng-explore-parse.html">Do JSON à estrela: EXPLORE e PARSE</a></li><li><a href="eng-eventos.html">Eventos de negócio: EMIT, BALANCE e CANCEL</a></li><li><a href="eng-copy.html">Importar e exportar arquivos (COPY)</a></li><li><a href="eng-alter.html">Mudar estrutura e regras (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Banco como código e otimização</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Serviço e configuração</a></li><li><a href="dba-rede-tls.html">Rede e TLS</a></li><li><a href="dba-usuarios-seguranca.html">Usuários, papéis e segurança</a></li><li><a href="dba-backup.html">Backup, restauração e cópia</a></li><li><a href="dba-manutencao.html">Lixeira e manutenção</a></li><li><a href="dba-monitoramento.html">Monitoramento e diagnóstico</a></li><li><a href="dba-atualizacao-problemas.html">Atualizar e resolver problemas</a></li></ul></details><details class="navgroup"><summary>Referência</summary><ul><li><a href="referencia-comandos.html">Todos os comandos (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuração e variáveis</a></li><li><a href="referencia-sys.html">Catálogo sys e tabelas do sistema</a></li><li><a href="limitacoes.html">Limitações da beta</a></li><li><a href="glossario.html">Glossário</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../index.html">Início</a> / <a href="introducao.html">Manual</a> / <span>Usuário geral</span></nav>
+    <div class="betanote">Você está lendo o manual da <strong>beta pública 2.0</strong>. Comandos e telas podem mudar até a versão final.</div>
+    <article>
+      <h1>Primeiros passos (para quem nunca usou um banco)</h1>
+      <p class="lead">Explicado do zero, sem termos técnicos: o que é o TinoDB, como instalar no Windows e como entrar pela primeira vez. Siga na ordem, um passo de cada vez.</p>
+      <h2 id="antes-de-tudo-o-que-e-isso"><a class="anchor" href="#antes-de-tudo-o-que-e-isso" aria-hidden="true">#</a>Antes de tudo: o que é isso?</h2>
+<p>Pense no TinoDB como um <strong>armário muito organizado para informações</strong>. Você guarda dados lá dentro (por exemplo, a lista de vendas da empresa) e depois pede respostas: "quanto vendemos por cliente?", "qual produto vende mais?".</p>
+<p>Algumas palavras que você vai ver:</p>
+<div class="table-wrap"><table><thead><tr><th>Palavra</th><th>O que significa, em português simples</th></tr></thead><tbody><tr><td><strong>Banco de dados</strong></td><td>O armário onde as informações ficam guardadas</td></tr><tr><td><strong>Tabela</strong></td><td>Uma "planilha" dentro do armário, com linhas e colunas</td></tr><tr><td><strong>Catálogo</strong></td><td>Uma gaveta do armário, com várias tabelas do mesmo assunto (ex.: <code>vendas</code>)</td></tr><tr><td><strong>Consulta</strong></td><td>Uma pergunta que você faz aos dados</td></tr><tr><td><strong>SQL</strong></td><td>O idioma usado para escrever perguntas. Você <strong>não precisa</strong> saber SQL para começar</td></tr><tr><td><strong>Interface</strong></td><td>A tela do TinoDB, que abre no seu navegador (Chrome, Edge…)</td></tr></tbody></table></div>
+<h2 id="passo-1-baixar"><a class="anchor" href="#passo-1-baixar" aria-hidden="true">#</a>Passo 1: baixar</h2>
+<ol><li>Abra a página de <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" target="_blank" rel="noopener">download da beta</a>.</li><li>Clique no arquivo que termina em <strong><code>-windows-x64-instalador.exe</code></strong>.</li><li>Espere o download terminar (são cerca de 32 MB).</li></ol>
+<h2 id="passo-2-instalar"><a class="anchor" href="#passo-2-instalar" aria-hidden="true">#</a>Passo 2: instalar</h2>
+<ol><li>Dê dois cliques no arquivo baixado.</li><li>Vai aparecer uma janela azul dizendo <strong>"O Windows protegeu o computador"</strong>. Isso acontece porque o programa ainda é novo e não tem "assinatura digital". Clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>.</li><li>O Windows pergunta se você permite que o programa faça alterações. Clique em <strong>Sim</strong>.</li><li>Na tela de opções, deixe marcado <strong>Instalar como serviço</strong>. Isso faz o TinoDB ligar sozinho quando o computador liga.</li><li>Clique em <strong>Avançar</strong> até <strong>Concluir</strong>.</li></ol>
+<div class="callout nota"><p class="callout-title">Nota</p><p>Não sabe se pode instalar programas no computador da empresa? Pergunte ao time de TI antes. O TinoDB precisa de permissão de administrador para instalar.</p></div>
+<h2 id="passo-3-abrir-a-tela-do-tinodb"><a class="anchor" href="#passo-3-abrir-a-tela-do-tinodb" aria-hidden="true">#</a>Passo 3: abrir a tela do TinoDB</h2>
+<ol><li>Abra o navegador (Chrome, Edge ou Firefox).</li><li>Na barra de endereço, digite <strong><code>localhost:8467</code></strong> e aperte <strong>Enter</strong>.</li></ol>
+<p>"localhost" quer dizer "este computador": a tela do TinoDB está rodando na sua própria máquina.</p>
+<figure><a href="../../assets/img/pt/login.jpg" target="_blank" rel="noopener"><img src="../../assets/img/pt/login.jpg" alt="Tela de entrada do TinoDB" loading="lazy"></a><figcaption>Tela de entrada do TinoDB</figcaption></figure>
+<h2 id="passo-4-entrar"><a class="anchor" href="#passo-4-entrar" aria-hidden="true">#</a>Passo 4: entrar</h2>
+<ul><li><strong>Se aparecer a tela de login</strong> (como acima): digite o usuário e a senha que o responsável pelo TinoDB na sua empresa passou para você, e clique em <strong>Entrar</strong>.</li><li><strong>Se abrir direto a tela principal</strong>: o banco ainda não tem usuários (está em modo de teste). Tudo bem para experimentar.</li></ul>
+<div class="callout dica"><p class="callout-title">Dica</p><p>Se a sua conta tiver verificação em duas etapas (MFA), depois da senha o TinoDB pede o <strong>código de 6 números</strong> do aplicativo autenticador do seu celular (Google ou Microsoft Authenticator).</p></div>
+<h2 id="passo-5-dar-uma-olhada"><a class="anchor" href="#passo-5-dar-uma-olhada" aria-hidden="true">#</a>Passo 5: dar uma olhada</h2>
+<p>Pronto, você está dentro. Agora:</p>
+<ol><li>Conheça cada parte da tela em <a href="usuario-interface.html">Conhecendo a interface</a>.</li><li>Traga os seus dados em <a href="usuario-importar.html">Importar uma planilha</a>.</li><li>Faça perguntas sem escrever SQL em <a href="usuario-consultar-sem-sql.html">Consultar sem escrever SQL</a>.</li></ol>
+<h2 id="se-algo-der-errado"><a class="anchor" href="#se-algo-der-errado" aria-hidden="true">#</a>Se algo der errado</h2>
+<div class="table-wrap"><table><thead><tr><th>O que aconteceu</th><th>O que fazer</th></tr></thead><tbody><tr><td>O navegador diz "não foi possível acessar o site"</td><td>O TinoDB não está ligado. Reinicie o computador ou peça ao responsável para verificar o serviço</td></tr><tr><td>Esqueci a senha</td><td>Peça ao administrador (DBA) para criar uma nova</td></tr><tr><td>"Usuário bloqueado"</td><td>Depois de 5 senhas erradas, a conta fica bloqueada por 15 minutos. Espere ou peça ao DBA para desbloquear</td></tr><tr><td>Qualquer outro problema</td><td>Veja <a href="usuario-conta-ajuda.html">Minha conta, idioma e ajuda</a></td></tr></tbody></table></div>
+    </article>
+    <nav class="prevnext"><a class="prev" href="inicio-rapido.html"><small>Anterior</small>Do JSON à estrela em 10 minutos</a><a class="next" href="usuario-interface.html"><small>Próximo</small>Conhecendo a interface</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Encontrou um erro nesta página? Abra uma issue</a></p>
+  </main>
+  <aside class="toc" aria-label="Nesta página"><p>Nesta página</p><ul><li class="l2"><a href="#antes-de-tudo-o-que-e-isso">Antes de tudo: o que é isso?</a></li><li class="l2"><a href="#passo-1-baixar">Passo 1: baixar</a></li><li class="l2"><a href="#passo-2-instalar">Passo 2: instalar</a></li><li class="l2"><a href="#passo-3-abrir-a-tela-do-tinodb">Passo 3: abrir a tela do TinoDB</a></li><li class="l2"><a href="#passo-4-entrar">Passo 4: entrar</a></li><li class="l2"><a href="#passo-5-dar-uma-olhada">Passo 5: dar uma olhada</a></li><li class="l2"><a href="#se-algo-der-errado">Se algo der errado</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · beta pública v2.0.0-beta.1 · software gratuito para testes, código fechado, sem garantia.</div><div class="cols"><a href="../../docs/pt/introducao.html">Manual</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Segurança</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "Nada encontrado";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

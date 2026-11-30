@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backup, restauração e cópia · Manual do TinoDB</title>
+<meta name="description" content="BACKUP e RESTORE com o banco ligado, cifrados com AES-256-GCM, conferidos de ponta a ponta; backup automático; chave de recuperação; restauração em outra máquina; CLONE.">
+<meta property="og:title" content="Backup, restauração e cópia · Manual do TinoDB">
+<meta property="og:description" content="BACKUP e RESTORE com o banco ligado, cifrados com AES-256-GCM, conferidos de ponta a ponta; backup automático; chave de recuperação; restauração em outra máquina; CLONE.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../index.html#proposta" class="">Proposta</a>
+      <a href="../../index.html#download" class="">Download</a>
+      <a href="../../docs/pt/introducao.html" class="on">Manual</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../en/dba-backup.html" class="lang" hreflang="en">English</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Baixar a beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Manual">
+    <div class="search"><input type="search" id="busca" placeholder="Procurar no manual" autocomplete="off" aria-label="Procurar no manual"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Índice do manual <span>· Backup, restauração e cópia</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Começar</summary><ul><li><a href="introducao.html">O que é o TinoDB</a></li><li><a href="conceitos.html">Conceitos essenciais</a></li><li><a href="instalacao.html">Instalar e atualizar</a></li><li><a href="inicio-rapido.html">Do JSON à estrela em 10 minutos</a></li></ul></details><details class="navgroup"><summary>Usuário geral</summary><ul><li><a href="usuario-primeiros-passos.html">Primeiros passos (para quem nunca usou um banco)</a></li><li><a href="usuario-interface.html">Conhecendo a interface</a></li><li><a href="usuario-importar.html">Importar uma planilha ou arquivo</a></li><li><a href="usuario-consultar-sem-sql.html">Consultar sem escrever SQL</a></li><li><a href="usuario-graficos-dashboards.html">Gráficos, painel e dashboards</a></li><li><a href="usuario-conta-ajuda.html">Minha conta, idioma e ajuda</a></li></ul></details><details class="navgroup"><summary>Analista de dados</summary><ul><li><a href="analista-sql.html">Consultas SQL</a></li><li><a href="analista-busca-texto.html">Texto: ordem, acentos e busca</a></li><li><a href="analista-passado-duplicatas.html">Consultar o passado e tirar duplicatas</a></li><li><a href="analista-medidas-calendario.html">Medidas e calendário automático</a></li><li><a href="analista-views.html">Views e views materializadas</a></li><li><a href="analista-construtor-fluxo.html">Construtor visual em fluxo</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel e outras ferramentas</a></li></ul></details><details class="navgroup"><summary>Desenvolvedor</summary><ul><li><a href="dev-conexao.html">Conectar pelo protocolo Postgres</a></li><li><a href="dev-gravar.html">Gravar dados (INSERT)</a></li><li><a href="dev-api-http.html">API HTTP</a></li><li><a href="dev-alterar.html">Alterar, apagar e sincronizar dados</a></li><li><a href="dev-funcoes-gatilhos.html">Variáveis, funções e gatilhos</a></li><li><a href="dev-erros-transacoes.html">Erros, transações e cancelamento</a></li></ul></details><details class="navgroup"><summary>Engenheiro de dados</summary><ul><li><a href="eng-organizacao.html">Catálogos e seções</a></li><li><a href="eng-tabelas.html">Tabelas, tipos e regras de qualidade</a></li><li><a href="eng-explore-parse.html">Do JSON à estrela: EXPLORE e PARSE</a></li><li><a href="eng-eventos.html">Eventos de negócio: EMIT, BALANCE e CANCEL</a></li><li><a href="eng-copy.html">Importar e exportar arquivos (COPY)</a></li><li><a href="eng-alter.html">Mudar estrutura e regras (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Banco como código e otimização</a></li></ul></details><details class="navgroup" open><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Serviço e configuração</a></li><li><a href="dba-rede-tls.html">Rede e TLS</a></li><li><a href="dba-usuarios-seguranca.html">Usuários, papéis e segurança</a></li><li><a href="dba-backup.html" class="on" aria-current="page">Backup, restauração e cópia</a></li><li><a href="dba-manutencao.html">Lixeira e manutenção</a></li><li><a href="dba-monitoramento.html">Monitoramento e diagnóstico</a></li><li><a href="dba-atualizacao-problemas.html">Atualizar e resolver problemas</a></li></ul></details><details class="navgroup"><summary>Referência</summary><ul><li><a href="referencia-comandos.html">Todos os comandos (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuração e variáveis</a></li><li><a href="referencia-sys.html">Catálogo sys e tabelas do sistema</a></li><li><a href="limitacoes.html">Limitações da beta</a></li><li><a href="glossario.html">Glossário</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../index.html">Início</a> / <a href="introducao.html">Manual</a> / <span>DBA</span></nav>
+    <div class="betanote">Você está lendo o manual da <strong>beta pública 2.0</strong>. Comandos e telas podem mudar até a versão final.</div>
+    <article>
+      <h1>Backup, restauração e cópia</h1>
+      <p class="lead">BACKUP e RESTORE com o banco ligado, cifrados com AES-256-GCM, conferidos de ponta a ponta; backup automático; chave de recuperação; restauração em outra máquina; CLONE.</p>
+      <h2 id="comandos"><a class="anchor" href="#comandos" aria-hidden="true">#</a>Comandos</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">BACKUP</span> <span class="k">TO</span> <span class="s">&#x27;D:\backups\tudo.tinobak&#x27;</span>                     <span class="c">-- banco inteiro (inclui usuários e histórico)</span>
+<span class="k">BACKUP</span> <span class="k">CATALOG</span> vendas <span class="k">TO</span> <span class="s">&#x27;D:\backups\vendas.tinobak&#x27;</span>     <span class="c">-- ou SECTION vendas.loja, ou uma tabela</span>
+<span class="k">SHOW</span> <span class="k">BACKUP</span> <span class="s">&#x27;D:\backups\vendas.tinobak&#x27;</span>                  <span class="c">-- confere o arquivo e mostra o conteúdo</span>
+
+<span class="k">RESTORE</span> <span class="k">FROM</span> <span class="s">&#x27;D:\backups\tudo.tinobak&#x27;</span>                   <span class="c">-- tudo o que o arquivo tem</span>
+<span class="k">RESTORE</span> <span class="k">CATALOG</span> vendas <span class="k">FROM</span> <span class="s">&#x27;D:\backups\tudo.tinobak&#x27;</span>    <span class="c">-- só uma parte</span>
+<span class="k">RESTORE</span> vendas.fatos.itens <span class="k">FROM</span> <span class="s">&#x27;D:\backups\vendas.tinobak&#x27;</span> <span class="k">AS</span> vendas.fatos.itens_ontem   <span class="c">-- com outro nome</span>
+<span class="k">RESTORE</span> <span class="k">FROM</span> <span class="s">&#x27;D:\backups\tudo.tinobak&#x27;</span> <span class="k">KEY</span> <span class="s">&#x27;XXXX-XXXX-…&#x27;</span> <span class="c">-- em outra máquina, com a chave de recuperação</span>
+
+<span class="k">CLONE</span> <span class="k">CATALOG</span> vendas <span class="k">AS</span> vendas_dev                       <span class="c">-- cópia independente (também SECTION e TABLE)</span>
+<span class="k">SHOW</span> <span class="k">BACKUPS</span>                                             <span class="c">-- os backups automáticos</span>
+<span class="k">SHOW</span> <span class="k">RECOVERY</span> <span class="k">KEY</span>                                        <span class="c">-- mostra a chave de recuperação (DBA)</span></code></pre></div>
+<h2 id="como-funciona"><a class="anchor" href="#como-funciona" aria-hidden="true">#</a>Como funciona</h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Detalhe</th></tr></thead><tbody><tr><td>Com o banco ligado</td><td>Lê uma foto do banco inteiro no mesmo instante; gravações durante o backup seguem e ficam para o próximo</td></tr><tr><td>Conteúdo</td><td>Catálogos, seções, tabelas com os registros, índices de idempotência e <code>DEDUPE</code>, cancelamentos, regras, medidas e MVWs; no banco inteiro, também usuários (só o hash) e os logs do <code>sys</code></td></tr><tr><td>Não vão</td><td>Chaves da API (crie novas depois de restaurar em outra máquina) e dashboards do console (exporte-os)</td></tr><tr><td>Formato</td><td>Arquivo <code>.tinobak</code> comprimido, funciona em qualquer sistema</td></tr><tr><td>Criptografia</td><td>AES-256-GCM com a <strong>chave mestra</strong> do banco: no Windows, protegida pelo cofre do sistema (DPAPI); no Linux com serviço, selada pelo systemd (<code>systemd-creds</code>, TPM se houver); no modo portátil, arquivo que só o dono lê</td></tr><tr><td>Chave de recuperação</td><td>Aparece no primeiro backup: <strong>guarde fora do servidor</strong>. É ela que permite restaurar em outra máquina</td></tr><tr><td>Conferência</td><td>A última linha confere a quantidade de itens: arquivo cortado ou corrompido é recusado <strong>antes</strong> de qualquer mudança. O TinoDB nunca sobrescreve um backup</td></tr><tr><td>Restaurar por cima</td><td>O que existe hoje com o mesmo nome vai para a lixeira antes: o próprio <code>RESTORE</code> pode ser desfeito com <code>UNDROP</code></td></tr><tr><td>Restauração segura</td><td>O backup é testado numa cópia temporária antes de mexer no banco; um ponto de recuperação cifrado é guardado. Uma restauração interrompida bloqueia o banco (arquivo <code>restore-incomplete.json</code>) em vez de deixá-lo pela metade</td></tr><tr><td><code>AS</code></td><td>Restaura com outro nome; regras e MVWs passam a apontar para os nomes novos</td></tr><tr><td>Permissão</td><td>Só o DBA</td></tr></tbody></table></div>
+<h2 id="backup-automatico"><a class="anchor" href="#backup-automatico" aria-hidden="true">#</a>Backup automático</h2>
+<p>A cada <strong>2 horas</strong>, do banco inteiro, na pasta <code>backups</code> dos dados (ou <code>[backup] pasta</code>), guardando os <strong>12</strong> mais recentes. Se nada mudou, pula. Cada arquivo é <strong>relido inteiro</strong> logo depois de gravado; o que não passa vira <code>.tinobak.falhou</code> e vai para o log.</p>
+<div class="table-wrap"><table><thead><tr><th>Variável</th><th>Padrão</th></tr></thead><tbody><tr><td><code>TINO_BACKUP_PASTA</code></td><td><code>backups</code> dentro da pasta de dados (prefira outro disco)</td></tr><tr><td><code>TINO_BACKUP_HORAS</code></td><td><code>2</code> (<code>0</code> desliga)</td></tr><tr><td><code>TINO_BACKUP_MANTER</code></td><td><code>12</code></td></tr></tbody></table></div>
+<h2 id="recuperar-de-uma-restauracao-interrompida"><a class="anchor" href="#recuperar-de-uma-restauracao-interrompida" aria-hidden="true">#</a>Recuperar de uma restauração interrompida</h2>
+<ol><li>Pare a instância e preserve a pasta de dados inteira e o <code>restore-incomplete.json</code>.</li><li>Leia nele o caminho do ponto de recuperação; tenha a chave de recuperação à mão.</li><li>Suba outra instância com uma <strong>pasta de dados nova e vazia</strong> e portas privadas, e rode <code>RESTORE FROM &#x27;&lt;ponto&gt;&#x27; KEY &#x27;&lt;chave&gt;&#x27;</code>.</li><li>Confira tabelas, contagens, permissões e a publicação antes de redirecionar as aplicações.</li><li>Guarde a pasta afetada para investigação. Nunca apague o marcador só para "destravar".</li></ol>
+<div class="callout dica"><p class="callout-title">Dica</p><p>Teste a restauração de vez em quando numa máquina separada, com a chave de recuperação. Backup que nunca foi restaurado é só uma esperança.</p></div>
+    </article>
+    <nav class="prevnext"><a class="prev" href="dba-usuarios-seguranca.html"><small>Anterior</small>Usuários, papéis e segurança</a><a class="next" href="dba-manutencao.html"><small>Próximo</small>Lixeira e manutenção</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Encontrou um erro nesta página? Abra uma issue</a></p>
+  </main>
+  <aside class="toc" aria-label="Nesta página"><p>Nesta página</p><ul><li class="l2"><a href="#comandos">Comandos</a></li><li class="l2"><a href="#como-funciona">Como funciona</a></li><li class="l2"><a href="#backup-automatico">Backup automático</a></li><li class="l2"><a href="#recuperar-de-uma-restauracao-interrompida">Recuperar de uma restauração interrompida</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · beta pública v2.0.0-beta.1 · software gratuito para testes, código fechado, sem garantia.</div><div class="cols"><a href="../../docs/pt/introducao.html">Manual</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Segurança</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "Nada encontrado";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

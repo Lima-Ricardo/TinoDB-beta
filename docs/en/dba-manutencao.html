@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recycle bin and maintenance · TinoDB documentation</title>
+<meta name="description" content="The recycle bin with UNDROP, VACUUM, OPTIMIZE and SHOW STORAGE, and how to permanently erase personal data (GDPR/LGPD requests).">
+<meta property="og:title" content="Recycle bin and maintenance · TinoDB documentation">
+<meta property="og:description" content="The recycle bin with UNDROP, VACUUM, OPTIMIZE and SHOW STORAGE, and how to permanently erase personal data (GDPR/LGPD requests).">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../en/index.html#proposta" class="">Why TinoDB</a>
+      <a href="../../en/index.html#download" class="">Download</a>
+      <a href="../../docs/en/introducao.html" class="on">Docs</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../pt/dba-manutencao.html" class="lang" hreflang="pt">Português</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download the beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Docs">
+    <div class="search"><input type="search" id="busca" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Docs contents <span>· Recycle bin and maintenance</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Get started</summary><ul><li><a href="introducao.html">What is TinoDB</a></li><li><a href="conceitos.html">Core concepts</a></li><li><a href="instalacao.html">Install and upgrade</a></li><li><a href="inicio-rapido.html">From JSON to star schema in 10 minutes</a></li></ul></details><details class="navgroup"><summary>General user</summary><ul><li><a href="usuario-primeiros-passos.html">First steps (if you have never used a database)</a></li><li><a href="usuario-interface.html">Getting to know the console</a></li><li><a href="usuario-importar.html">Import a spreadsheet or file</a></li><li><a href="usuario-consultar-sem-sql.html">Query without writing SQL</a></li><li><a href="usuario-graficos-dashboards.html">Charts, board and dashboards</a></li><li><a href="usuario-conta-ajuda.html">My account, language and help</a></li></ul></details><details class="navgroup"><summary>Data analyst</summary><ul><li><a href="analista-sql.html">SQL queries</a></li><li><a href="analista-busca-texto.html">Text: ordering, accents and search</a></li><li><a href="analista-passado-duplicatas.html">Query the past and remove duplicates</a></li><li><a href="analista-medidas-calendario.html">Measures and automatic calendar</a></li><li><a href="analista-views.html">Views and materialized views</a></li><li><a href="analista-construtor-fluxo.html">Visual flow builder</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel and other tools</a></li></ul></details><details class="navgroup"><summary>Developer</summary><ul><li><a href="dev-conexao.html">Connect over the Postgres protocol</a></li><li><a href="dev-gravar.html">Write data (INSERT)</a></li><li><a href="dev-api-http.html">HTTP API</a></li><li><a href="dev-alterar.html">Update, delete and sync data</a></li><li><a href="dev-funcoes-gatilhos.html">Variables, functions and triggers</a></li><li><a href="dev-erros-transacoes.html">Errors, transactions and cancellation</a></li></ul></details><details class="navgroup"><summary>Data engineer</summary><ul><li><a href="eng-organizacao.html">Catalogs and sections</a></li><li><a href="eng-tabelas.html">Tables, types and quality rules</a></li><li><a href="eng-explore-parse.html">From JSON to star schema: EXPLORE and PARSE</a></li><li><a href="eng-eventos.html">Business events: EMIT, BALANCE and CANCEL</a></li><li><a href="eng-copy.html">Import and export files (COPY)</a></li><li><a href="eng-alter.html">Change structure and rules (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Database as code and tuning</a></li></ul></details><details class="navgroup" open><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Service and configuration</a></li><li><a href="dba-rede-tls.html">Network and TLS</a></li><li><a href="dba-usuarios-seguranca.html">Users, roles and security</a></li><li><a href="dba-backup.html">Backup, restore and clone</a></li><li><a href="dba-manutencao.html" class="on" aria-current="page">Recycle bin and maintenance</a></li><li><a href="dba-monitoramento.html">Monitoring and diagnostics</a></li><li><a href="dba-atualizacao-problemas.html">Upgrade and troubleshooting</a></li></ul></details><details class="navgroup"><summary>Reference</summary><ul><li><a href="referencia-comandos.html">All commands (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuration and variables</a></li><li><a href="referencia-sys.html">The sys catalog and system tables</a></li><li><a href="limitacoes.html">Beta limitations</a></li><li><a href="glossario.html">Glossary</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../en/index.html">Home</a> / <a href="introducao.html">Docs</a> / <span>DBA</span></nav>
+    <div class="betanote">You are reading the docs for the <strong>2.0 public beta</strong>. Commands and screens may change before the final release.</div>
+    <article>
+      <h1>Recycle bin and maintenance</h1>
+      <p class="lead">The recycle bin with UNDROP, VACUUM, OPTIMIZE and SHOW STORAGE, and how to permanently erase personal data (GDPR/LGPD requests).</p>
+      <h2 id="recycle-bin-undrop"><a class="anchor" href="#recycle-bin-undrop" aria-hidden="true">#</a>Recycle bin: <code>UNDROP</code></h2>
+<p>No <code>DROP</code> deletes immediately: the object goes to the recycle bin, with its records.</p>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">DROP</span> <span class="k">TABLE</span> vendas.fatos.itens <span class="k">CASCADE</span>
+<span class="c">-- table dropped; 1 PARSE rule removed; 1 MVW dropped (can be undone with UNDROP for 7 days)</span>
+
+<span class="k">SHOW</span> <span class="k">DROPPED</span>
+<span class="k">UNDROP</span> <span class="k">TABLE</span> vendas.fatos.itens      <span class="c">-- comes back with the rule and MVW that left with it</span>
+<span class="k">UNDROP</span> <span class="k">SECTION</span> vendas.fatos
+<span class="k">UNDROP</span> <span class="k">CATALOG</span> vendas
+<span class="k">UNDROP</span> <span class="k">MEASURE</span> vendas.fatos.receita
+<span class="k">UNDROP</span> <span class="k">MVW</span> vendas.fatos.resumo
+<span class="k">UNDROP</span> <span class="k">VIEW</span> vendas.cadastro.ativos
+<span class="k">UNDROP</span> <span class="k">FUNCTION</span> vendas.fatos.faixa</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Rule</th><th>Behavior</th></tr></thead><tbody><tr><td>Group</td><td>Undoing a <code>DROP … CASCADE</code> brings back everything that left in that command</td></tr><tr><td>Nothing half done</td><td>If another object already has the name, it refuses and explains</td></tr><tr><td>Latest</td><td>If the same name was dropped more than once, the latest comes back</td></tr><tr><td>Retention</td><td>7 days (<code>TINO_LIXEIRA_DIAS</code>); afterwards the batch (hourly) or <code>VACUUM</code> deletes permanently</td></tr><tr><td>Permission</td><td>Whoever could drop can undo; sections and catalogs, DBA only</td></tr></tbody></table></div>
+<p>In the console: <strong>Administration → Recycle bin</strong> (<strong>Undo</strong> button).</p>
+<h2 id="show-storage-vacuum-optimize"><a class="anchor" href="#show-storage-vacuum-optimize" aria-hidden="true">#</a><code>SHOW STORAGE</code>, <code>VACUUM</code>, <code>OPTIMIZE</code></h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">SHOW</span> <span class="k">STORAGE</span>                                   <span class="c">-- all tables (DBA)</span>
+<span class="k">SHOW</span> <span class="k">STORAGE</span> <span class="k">CATALOG</span> vendas                    <span class="c">-- or SECTION vendas.loja, or a table</span>
+
+<span class="k">VACUUM</span> <span class="k">DRY</span> <span class="k">RUN</span>                                 <span class="c">-- only lists what would be deleted</span>
+<span class="k">VACUUM</span>                                         <span class="c">-- whole database</span>
+<span class="k">VACUUM</span> <span class="k">CATALOG</span> vendas                          <span class="c">-- or SECTION, or a table</span>
+<span class="k">VACUUM</span> <span class="k">RETAIN</span> <span class="n">2</span> <span class="k">DAYS</span>                           <span class="c">-- different retention for the bin and history</span>
+<span class="k">VACUUM</span> <span class="k">RETAIN</span> <span class="n">0</span> <span class="k">DAYS</span>                           <span class="c">-- empties bin and history of ALL tables</span>
+
+<span class="k">OPTIMIZE</span> vendas.fatos.itens <span class="k">ORDER</span> <span class="k">BY</span> (data)    <span class="c">-- see Database as code and tuning</span></code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>What it does</th><th>Who</th></tr></thead><tbody><tr><td><code>SHOW STORAGE</code></td><td>Per table and MVW: type, rows, files, size in analytics and in the write engine, ordering</td><td>Catalog reader; without reach, DBA</td></tr><tr><td><code>VACUUM</code></td><td>Removes unused analytics files (old versions, leftovers, temp files), compacts the write engine and removes ownerless table spaces. Locks the batch while it runs</td><td>DBA</td></tr><tr><td><code>OPTIMIZE</code></td><td>Merges a table's files into one and compacts the write engine</td><td>Engineer; whole database, DBA</td></tr></tbody></table></div>
+<figure><a href="../../assets/img/en/storage.jpg" target="_blank" rel="noopener"><img src="../../assets/img/en/storage.jpg" alt="Storage per table, with VACUUM and OPTIMIZE" loading="lazy"></a><figcaption>Storage per table, with VACUUM and OPTIMIZE</figcaption></figure>
+<p>In 2.0, the write engine compresses compacted data with <strong>ZSTD</strong>: after a <code>VACUUM</code> or <code>OPTIMIZE</code>, the write engine's space drops considerably (−42% measured on API orders).</p>
+<h2 id="personal-data-permanent-erasure"><a class="anchor" href="#personal-data-permanent-erasure" aria-hidden="true">#</a>Personal data: permanent erasure</h2>
+<p><code>DELETE</code> removes the record from queries, but it stays 7 days in the change log (for <code>AS OF</code> and <code>UNDELETE</code>) and in backups. For an erasure request:</p>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">DELETE</span> <span class="k">FROM</span> vendas.cadastro.clientes <span class="k">WHERE</span> cpf = <span class="s">&#x27;…&#x27;</span>
+<span class="k">VACUUM</span> <span class="k">RETAIN</span> <span class="n">0</span> <span class="k">DAYS</span>     <span class="c">-- permanently deletes history, deleted rows and the bin (of all tables)</span></code></pre></div>
+<p>Old backups still contain the person until they rotate out (12 backups every 2 hours = 1 day, by default); delete them earlier if the request requires it. Compliance decisions belong to the data controller; the database provides the tools.</p>
+    </article>
+    <nav class="prevnext"><a class="prev" href="dba-backup.html"><small>Previous</small>Backup, restore and clone</a><a class="next" href="dba-monitoramento.html"><small>Next</small>Monitoring and diagnostics</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Found a problem on this page? Open an issue</a></p>
+  </main>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#recycle-bin-undrop">Recycle bin: UNDROP</a></li><li class="l2"><a href="#show-storage-vacuum-optimize">SHOW STORAGE, VACUUM, OPTIMIZE</a></li><li class="l2"><a href="#personal-data-permanent-erasure">Personal data: permanent erasure</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · public beta v2.0.0-beta.1 · free software for testing, closed source, no warranty.</div><div class="cols"><a href="../../docs/en/introducao.html">Docs</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Security</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "No results";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write data (INSERT) · TinoDB documentation</title>
+<meta name="description" content="The ways to write (JSON, list, NDJSON, standard INSERT), what the response reports, idempotency, automatic identifiers, durability and quarantine.">
+<meta property="og:title" content="Write data (INSERT) · TinoDB documentation">
+<meta property="og:description" content="The ways to write (JSON, list, NDJSON, standard INSERT), what the response reports, idempotency, automatic identifiers, durability and quarantine.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../en/index.html#proposta" class="">Why TinoDB</a>
+      <a href="../../en/index.html#download" class="">Download</a>
+      <a href="../../docs/en/introducao.html" class="on">Docs</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../pt/dev-gravar.html" class="lang" hreflang="pt">Português</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download the beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Docs">
+    <div class="search"><input type="search" id="busca" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Docs contents <span>· Write data (INSERT)</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Get started</summary><ul><li><a href="introducao.html">What is TinoDB</a></li><li><a href="conceitos.html">Core concepts</a></li><li><a href="instalacao.html">Install and upgrade</a></li><li><a href="inicio-rapido.html">From JSON to star schema in 10 minutes</a></li></ul></details><details class="navgroup"><summary>General user</summary><ul><li><a href="usuario-primeiros-passos.html">First steps (if you have never used a database)</a></li><li><a href="usuario-interface.html">Getting to know the console</a></li><li><a href="usuario-importar.html">Import a spreadsheet or file</a></li><li><a href="usuario-consultar-sem-sql.html">Query without writing SQL</a></li><li><a href="usuario-graficos-dashboards.html">Charts, board and dashboards</a></li><li><a href="usuario-conta-ajuda.html">My account, language and help</a></li></ul></details><details class="navgroup"><summary>Data analyst</summary><ul><li><a href="analista-sql.html">SQL queries</a></li><li><a href="analista-busca-texto.html">Text: ordering, accents and search</a></li><li><a href="analista-passado-duplicatas.html">Query the past and remove duplicates</a></li><li><a href="analista-medidas-calendario.html">Measures and automatic calendar</a></li><li><a href="analista-views.html">Views and materialized views</a></li><li><a href="analista-construtor-fluxo.html">Visual flow builder</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel and other tools</a></li></ul></details><details class="navgroup" open><summary>Developer</summary><ul><li><a href="dev-conexao.html">Connect over the Postgres protocol</a></li><li><a href="dev-gravar.html" class="on" aria-current="page">Write data (INSERT)</a></li><li><a href="dev-api-http.html">HTTP API</a></li><li><a href="dev-alterar.html">Update, delete and sync data</a></li><li><a href="dev-funcoes-gatilhos.html">Variables, functions and triggers</a></li><li><a href="dev-erros-transacoes.html">Errors, transactions and cancellation</a></li></ul></details><details class="navgroup"><summary>Data engineer</summary><ul><li><a href="eng-organizacao.html">Catalogs and sections</a></li><li><a href="eng-tabelas.html">Tables, types and quality rules</a></li><li><a href="eng-explore-parse.html">From JSON to star schema: EXPLORE and PARSE</a></li><li><a href="eng-eventos.html">Business events: EMIT, BALANCE and CANCEL</a></li><li><a href="eng-copy.html">Import and export files (COPY)</a></li><li><a href="eng-alter.html">Change structure and rules (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Database as code and tuning</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Service and configuration</a></li><li><a href="dba-rede-tls.html">Network and TLS</a></li><li><a href="dba-usuarios-seguranca.html">Users, roles and security</a></li><li><a href="dba-backup.html">Backup, restore and clone</a></li><li><a href="dba-manutencao.html">Recycle bin and maintenance</a></li><li><a href="dba-monitoramento.html">Monitoring and diagnostics</a></li><li><a href="dba-atualizacao-problemas.html">Upgrade and troubleshooting</a></li></ul></details><details class="navgroup"><summary>Reference</summary><ul><li><a href="referencia-comandos.html">All commands (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuration and variables</a></li><li><a href="referencia-sys.html">The sys catalog and system tables</a></li><li><a href="limitacoes.html">Beta limitations</a></li><li><a href="glossario.html">Glossary</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../en/index.html">Home</a> / <a href="introducao.html">Docs</a> / <span>Developer</span></nav>
+    <div class="betanote">You are reading the docs for the <strong>2.0 public beta</strong>. Commands and screens may change before the final release.</div>
+    <article>
+      <h1>Write data (INSERT)</h1>
+      <p class="lead">The ways to write (JSON, list, NDJSON, standard INSERT), what the response reports, idempotency, automatic identifiers, durability and quarantine.</p>
+      <h2 id="ways-to-write"><a class="anchor" href="#ways-to-write" aria-hidden="true">#</a>Ways to write</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">INSERT</span> <span class="k">INTO</span> ingestao.api.pedidos <span class="k">VALUE</span> { <span class="s">&quot;pedido_id&quot;</span>: <span class="s">&quot;PC-1&quot;</span>, <span class="s">&quot;valor&quot;</span>: <span class="n">10.5</span> }          <span class="c">-- one JSON</span>
+<span class="k">INSERT</span> <span class="k">INTO</span> ingestao.api.pedidos <span class="k">VALUES</span> [ { <span class="s">&quot;pedido_id&quot;</span>: <span class="s">&quot;PC-2&quot;</span> }, { <span class="s">&quot;pedido_id&quot;</span>: <span class="s">&quot;PC-3&quot;</span> } ]  <span class="c">-- list</span>
+<span class="k">INSERT</span> <span class="k">BULK</span> <span class="k">INTO</span> ingestao.api.pedidos <span class="k">FROM</span> <span class="s">&#x27;C:/data/pedidos.ndjson&#x27;</span>                      <span class="c">-- one JSON per line</span>
+<span class="k">INSERT</span> <span class="k">INTO</span> vendas.cadastro.produtos (produto_id, descricao, preco) <span class="k">VALUES</span> (<span class="s">&#x27;P99&#x27;</span>, <span class="s">&#x27;Fermento C&#x27;</span>, <span class="n">12.50</span>), (<span class="s">&#x27;P98&#x27;</span>, <span class="s">&#x27;Coalho&#x27;</span>, <span class="n">8</span>)</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Form</th><th>When</th></tr></thead><tbody><tr><td><code>VALUE {…}</code></td><td>One document</td></tr><tr><td><code>VALUES [ … ]</code></td><td>Several documents at once</td></tr><tr><td><code>INSERT BULK … FROM &#x27;file&#x27;</code></td><td>NDJSON file on the server; a broken line is rejected (with its number) and the rest go in</td></tr><tr><td><code>INSERT INTO t (a, b) VALUES (…)</code></td><td>Standard SQL (drivers, tools); quoted text becomes the column type (<code>&#x27;42&#x27;</code> in an <code>INT</code>)</td></tr><tr><td>HTTP API</td><td>Applications without a Postgres driver: <a href="dev-api-http.html">HTTP API</a></td></tr><tr><td><code>COPY … FROM</code></td><td>CSV, Excel, Parquet, JSON files: <a href="eng-copy.html">Import and export</a></td></tr></tbody></table></div>
+<h2 id="what-the-response-reports"><a class="anchor" href="#what-the-response-reports" aria-hidden="true">#</a>What the response reports</h2>
+<div class="table-wrap"><table><thead><tr><th>Counter</th><th>Meaning</th></tr></thead><tbody><tr><td><strong>written</strong> (<em>gravados</em>)</td><td>New records</td></tr><tr><td><strong>updated</strong> (<em>atualizados</em>)</td><td>Dimensions that changed (resent with different data)</td></tr><tr><td><strong>unchanged</strong> (<em>inalterados</em>)</td><td>Dimensions resent identical (not rewritten or republished)</td></tr><tr><td><strong>repeated</strong> (<em>repetidos</em>)</td><td>Idempotency: the same record already existed (returns the id of the first write)</td></tr><tr><td><strong>rejected</strong> (<em>recusados</em>)</td><td>Failed the rules; the reason is in the message and the record goes to <code>sys.log.quarentena</code></td></tr></tbody></table></div>
+<p>The response also lists what the <strong>rules</strong> generated: new dimension rows and new fact rows (and rejected fact rows, with the reason).</p>
+<h2 id="identifiers"><a class="anchor" href="#identifiers" aria-hidden="true">#</a>Identifiers</h2>
+<div class="table-wrap"><table><thead><tr><th>Declaration</th><th>Behavior</th></tr></thead><tbody><tr><td><code>_id GUID AUTO</code></td><td>UUIDv7 generated by the database, time-ordered</td></tr><tr><td><code>id ID AUTO</code> (or <code>INT AUTO</code>)</td><td>Sequence 1, 2, 3…; a supplied value makes the sequence continue after it</td></tr><tr><td><code>PRIMARY KEY</code></td><td>The field identifies the record (implies <code>NOT NULL</code>)</td></tr><tr><td>Nothing declared</td><td>The database generates an <code>_id</code> for each record</td></tr></tbody></table></div>
+<h2 id="idempotency-and-resending"><a class="anchor" href="#idempotency-and-resending" aria-hidden="true">#</a>Idempotency and resending</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">CREATE</span> <span class="k">FACT</span> ingestao.api.pedidos (_id <span class="k">GUID</span> <span class="k">AUTO</span>, pedido_id <span class="k">STRING</span> <span class="k">NOT</span> <span class="k">NULL</span>) <span class="k">IDEMPOTENT</span> <span class="k">BY</span> (pedido_id)</code></pre></div>
+<p>With <code>IDEMPOTENT BY</code>, resending the same <code>pedido_id</code> counts as <strong>repeated</strong> and does not duplicate, even with concurrent sends. Dimensions with a <code>PRIMARY KEY</code> update instead of duplicating. For facts with no natural key (sensors), use <code>DEDUPE EXACT</code> (<a href="eng-tabelas.html">Tables, types and rules</a>).</p>
+<h2 id="durability"><a class="anchor" href="#durability" aria-hidden="true">#</a>Durability</h2>
+<p>Every write command <strong>only replies after the record is on disk</strong> (fsync). If the connection drops with no reply, resend: the key and <code>IDEMPOTENT BY</code> prevent duplicates. Each record is written <strong>together</strong> with the rows and dimensions its rules generate (atomic batch): in a power loss, either everything is in or nothing is.</p>
+<h2 id="when-data-becomes-visible"><a class="anchor" href="#when-data-becomes-visible" aria-hidden="true">#</a>When data becomes visible</h2>
+<p>The write is immediate; queries read the analytics layer, published every <strong>20 s</strong>. To read right after writing, run <code>REFRESH</code>.</p>
+<h2 id="good-practices"><a class="anchor" href="#good-practices" aria-hidden="true">#</a>Good practices</h2>
+<ul><li>Batches of <strong>100 to 1,000 records</strong> per call beat one by one.</li><li>Landing area with <code>IDEMPOTENT BY</code>; dimensions with a <code>PRIMARY KEY</code>.</li><li>Quality rules (<code>NOT NULL</code>, <code>CHECK</code>, <code>IN</code>, <code>PATTERN</code>, <code>REF</code>) on the table: failures go to quarantine without dropping the batch.</li><li>Check <code>rejected</code> in the response and review <code>sys.log.quarentena</code> regularly.</li></ul>
+    </article>
+    <nav class="prevnext"><a class="prev" href="dev-conexao.html"><small>Previous</small>Connect over the Postgres protocol</a><a class="next" href="dev-api-http.html"><small>Next</small>HTTP API</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Found a problem on this page? Open an issue</a></p>
+  </main>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#ways-to-write">Ways to write</a></li><li class="l2"><a href="#what-the-response-reports">What the response reports</a></li><li class="l2"><a href="#identifiers">Identifiers</a></li><li class="l2"><a href="#idempotency-and-resending">Idempotency and resending</a></li><li class="l2"><a href="#durability">Durability</a></li><li class="l2"><a href="#when-data-becomes-visible">When data becomes visible</a></li><li class="l2"><a href="#good-practices">Good practices</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · public beta v2.0.0-beta.1 · free software for testing, closed source, no warranty.</div><div class="cols"><a href="../../docs/en/introducao.html">Docs</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Security</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "No results";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

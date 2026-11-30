@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serviço e configuração · Manual do TinoDB</title>
+<meta name="description" content="Rodar o TinoDB como serviço no Windows e no Linux, onde fica cada arquivo, e o tino.toml com todas as proteções do servidor.">
+<meta property="og:title" content="Serviço e configuração · Manual do TinoDB">
+<meta property="og:description" content="Rodar o TinoDB como serviço no Windows e no Linux, onde fica cada arquivo, e o tino.toml com todas as proteções do servidor.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../index.html#proposta" class="">Proposta</a>
+      <a href="../../index.html#download" class="">Download</a>
+      <a href="../../docs/pt/introducao.html" class="on">Manual</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../en/dba-servico-config.html" class="lang" hreflang="en">English</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Baixar a beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Manual">
+    <div class="search"><input type="search" id="busca" placeholder="Procurar no manual" autocomplete="off" aria-label="Procurar no manual"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Índice do manual <span>· Serviço e configuração</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Começar</summary><ul><li><a href="introducao.html">O que é o TinoDB</a></li><li><a href="conceitos.html">Conceitos essenciais</a></li><li><a href="instalacao.html">Instalar e atualizar</a></li><li><a href="inicio-rapido.html">Do JSON à estrela em 10 minutos</a></li></ul></details><details class="navgroup"><summary>Usuário geral</summary><ul><li><a href="usuario-primeiros-passos.html">Primeiros passos (para quem nunca usou um banco)</a></li><li><a href="usuario-interface.html">Conhecendo a interface</a></li><li><a href="usuario-importar.html">Importar uma planilha ou arquivo</a></li><li><a href="usuario-consultar-sem-sql.html">Consultar sem escrever SQL</a></li><li><a href="usuario-graficos-dashboards.html">Gráficos, painel e dashboards</a></li><li><a href="usuario-conta-ajuda.html">Minha conta, idioma e ajuda</a></li></ul></details><details class="navgroup"><summary>Analista de dados</summary><ul><li><a href="analista-sql.html">Consultas SQL</a></li><li><a href="analista-busca-texto.html">Texto: ordem, acentos e busca</a></li><li><a href="analista-passado-duplicatas.html">Consultar o passado e tirar duplicatas</a></li><li><a href="analista-medidas-calendario.html">Medidas e calendário automático</a></li><li><a href="analista-views.html">Views e views materializadas</a></li><li><a href="analista-construtor-fluxo.html">Construtor visual em fluxo</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel e outras ferramentas</a></li></ul></details><details class="navgroup"><summary>Desenvolvedor</summary><ul><li><a href="dev-conexao.html">Conectar pelo protocolo Postgres</a></li><li><a href="dev-gravar.html">Gravar dados (INSERT)</a></li><li><a href="dev-api-http.html">API HTTP</a></li><li><a href="dev-alterar.html">Alterar, apagar e sincronizar dados</a></li><li><a href="dev-funcoes-gatilhos.html">Variáveis, funções e gatilhos</a></li><li><a href="dev-erros-transacoes.html">Erros, transações e cancelamento</a></li></ul></details><details class="navgroup"><summary>Engenheiro de dados</summary><ul><li><a href="eng-organizacao.html">Catálogos e seções</a></li><li><a href="eng-tabelas.html">Tabelas, tipos e regras de qualidade</a></li><li><a href="eng-explore-parse.html">Do JSON à estrela: EXPLORE e PARSE</a></li><li><a href="eng-eventos.html">Eventos de negócio: EMIT, BALANCE e CANCEL</a></li><li><a href="eng-copy.html">Importar e exportar arquivos (COPY)</a></li><li><a href="eng-alter.html">Mudar estrutura e regras (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Banco como código e otimização</a></li></ul></details><details class="navgroup" open><summary>DBA</summary><ul><li><a href="dba-servico-config.html" class="on" aria-current="page">Serviço e configuração</a></li><li><a href="dba-rede-tls.html">Rede e TLS</a></li><li><a href="dba-usuarios-seguranca.html">Usuários, papéis e segurança</a></li><li><a href="dba-backup.html">Backup, restauração e cópia</a></li><li><a href="dba-manutencao.html">Lixeira e manutenção</a></li><li><a href="dba-monitoramento.html">Monitoramento e diagnóstico</a></li><li><a href="dba-atualizacao-problemas.html">Atualizar e resolver problemas</a></li></ul></details><details class="navgroup"><summary>Referência</summary><ul><li><a href="referencia-comandos.html">Todos os comandos (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuração e variáveis</a></li><li><a href="referencia-sys.html">Catálogo sys e tabelas do sistema</a></li><li><a href="limitacoes.html">Limitações da beta</a></li><li><a href="glossario.html">Glossário</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../index.html">Início</a> / <a href="introducao.html">Manual</a> / <span>DBA</span></nav>
+    <div class="betanote">Você está lendo o manual da <strong>beta pública 2.0</strong>. Comandos e telas podem mudar até a versão final.</div>
+    <article>
+      <h1>Serviço e configuração</h1>
+      <p class="lead">Rodar o TinoDB como serviço no Windows e no Linux, onde fica cada arquivo, e o tino.toml com todas as proteções do servidor.</p>
+      <h2 id="servico"><a class="anchor" href="#servico" aria-hidden="true">#</a>Serviço</h2>
+<div class="codebox"><div class="codebar"><span>PowerShell</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-powershell">tino servico instalar            <span class="c"># Windows: PowerShell como administrador · Linux: sudo</span>
+tino servico status
+tino servico parar
+tino servico iniciar
+tino servico remover             <span class="c"># remove o serviço; dados e configuração ficam</span></code></pre></div>
+<p>O instalador do Windows e os pacotes <code>.deb</code>/<code>.rpm</code> já instalam o serviço. <code>tino servico instalar --dados D:\TinoDB</code> escolhe a pasta de dados na primeira instalação.</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Windows</th><th>Linux</th></tr></thead><tbody><tr><td>Serviço</td><td><code>TinoDB</code> (Serviços do Windows), início automático</td><td><code>tinodb.service</code> (systemd)</td></tr><tr><td>Conta</td><td><code>NT SERVICE\TinoDB</code> (virtual, sem senha, privilégio mínimo)</td><td>usuário de sistema <code>tinodb</code>, sem login</td></tr><tr><td>Configuração</td><td><code>C:\ProgramData\TinoDB\tino.toml</code></td><td><code>/etc/tinodb/tino.toml</code> (root escreve, o serviço lê)</td></tr><tr><td>Dados</td><td><code>C:\ProgramData\TinoDB\dados</code> (sistema, administradores e o serviço)</td><td><code>/var/lib/tinodb</code> (700, usuário <code>tinodb</code>)</td></tr><tr><td>Log</td><td><code>C:\ProgramData\TinoDB\logs\tinodb.log</code> (gira a cada 20 MB, guarda 5)</td><td><code>journalctl -u tinodb</code></td></tr><tr><td>Se cair</td><td>Reinicia após 5 s, 30 s e 2 min</td><td>Reinicia após 5 s</td></tr><tr><td>Proteções</td><td>Pasta de dados fechada aos demais usuários</td><td>Sistema de arquivos só leitura fora dos dados, sem novos privilégios, <code>/home</code> invisível</td></tr></tbody></table></div>
+<p>Instalar sobre uma pasta que já tem dados repassa a chave mestra dos backups para a conta do serviço.</p>
+<h2 id="tino-toml"><a class="anchor" href="#tino-toml" aria-hidden="true">#</a><code>tino.toml</code></h2>
+<p>Tudo é opcional: o que não estiver no arquivo usa o padrão. Uma <strong>variável de ambiente</strong> (ex.: <code>TINO_PORTA=9000</code>) vale mais que o arquivo.</p>
+<div class="codebox"><div class="codebar"><span>tino.toml</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-toml">[dados]
+pasta = <span class="s">&quot;D:\\TinoDB\\dados&quot;</span>
+bloquear_gravacao_disco_pct = <span class="n">90</span>   <span class="c"># disco acima disso: gravações recusadas, consultas seguem</span>
+
+[rede]
+endereco = <span class="s">&quot;127.0.0.1&quot;</span>             <span class="c"># só este computador; &quot;0.0.0.0&quot; abre para a rede</span>
+porta = <span class="n">8466</span>                       <span class="c"># conector Postgres (Power BI)</span>
+porta_interface = <span class="n">8467</span>             <span class="c"># interface e API HTTP</span>
+permitir = [<span class="s">&quot;192.168.0.0/16&quot;</span>]      <span class="c"># quem pode conectar; o próprio computador sempre pode</span>
+conexoes_maximas = <span class="n">200</span>
+sessao_ociosa_minutos = <span class="n">480</span>
+
+[tls]
+nomes = [<span class="s">&quot;bd.empresa.local&quot;</span>]       <span class="c"># nomes/IPs do servidor no certificado local</span>
+
+[consultas]
+tempo_maximo_segundos = <span class="n">300</span>
+memoria_maxima_mb = <span class="n">0</span>              <span class="c"># 0 = metade da RAM</span>
+
+[backup]
+pasta = <span class="s">&quot;E:\\backups\\tinodb&quot;</span>      <span class="c"># de preferência outro disco</span>
+intervalo_horas = <span class="n">2</span>
+
+[log]
+arquivo = <span class="s">&quot;logs\\tinodb.log&quot;</span>       <span class="c"># relativo à pasta deste arquivo</span>
+tamanho_maximo_mb = <span class="n">20</span>
+
+[monitor]
+dias = <span class="n">30</span>
+
+[api]
+requisicoes_por_minuto = <span class="n">600</span>
+tamanho_maximo_mb = <span class="n">32</span>
+
+[primeiro_dba]
+usuario = <span class="s">&quot;dba@empresa.com&quot;</span>
+senha_arquivo = <span class="s">&quot;senha_dba.txt&quot;</span>    <span class="c"># a senha nunca vai no arquivo</span></code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Comando</th><th>Para quê</th></tr></thead><tbody><tr><td><code>tino config</code></td><td>O valor em vigor de cada chave e de onde veio (arquivo, variável ou padrão)</td></tr><tr><td><code>tino config exemplo</code></td><td>Modelo comentado com todas as chaves</td></tr><tr><td><code>tino config criar [caminho]</code></td><td>Grava o modelo num <code>tino.toml</code> (não sobrescreve)</td></tr><tr><td><code>tino --config C:\caminho\tino.toml servir</code></td><td>Usa um arquivo específico</td></tr></tbody></table></div>
+<p><strong>Onde o arquivo é procurado:</strong> <code>--config</code>, a variável <code>TINO_CONFIG</code>, a pasta atual, a pasta do executável e a pasta do sistema (<code>C:\ProgramData\TinoDB</code> ou <code>/etc/tinodb</code>). Chave desconhecida, tipo errado ou valor fora do limite <strong>param a abertura</strong> com a explicação: um erro de digitação nunca é ignorado.</p>
+<p>A tabela completa de chaves e variáveis está em <a href="referencia-configuracao.html">Configuração e variáveis</a>.</p>
+<h2 id="protecoes-do-servidor-ligadas-por-padrao"><a class="anchor" href="#protecoes-do-servidor-ligadas-por-padrao" aria-hidden="true">#</a>Proteções do servidor (ligadas por padrão)</h2>
+<div class="table-wrap"><table><thead><tr><th>Proteção</th><th>Padrão</th><th>O que evita</th></tr></thead><tbody><tr><td>Tempo máximo por consulta</td><td>300 s</td><td>Consulta que roda para sempre (cada sessão pode baixar com <code>SET statement_timeout</code>)</td></tr><tr><td>Memória das consultas</td><td>Metade da RAM (respeita o limite do contêiner)</td><td>O excedente usa disco temporário; a que não cabe é recusada sem derrubar o banco</td></tr><tr><td>Conexões</td><td>200</td><td>A seguinte é recusada com aviso</td></tr><tr><td>Sessão ociosa</td><td>480 min</td><td>Conexões esquecidas abertas</td></tr><tr><td>Disco</td><td>90%</td><td>Gravações recusadas; consultas seguem</td></tr><tr><td>Log</td><td>20 MB, guarda 5</td><td>Log enchendo o disco</td></tr></tbody></table></div>
+    </article>
+    <nav class="prevnext"><a class="prev" href="eng-codigo-otimizacao.html"><small>Anterior</small>Banco como código e otimização</a><a class="next" href="dba-rede-tls.html"><small>Próximo</small>Rede e TLS</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Encontrou um erro nesta página? Abra uma issue</a></p>
+  </main>
+  <aside class="toc" aria-label="Nesta página"><p>Nesta página</p><ul><li class="l2"><a href="#servico">Serviço</a></li><li class="l2"><a href="#tino-toml">tino.toml</a></li><li class="l2"><a href="#protecoes-do-servidor-ligadas-por-padrao">Proteções do servidor (ligadas por padrão)</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · beta pública v2.0.0-beta.1 · software gratuito para testes, código fechado, sem garantia.</div><div class="cols"><a href="../../docs/pt/introducao.html">Manual</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Segurança</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "Nada encontrado";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

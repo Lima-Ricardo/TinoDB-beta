@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upgrade and troubleshooting · TinoDB documentation</title>
+<meta name="description" content="Upgrading safely (data format, migration, rollback), reopening after a crash, tino diagnostico, the logs and a troubleshooting guide.">
+<meta property="og:title" content="Upgrade and troubleshooting · TinoDB documentation">
+<meta property="og:description" content="Upgrading safely (data format, migration, rollback), reopening after a crash, tino diagnostico, the logs and a troubleshooting guide.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../en/index.html#proposta" class="">Why TinoDB</a>
+      <a href="../../en/index.html#download" class="">Download</a>
+      <a href="../../docs/en/introducao.html" class="on">Docs</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../pt/dba-atualizacao-problemas.html" class="lang" hreflang="pt">Português</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download the beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Docs">
+    <div class="search"><input type="search" id="busca" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Docs contents <span>· Upgrade and troubleshooting</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Get started</summary><ul><li><a href="introducao.html">What is TinoDB</a></li><li><a href="conceitos.html">Core concepts</a></li><li><a href="instalacao.html">Install and upgrade</a></li><li><a href="inicio-rapido.html">From JSON to star schema in 10 minutes</a></li></ul></details><details class="navgroup"><summary>General user</summary><ul><li><a href="usuario-primeiros-passos.html">First steps (if you have never used a database)</a></li><li><a href="usuario-interface.html">Getting to know the console</a></li><li><a href="usuario-importar.html">Import a spreadsheet or file</a></li><li><a href="usuario-consultar-sem-sql.html">Query without writing SQL</a></li><li><a href="usuario-graficos-dashboards.html">Charts, board and dashboards</a></li><li><a href="usuario-conta-ajuda.html">My account, language and help</a></li></ul></details><details class="navgroup"><summary>Data analyst</summary><ul><li><a href="analista-sql.html">SQL queries</a></li><li><a href="analista-busca-texto.html">Text: ordering, accents and search</a></li><li><a href="analista-passado-duplicatas.html">Query the past and remove duplicates</a></li><li><a href="analista-medidas-calendario.html">Measures and automatic calendar</a></li><li><a href="analista-views.html">Views and materialized views</a></li><li><a href="analista-construtor-fluxo.html">Visual flow builder</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel and other tools</a></li></ul></details><details class="navgroup"><summary>Developer</summary><ul><li><a href="dev-conexao.html">Connect over the Postgres protocol</a></li><li><a href="dev-gravar.html">Write data (INSERT)</a></li><li><a href="dev-api-http.html">HTTP API</a></li><li><a href="dev-alterar.html">Update, delete and sync data</a></li><li><a href="dev-funcoes-gatilhos.html">Variables, functions and triggers</a></li><li><a href="dev-erros-transacoes.html">Errors, transactions and cancellation</a></li></ul></details><details class="navgroup"><summary>Data engineer</summary><ul><li><a href="eng-organizacao.html">Catalogs and sections</a></li><li><a href="eng-tabelas.html">Tables, types and quality rules</a></li><li><a href="eng-explore-parse.html">From JSON to star schema: EXPLORE and PARSE</a></li><li><a href="eng-eventos.html">Business events: EMIT, BALANCE and CANCEL</a></li><li><a href="eng-copy.html">Import and export files (COPY)</a></li><li><a href="eng-alter.html">Change structure and rules (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Database as code and tuning</a></li></ul></details><details class="navgroup" open><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Service and configuration</a></li><li><a href="dba-rede-tls.html">Network and TLS</a></li><li><a href="dba-usuarios-seguranca.html">Users, roles and security</a></li><li><a href="dba-backup.html">Backup, restore and clone</a></li><li><a href="dba-manutencao.html">Recycle bin and maintenance</a></li><li><a href="dba-monitoramento.html">Monitoring and diagnostics</a></li><li><a href="dba-atualizacao-problemas.html" class="on" aria-current="page">Upgrade and troubleshooting</a></li></ul></details><details class="navgroup"><summary>Reference</summary><ul><li><a href="referencia-comandos.html">All commands (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuration and variables</a></li><li><a href="referencia-sys.html">The sys catalog and system tables</a></li><li><a href="limitacoes.html">Beta limitations</a></li><li><a href="glossario.html">Glossary</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../en/index.html">Home</a> / <a href="introducao.html">Docs</a> / <span>DBA</span></nav>
+    <div class="betanote">You are reading the docs for the <strong>2.0 public beta</strong>. Commands and screens may change before the final release.</div>
+    <article>
+      <h1>Upgrade and troubleshooting</h1>
+      <p class="lead">Upgrading safely (data format, migration, rollback), reopening after a crash, tino diagnostico, the logs and a troubleshooting guide.</p>
+      <h2 id="upgrade"><a class="anchor" href="#upgrade" aria-hidden="true">#</a>Upgrade</h2>
+<p>Run the new version's installer or package (or replace the executable in portable mode). The data folder stores its format in <code>tinodb.formato</code>:</p>
+<div class="table-wrap"><table><thead><tr><th>Situation</th><th>What happens</th></tr></thead><tbody><tr><td>New version, old format</td><td>On open, makes a <strong>safety copy</strong> (<code>pre-migracao-f&lt;n&gt;-&lt;date&gt;</code> inside the data folder) and migrates step by step. If something fails, it stops and tells you how to go back</td></tr><tr><td>Old version, new format</td><td><strong>Refuses to open</strong>, touching nothing, and says which version to install</td></tr><tr><td>Backups</td><td>Also store the format; a backup from a newer version is refused with an explanation</td></tr></tbody></table></div>
+<h3 id="from-0-x-to-2-0"><a class="anchor" href="#from-0-x-to-2-0" aria-hidden="true">#</a>From 0.x to 2.0</h3>
+<ul><li>The folder moves to <strong>format 2</strong>: the write engine uses ZSTD for new files. Nothing is converted up front; compaction converts gradually.</li><li>The safety copy needs free space equal to the <code>lsm</code> folder's size.</li><li><strong>0.2 can no longer open the folder.</strong> To go back: restore the <code>pre-migracao-…</code> copy (losing what was written after it) or a <code>BACKUP</code> taken before.</li><li>Take a <code>BACKUP</code> before upgrading.</li></ul>
+<h2 id="reopening-after-a-stop-or-crash"><a class="anchor" href="#reopening-after-a-stop-or-crash" aria-hidden="true">#</a>Reopening after a stop or crash</h2>
+<p>The analytics layer keeps a manifest at every batch. On reopen, including after a power loss, tables come back immediately with the already published files, and only what was written after the last batch is republished. Everything that was <strong>acknowledged</strong> is there (TinoDB only acknowledges after writing to disk). MVWs are recomputed.</p>
+<h2 id="tino-diagnostico"><a class="anchor" href="#tino-diagnostico" aria-hidden="true">#</a><code>tino diagnostico</code></h2>
+<div class="codebox"><div class="codebar"><span>Bash</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-bash">tino diagnostico</code></pre></div>
+<p>Prints and saves to a file (<code>tino-diagnostico-&lt;n&gt;.txt</code>, in the current folder) a snapshot of the installation: version, system, active configuration, data folder (size, format, free space, master key protection), ports, service state and the end of the log. Works with the database running or stopped and <strong>contains no passwords, keys or data</strong>. Attach it to your issue.</p>
+<h2 id="troubleshooting-guide"><a class="anchor" href="#troubleshooting-guide" aria-hidden="true">#</a>Troubleshooting guide</h2>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Check</th></tr></thead><tbody><tr><td>Console doesn't open</td><td><code>tino servico status</code>; the log; another application on port 8467</td></tr><tr><td>Power BI can't connect</td><td>Port 8466 open; credentials; with TLS, <code>ca.crt</code> trusted; outside <code>127.0.0.1</code>, network mode configured</td></tr><tr><td>"Writes refused: disk"</td><td>Disk usage above <code>bloquear_gravacao_disco_pct</code>: free space, run <code>VACUUM</code></td></tr><tr><td>Slow queries with many users</td><td>Monitoring's Queries tab; aggregated MVWs; <code>OPTIMIZE … ORDER BY</code></td></tr><tr><td>Data doesn't show</td><td>Analytics lag on the dashboard; <code>REFRESH</code></td></tr><tr><td>"Interrupted restore" on open</td><td>Follow <a href="dba-backup.html#recovering-from-an-interrupted-restore">Recovering from an interrupted restore</a></td></tr><tr><td>User locked</td><td><code>ALTER USER &#x27;…&#x27; UNLOCK</code></td></tr></tbody></table></div>
+<p>Logs: Windows <code>C:\ProgramData\TinoDB\logs\tinodb.log</code>; Linux <code>journalctl -u tinodb -n 200</code>. <code>TINO_LOG_SQL=1</code> prints each SQL received by the connector; <code>TINO_LOG_LOTE=1</code>, each table's time in each batch.</p>
+<p>Still stuck? Open an <a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">issue</a> with what you did, what you expected, what happened and the <code>tino diagnostico</code> output.</p>
+    </article>
+    <nav class="prevnext"><a class="prev" href="dba-monitoramento.html"><small>Previous</small>Monitoring and diagnostics</a><a class="next" href="referencia-comandos.html"><small>Next</small>All commands (A–Z)</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Found a problem on this page? Open an issue</a></p>
+  </main>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#upgrade">Upgrade</a></li><li class="l3"><a href="#from-0-x-to-2-0">From 0.x to 2.0</a></li><li class="l2"><a href="#reopening-after-a-stop-or-crash">Reopening after a stop or crash</a></li><li class="l2"><a href="#tino-diagnostico">tino diagnostico</a></li><li class="l2"><a href="#troubleshooting-guide">Troubleshooting guide</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · public beta v2.0.0-beta.1 · free software for testing, closed source, no warranty.</div><div class="cols"><a href="../../docs/en/introducao.html">Docs</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Security</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "No results";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

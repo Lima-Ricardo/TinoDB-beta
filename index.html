@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinoDB · Grava como NoSQL, consulta como estrela (beta 2.0)</title>
+<meta name="description" content="Banco de dados que recebe JSON e entrega fatos e dimensões (Kimball) prontos para SQL e Power BI. Beta pública gratuita para Windows, Linux e macOS.">
+<meta property="og:title" content="TinoDB · Grava como NoSQL, consulta como estrela (beta 2.0)">
+<meta property="og:description" content="Banco de dados que recebe JSON e entrega fatos e dimensões (Kimball) prontos para SQL e Power BI. Beta pública gratuita para Windows, Linux e macOS.">
+<meta property="og:image" content="assets/img/logo.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-landing">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="index.html#proposta" class="on">Proposta</a>
+      <a href="index.html#download" class="">Download</a>
+      <a href="docs/pt/introducao.html" class="">Manual</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="en/index.html" class="lang" hreflang="en">English</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Baixar a beta</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">Beta pública 2.0 · gratuita para testar</span>
+      <h1>Grava como NoSQL,<br><em>consulta como estrela.</em></h1>
+      <p class="sub">O TinoDB recebe o JSON das suas aplicações do jeito que elas já mandam e entrega os mesmos dados ao analítico como <strong>fato e dimensão</strong>, prontos para SQL e para o <strong>Power BI</strong>. Um executável só, sem pipeline de ETL no meio.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/download/v2.0.0-beta.1/tinodb-v2.0.0-beta.1-windows-x64-instalador.exe">⬇ Baixar a beta para Windows</a>
+        <a class="btn btn-ghost" href="docs/pt/introducao.html">Ler o manual</a>
+      </div>
+      <p class="meta">Windows 10/11 e Server · Linux (.deb / .rpm) · macOS portátil · versão v2.0.0-beta.1</p>
+    </div>
+    <div class="hero-shot"><img src="assets/img/pt/editor.jpg" alt="TinoDB"><span class="tag"><b>●</b> Estrela pronta no Power BI</span></div>
+  </div>
+</section>
+<div class="strip"><div class="strip-inner"><span><strong>Isto é uma beta.</strong> Funciona de verdade e já passou por testes de carga, queda e instalação, mas ainda pode ter defeitos. Faça backup, teste com calma e nos conte o que encontrar.</span><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Relatar um problema →</a></div></div>
+
+<section class="section" id="proposta">
+  <span class="kicker">A proposta</span><h2>Dois mundos que não se falam</h2><p class="intro">O desenvolvedor quer gravar JSON livre e rápido. O analista quer tabelas limpas em estrela. No meio, a empresa cola ETL, filas, jobs e cópias — cada peça é mais atraso, custo e ponto de falha.</p>
+  <div class="grid c3"><div class="card problem"><div class="ico">{ }</div><h3>O desenvolvedor</h3><p>Grava JSON livre, sem migrar esquema a cada mudança da API.</p></div><div class="card problem"><div class="ico">★</div><h3>O analista</h3><p>Precisa de fato e dimensão limpos, relacionados, para o Power BI e o Excel.</p></div><div class="card problem"><div class="ico">⚠</div><h3>O meio do caminho</h3><p>ETL, Kafka, Spark, warehouse e jobs agendados: horas de atraso e várias ferramentas para manter.</p></div></div>
+</section>
+
+<section class="section alt" id="como-funciona"><div class="wrap">
+  <span class="kicker">Como funciona</span><h2>Um motor, uma modelagem, do JSON ao BI</h2><p class="intro">A gravação e a consulta são separadas: o JSON entra num motor de gravação rápido e durável, regras escritas uma vez montam a estrela, e o analítico em Parquet é atualizado a cada 20 segundos.</p>
+  <div class="flow"><div class="step"><b>Aplicação</b><span>manda JSON pela API HTTP ou pelo conector Postgres</span></div><div class="step hot"><b>Gravação</b><span>valida, evita duplicar e confirma no disco</span></div><div class="step hot"><b>Regras PARSE</b><span>geram dimensões e fatos no mesmo instante</span></div><div class="step"><b>Analítico</b><span>Parquet colunar, publicado a cada 20 s</span></div><div class="step"><b>SQL · Power BI · Excel</b><span>a estrela chega pronta, com os relacionamentos</span></div></div>
+</div></section>
+
+<section class="section" id="funcionalidades">
+  <span class="kicker">Funcionalidades</span><h2>Tudo o que um warehouse operacional precisa</h2><p class="intro">Da gravação à governança, com SQL simples e erros em português.</p>
+  <div class="grid c4"><div class="card"><div class="ico">1</div><h3>JSON → estrela</h3><p>EXPLORE faz o raio-x do JSON; PARSE DIM e PARSE FACT viram regras permanentes.</p></div><div class="card"><div class="ico">2</div><h3>Pronto para o Power BI</h3><p>Conector PostgreSQL nativo, chaves e relacionamentos automáticos e exportação do modelo TMDL com medidas em DAX.</p></div><div class="card"><div class="ico">3</div><h3>Gravação segura</h3><p>Idempotência, validação, quarentena, fsync antes de responder e gravação atômica com as regras.</p></div><div class="card"><div class="ico">4</div><h3>SQL completo</h3><p>JOIN entre catálogos, medidas, calendário automático, busca textual, AS OF e DEDUPE.</p></div><div class="card"><div class="ico">5</div><h3>Interface web</h3><p>Editor com abas, construtor visual em fluxo, gráficos, dashboards e importação de CSV/Excel.</p></div><div class="card"><div class="ico">6</div><h3>API HTTP</h3><p>Chaves com escopo e validade para gravar e consultar por HTTP.</p></div><div class="card"><div class="ico">7</div><h3>Segurança</h3><p>Usuários, papéis, MFA, segurança por linha, colunas sensíveis mascaradas e auditoria.</p></div><div class="card"><div class="ico">8</div><h3>Operação</h3><p>Backup cifrado com o banco ligado, lixeira com UNDROP, VACUUM, OPTIMIZE e painel do DBA.</p></div></div>
+</section>
+
+<section class="section alt" id="perfis"><div class="wrap">
+  <span class="kicker">Para cada perfil</span><h2>Um manual feito para quem vai usar</h2><p class="intro">O manual é organizado por perfil, como no Microsoft Learn. Comece pelo seu.</p>
+  <div class="grid c3"><a class="card persona" href="docs/pt/usuario-primeiros-passos.html"><span class="who">Usuário geral</span><h3>Nunca usou um banco de dados?</h3><ul><li>Instalar passo a passo</li><li>Importar uma planilha</li><li>Consultar sem escrever SQL</li></ul><span class="more">Abrir o guia →</span></a><a class="card persona" href="docs/pt/analista-sql.html"><span class="who">Analista de dados</span><h3>Chegar aos números</h3><ul><li>SQL, medidas e calendário</li><li>Power BI e Excel</li><li>Construtor em fluxo</li></ul><span class="more">Abrir o guia →</span></a><a class="card persona" href="docs/pt/dev-conexao.html"><span class="who">Desenvolvedor</span><h3>Integrar sistemas</h3><ul><li>Conectar com drivers Postgres</li><li>API HTTP com chaves</li><li>Gravar, alterar e sincronizar</li></ul><span class="more">Abrir o guia →</span></a><a class="card persona" href="docs/pt/eng-explore-parse.html"><span class="who">Engenheiro de dados</span><h3>Modelar e carregar</h3><ul><li>Do JSON à estrela</li><li>Regras de qualidade</li><li>COPY, eventos e otimização</li></ul><span class="more">Abrir o guia →</span></a><a class="card persona" href="docs/pt/dba-servico-config.html"><span class="who">DBA</span><h3>Instalar, proteger e manter</h3><ul><li>Serviço, rede e TLS</li><li>Usuários e segurança</li><li>Backup e monitoramento</li></ul><span class="more">Abrir o guia →</span></a></div>
+</div></section>
+
+<section class="section" id="numeros">
+  <span class="kicker">Números medidos</span><h2>Rápido o bastante para o dia a dia</h2><p class="intro">Medido numa máquina de 16 núcleos com SSD (Windows 11). Os detalhes estão no manual.</p>
+  <div class="numbers"><div><b>~11 mil</b><span>pedidos/s gravados pela API, com fato e dimensões geradas</span></div><div><b>2,3 ms</b><span>para gravar um pedido sozinho</span></div><div><b>~1 s</b><span>estrela sobre 10 milhões de linhas</span></div><div><b>−42%</b><span>de disco no motor de gravação com o ZSTD da 2.0</span></div></div>
+</section>
+
+<section class="section alt" id="download"><div class="wrap">
+  <span class="kicker">Download</span><h2>Baixe a beta 2.0</h2><p class="intro">Gratuita para testar e usar, em quantos computadores quiser. O TinoDB roda no seu computador ou servidor e não envia dados para ninguém.</p>
+  <div class="dl">
+    <div class="dl-main">
+      <span class="badge-beta">v2.0.0-beta.1</span>
+      <h3>Windows: instalador com serviço</h3>
+      <p>Instala em Program Files, roda como serviço do Windows (inicia sozinho) e pode ir para o PATH.</p>
+      <p class="file">tinodb-v2.0.0-beta.1-windows-x64-instalador.exe · 31,6 MB</p>
+      <ol class="steps-mini"><li>Baixe e execute o instalador.</li><li>No aviso “O Windows protegeu o computador”: Mais informações → Executar assim mesmo (o executável ainda não tem assinatura digital).</li><li>Marque Instalar como serviço e conclua.</li><li>Abra http://localhost:8467 no navegador.</li></ol>
+      <p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/download/v2.0.0-beta.1/tinodb-v2.0.0-beta.1-windows-x64-instalador.exe">⬇ Baixar para Windows</a>
+        <a class="btn btn-ghost" href="docs/pt/instalacao.html">Passo a passo da instalação</a>
+      </p>
+    </div>
+    <div class="dl-list"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/download/v2.0.0-beta.1/tinodb-v2.0.0-beta.1-windows-x64.zip"><span>Windows · portátil (.zip)<br><small>tinodb-v2.0.0-beta.1-windows-x64.zip</small></span><span class="size">56,8 MB</span></a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/download/v2.0.0-beta.1/tinodb_2.0.0-beta.1_amd64.deb"><span>Linux Debian/Ubuntu · x64<br><small>tinodb_2.0.0-beta.1_amd64.deb</small></span><span class="size">56,6 MB</span></a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/download/v2.0.0-beta.1/tinodb_2.0.0-beta.1_arm64.deb"><span>Linux Debian/Ubuntu · ARM64<br><small>tinodb_2.0.0-beta.1_arm64.deb</small></span><span class="size">54,1 MB</span></a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/download/v2.0.0-beta.1/tinodb-2.0.0-beta.1-1.x86_64.rpm"><span>Linux Red Hat/Fedora/Rocky · x64<br><small>tinodb-2.0.0-beta.1-1.x86_64.rpm</small></span><span class="size">58,5 MB</span></a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/download/v2.0.0-beta.1/tinodb-2.0.0-beta.1-1.aarch64.rpm"><span>Linux Red Hat/Fedora/Rocky · ARM64<br><small>tinodb-2.0.0-beta.1-1.aarch64.rpm</small></span><span class="size">55,4 MB</span></a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/download/v2.0.0-beta.1/tinodb-v2.0.0-beta.1-linux-x64.tar.gz"><span>Linux portátil · x64<br><small>tinodb-v2.0.0-beta.1-linux-x64.tar.gz</small></span><span class="size">55,5 MB</span></a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/download/v2.0.0-beta.1/tinodb-v2.0.0-beta.1-linux-arm64.tar.gz"><span>Linux portátil · ARM64<br><small>tinodb-v2.0.0-beta.1-linux-arm64.tar.gz</small></span><span class="size">52,2 MB</span></a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/download/v2.0.0-beta.1/tinodb-v2.0.0-beta.1-macos-arm64.tar.gz"><span>macOS Apple Silicon (portátil)<br><small>tinodb-v2.0.0-beta.1-macos-arm64.tar.gz</small></span><span class="size">50,5 MB</span></a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/download/v2.0.0-beta.1/tinodb-v2.0.0-beta.1-macos-x64.tar.gz"><span>macOS Intel (portátil)<br><small>tinodb-v2.0.0-beta.1-macos-x64.tar.gz</small></span><span class="size">53,2 MB</span></a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" target="_blank" rel="noopener"><span><strong>Todos os arquivos e o SHA256SUMS</strong></span><span class="size">↗</span></a></div>
+  </div>
+</div></section>
+
+<section class="section" id="beta">
+  <span class="kicker">Sobre a beta</span><h2>O que significa ser beta</h2>
+  <div class="betabox"><div class="card"><h3>Gratuita e sem prazo para expirar</h3><p>A versão instalada continua funcionando. Versões novas saem na página de Releases (use Watch → Releases para ser avisado).</p></div><div class="card"><h3>Sem garantia: faça backup</h3><p>Betas têm defeitos. O backup automático já vem ligado; guarde a chave de recuperação fora do computador.</p></div><div class="card"><h3>Sua opinião manda</h3><p>Relate problemas, sugestões e dúvidas nas Issues. Não anexe dados pessoais ou confidenciais: o repositório é público.</p></div></div>
+  <p style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Abrir uma issue</a> <a class="btn" href="docs/pt/limitacoes.html">Limitações conhecidas</a></p>
+</section>
+<footer class="footer"><div class="foot-inner"><div>© TinoDB · beta pública v2.0.0-beta.1 · software gratuito para testes, código fechado, sem garantia.</div><div class="cols"><a href="docs/pt/introducao.html">Manual</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Segurança</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script src="assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

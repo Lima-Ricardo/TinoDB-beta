@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conhecendo a interface · Manual do TinoDB</title>
+<meta name="description" content="Um tour pela tela do TinoDB: o menu do topo, a barra de ferramentas, o catálogo à esquerda, o editor, o resultado e o rodapé.">
+<meta property="og:title" content="Conhecendo a interface · Manual do TinoDB">
+<meta property="og:description" content="Um tour pela tela do TinoDB: o menu do topo, a barra de ferramentas, o catálogo à esquerda, o editor, o resultado e o rodapé.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../index.html#proposta" class="">Proposta</a>
+      <a href="../../index.html#download" class="">Download</a>
+      <a href="../../docs/pt/introducao.html" class="on">Manual</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../en/usuario-interface.html" class="lang" hreflang="en">English</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Baixar a beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Manual">
+    <div class="search"><input type="search" id="busca" placeholder="Procurar no manual" autocomplete="off" aria-label="Procurar no manual"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Índice do manual <span>· Conhecendo a interface</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Começar</summary><ul><li><a href="introducao.html">O que é o TinoDB</a></li><li><a href="conceitos.html">Conceitos essenciais</a></li><li><a href="instalacao.html">Instalar e atualizar</a></li><li><a href="inicio-rapido.html">Do JSON à estrela em 10 minutos</a></li></ul></details><details class="navgroup" open><summary>Usuário geral</summary><ul><li><a href="usuario-primeiros-passos.html">Primeiros passos (para quem nunca usou um banco)</a></li><li><a href="usuario-interface.html" class="on" aria-current="page">Conhecendo a interface</a></li><li><a href="usuario-importar.html">Importar uma planilha ou arquivo</a></li><li><a href="usuario-consultar-sem-sql.html">Consultar sem escrever SQL</a></li><li><a href="usuario-graficos-dashboards.html">Gráficos, painel e dashboards</a></li><li><a href="usuario-conta-ajuda.html">Minha conta, idioma e ajuda</a></li></ul></details><details class="navgroup"><summary>Analista de dados</summary><ul><li><a href="analista-sql.html">Consultas SQL</a></li><li><a href="analista-busca-texto.html">Texto: ordem, acentos e busca</a></li><li><a href="analista-passado-duplicatas.html">Consultar o passado e tirar duplicatas</a></li><li><a href="analista-medidas-calendario.html">Medidas e calendário automático</a></li><li><a href="analista-views.html">Views e views materializadas</a></li><li><a href="analista-construtor-fluxo.html">Construtor visual em fluxo</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel e outras ferramentas</a></li></ul></details><details class="navgroup"><summary>Desenvolvedor</summary><ul><li><a href="dev-conexao.html">Conectar pelo protocolo Postgres</a></li><li><a href="dev-gravar.html">Gravar dados (INSERT)</a></li><li><a href="dev-api-http.html">API HTTP</a></li><li><a href="dev-alterar.html">Alterar, apagar e sincronizar dados</a></li><li><a href="dev-funcoes-gatilhos.html">Variáveis, funções e gatilhos</a></li><li><a href="dev-erros-transacoes.html">Erros, transações e cancelamento</a></li></ul></details><details class="navgroup"><summary>Engenheiro de dados</summary><ul><li><a href="eng-organizacao.html">Catálogos e seções</a></li><li><a href="eng-tabelas.html">Tabelas, tipos e regras de qualidade</a></li><li><a href="eng-explore-parse.html">Do JSON à estrela: EXPLORE e PARSE</a></li><li><a href="eng-eventos.html">Eventos de negócio: EMIT, BALANCE e CANCEL</a></li><li><a href="eng-copy.html">Importar e exportar arquivos (COPY)</a></li><li><a href="eng-alter.html">Mudar estrutura e regras (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Banco como código e otimização</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Serviço e configuração</a></li><li><a href="dba-rede-tls.html">Rede e TLS</a></li><li><a href="dba-usuarios-seguranca.html">Usuários, papéis e segurança</a></li><li><a href="dba-backup.html">Backup, restauração e cópia</a></li><li><a href="dba-manutencao.html">Lixeira e manutenção</a></li><li><a href="dba-monitoramento.html">Monitoramento e diagnóstico</a></li><li><a href="dba-atualizacao-problemas.html">Atualizar e resolver problemas</a></li></ul></details><details class="navgroup"><summary>Referência</summary><ul><li><a href="referencia-comandos.html">Todos os comandos (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuração e variáveis</a></li><li><a href="referencia-sys.html">Catálogo sys e tabelas do sistema</a></li><li><a href="limitacoes.html">Limitações da beta</a></li><li><a href="glossario.html">Glossário</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../index.html">Início</a> / <a href="introducao.html">Manual</a> / <span>Usuário geral</span></nav>
+    <div class="betanote">Você está lendo o manual da <strong>beta pública 2.0</strong>. Comandos e telas podem mudar até a versão final.</div>
+    <article>
+      <h1>Conhecendo a interface</h1>
+      <p class="lead">Um tour pela tela do TinoDB: o menu do topo, a barra de ferramentas, o catálogo à esquerda, o editor, o resultado e o rodapé.</p>
+      <h2 id="a-tela-principal"><a class="anchor" href="#a-tela-principal" aria-hidden="true">#</a>A tela principal</h2>
+<figure><a href="../../assets/img/pt/editor.jpg" target="_blank" rel="noopener"><img src="../../assets/img/pt/editor.jpg" alt="A tela de Consultas: catálogo à esquerda, editor no centro e resultado embaixo" loading="lazy"></a><figcaption>A tela de Consultas: catálogo à esquerda, editor no centro e resultado embaixo</figcaption></figure>
+<h3 id="o-menu-do-topo"><a class="anchor" href="#o-menu-do-topo" aria-hidden="true">#</a>O menu do topo</h3>
+<div class="table-wrap"><table><thead><tr><th>Aba</th><th>Para que serve</th></tr></thead><tbody><tr><td><strong>Dashboards</strong></td><td>Montar painéis com vários gráficos e indicadores, com páginas</td></tr><tr><td><strong>Consultas</strong></td><td>Fazer perguntas aos dados (a tela que você mais vai usar)</td></tr><tr><td><strong>Painel</strong></td><td>Os gráficos que você "fixou" para ver sempre atualizados</td></tr><tr><td><strong>Importar</strong></td><td>Trazer uma planilha ou arquivo para dentro do TinoDB</td></tr><tr><td><strong>Monitoramento</strong></td><td>Saúde do banco (só para o administrador)</td></tr><tr><td><strong>Administração</strong></td><td>Usuários, backups e manutenção (só para o administrador)</td></tr></tbody></table></div>
+<p>No canto direito ficam o <strong>?</strong> (guia de ajuda dentro da própria tela) e o seu <strong>perfil</strong> (conta, tema claro/escuro, idioma e sair).</p>
+<h3 id="a-barra-de-ferramentas"><a class="anchor" href="#a-barra-de-ferramentas" aria-hidden="true">#</a>A barra de ferramentas</h3>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>O que faz</th></tr></thead><tbody><tr><td>🔌 <strong>Conectado</strong></td><td>Mostra se a tela está ligada ao banco. Clique para conectar em outro servidor ou desconectar</td></tr><tr><td><strong>Catálogo</strong></td><td>Escolhe qual "gaveta" você está usando. <em>Todos permitidos</em> mostra tudo que você pode ver</td></tr><tr><td><strong>+</strong></td><td>Cria um catálogo ou uma seção novos (se você tiver permissão)</td></tr><tr><td>🔍 <strong>Ctrl+K</strong></td><td>Procura qualquer coisa: tabelas, consultas salvas e ações</td></tr><tr><td><strong>Arquivo / Editar / Exibir</strong></td><td>Menus do editor: abrir, salvar, desfazer, formatar, mostrar painéis</td></tr><tr><td><strong>Ver como fluxo</strong></td><td>Mostra a sua consulta como um desenho de etapas</td></tr><tr><td><strong>Construir</strong></td><td>Abre o construtor visual (montar a pergunta clicando)</td></tr><tr><td><strong>Salvar</strong></td><td>Guarda a consulta para usar depois (<strong>Ctrl+S</strong>)</td></tr><tr><td><strong>Executar</strong></td><td>Roda a consulta (<strong>Ctrl+Enter</strong> ou <strong>F5</strong>)</td></tr></tbody></table></div>
+<h3 id="o-catalogo-a-esquerda"><a class="anchor" href="#o-catalogo-a-esquerda" aria-hidden="true">#</a>O catálogo (à esquerda)</h3>
+<p>É a lista de tudo o que existe no banco, em árvore: catálogo → seção → tabela. As etiquetas dizem o tipo de cada tabela:</p>
+<div class="table-wrap"><table><thead><tr><th>Etiqueta</th><th>Quer dizer</th></tr></thead><tbody><tr><td><strong>FACT</strong></td><td>Tabela de movimento (vendas, pedidos, leituras)</td></tr><tr><td><strong>DIM</strong></td><td>Tabela de cadastro (clientes, produtos)</td></tr><tr><td><strong>MVW</strong></td><td>Resultado pronto de uma consulta, atualizado sozinho</td></tr></tbody></table></div>
+<ul><li>Clique na seta para ver as colunas de uma tabela.</li><li><strong>Dê dois cliques</strong> numa tabela para ver os dados dela.</li><li>As abas <strong>Histórico</strong> e <strong>Salvas</strong> mostram as consultas que você já rodou e as que salvou.</li></ul>
+<h3 id="o-editor-no-centro"><a class="anchor" href="#o-editor-no-centro" aria-hidden="true">#</a>O editor (no centro)</h3>
+<p>É onde a pergunta é escrita. Você pode ter várias <strong>abas</strong> (como no navegador), cada uma com o seu texto e o seu resultado. As abas ficam guardadas: fechar e voltar não perde nada. Dois cliques no nome renomeiam a aba; o botão do meio do mouse fecha.</p>
+<h3 id="o-resultado-embaixo"><a class="anchor" href="#o-resultado-embaixo" aria-hidden="true">#</a>O resultado (embaixo)</h3>
+<ul><li><strong>Tabela</strong> mostra as linhas; <strong>Gráfico</strong> transforma em barras, linhas ou pizza.</li><li>Clique no <strong>cabeçalho</strong> de uma coluna para ordenar. Arraste a borda para alargar.</li><li>Clique numa <strong>célula</strong>: as setas andam, <strong>Ctrl+C</strong> copia, <strong>Enter</strong> mostra o valor inteiro.</li><li>O rodapé do resultado resume a coluna escolhida (soma, média, mínimo, máximo).</li><li><strong>Copiar</strong>, <strong>CSV</strong> e <strong>Excel</strong> levam o resultado para fora (até 5.000 linhas).</li><li>O resultado mostra até 5.000 linhas e avisa quando corta.</li></ul>
+<h3 id="o-rodape-da-tela"><a class="anchor" href="#o-rodape-da-tela" aria-hidden="true">#</a>O rodapé da tela</h3>
+<p>Mostra se está conectado, o endereço, a versão do TinoDB e <strong>de quando são os dados</strong> ("dados do último lote, há 14 s · lote a cada 20 s"). Os dados novos aparecem nas consultas em até 20 segundos.</p>
+<h2 id="a-busca-rapida-ctrl-k"><a class="anchor" href="#a-busca-rapida-ctrl-k" aria-hidden="true">#</a>A busca rápida (Ctrl+K)</h2>
+<p>Aperte <strong>Ctrl+K</strong> em qualquer lugar e digite. Ela acha tabelas, consultas salvas, abas abertas e ações (executar, nova aba, construtor, importar, tema…), mesmo sem acento e com as palavras em qualquer ordem: <code>itens vend</code> acha <code>vendas.fatos.itens</code>.</p>
+<figure><a href="../../assets/img/pt/busca.jpg" target="_blank" rel="noopener"><img src="../../assets/img/pt/busca.jpg" alt="A busca rápida encontrando uma tabela" loading="lazy"></a><figcaption>A busca rápida encontrando uma tabela</figcaption></figure>
+<h2 id="atalhos-de-teclado"><a class="anchor" href="#atalhos-de-teclado" aria-hidden="true">#</a>Atalhos de teclado</h2>
+<div class="table-wrap"><table><thead><tr><th>Atalho</th><th>Faz</th></tr></thead><tbody><tr><td><strong>Ctrl+Enter</strong> ou <strong>F5</strong></td><td>Executa a consulta (ou só o trecho selecionado)</td></tr><tr><td><strong>Ctrl+K</strong></td><td>Busca rápida</td></tr><tr><td><strong>Ctrl+S</strong></td><td>Salva a consulta</td></tr><tr><td><strong>Ctrl+Z</strong></td><td>Desfaz no editor</td></tr><tr><td>Setas + <strong>Ctrl+C</strong></td><td>Andar e copiar no resultado</td></tr></tbody></table></div>
+    </article>
+    <nav class="prevnext"><a class="prev" href="usuario-primeiros-passos.html"><small>Anterior</small>Primeiros passos (para quem nunca usou um banco)</a><a class="next" href="usuario-importar.html"><small>Próximo</small>Importar uma planilha ou arquivo</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Encontrou um erro nesta página? Abra uma issue</a></p>
+  </main>
+  <aside class="toc" aria-label="Nesta página"><p>Nesta página</p><ul><li class="l2"><a href="#a-tela-principal">A tela principal</a></li><li class="l3"><a href="#o-menu-do-topo">O menu do topo</a></li><li class="l3"><a href="#a-barra-de-ferramentas">A barra de ferramentas</a></li><li class="l3"><a href="#o-catalogo-a-esquerda">O catálogo (à esquerda)</a></li><li class="l3"><a href="#o-editor-no-centro">O editor (no centro)</a></li><li class="l3"><a href="#o-resultado-embaixo">O resultado (embaixo)</a></li><li class="l3"><a href="#o-rodape-da-tela">O rodapé da tela</a></li><li class="l2"><a href="#a-busca-rapida-ctrl-k">A busca rápida (Ctrl+K)</a></li><li class="l2"><a href="#atalhos-de-teclado">Atalhos de teclado</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · beta pública v2.0.0-beta.1 · software gratuito para testes, código fechado, sem garantia.</div><div class="cols"><a href="../../docs/pt/introducao.html">Manual</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Segurança</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "Nada encontrado";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

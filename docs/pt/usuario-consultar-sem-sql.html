@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consultar sem escrever SQL · Manual do TinoDB</title>
+<meta name="description" content="Como abrir os dados de uma tabela, filtrar o resultado e montar perguntas clicando, com o construtor visual, sem saber SQL.">
+<meta property="og:title" content="Consultar sem escrever SQL · Manual do TinoDB">
+<meta property="og:description" content="Como abrir os dados de uma tabela, filtrar o resultado e montar perguntas clicando, com o construtor visual, sem saber SQL.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../index.html#proposta" class="">Proposta</a>
+      <a href="../../index.html#download" class="">Download</a>
+      <a href="../../docs/pt/introducao.html" class="on">Manual</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../en/usuario-consultar-sem-sql.html" class="lang" hreflang="en">English</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Baixar a beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Manual">
+    <div class="search"><input type="search" id="busca" placeholder="Procurar no manual" autocomplete="off" aria-label="Procurar no manual"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Índice do manual <span>· Consultar sem escrever SQL</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Começar</summary><ul><li><a href="introducao.html">O que é o TinoDB</a></li><li><a href="conceitos.html">Conceitos essenciais</a></li><li><a href="instalacao.html">Instalar e atualizar</a></li><li><a href="inicio-rapido.html">Do JSON à estrela em 10 minutos</a></li></ul></details><details class="navgroup" open><summary>Usuário geral</summary><ul><li><a href="usuario-primeiros-passos.html">Primeiros passos (para quem nunca usou um banco)</a></li><li><a href="usuario-interface.html">Conhecendo a interface</a></li><li><a href="usuario-importar.html">Importar uma planilha ou arquivo</a></li><li><a href="usuario-consultar-sem-sql.html" class="on" aria-current="page">Consultar sem escrever SQL</a></li><li><a href="usuario-graficos-dashboards.html">Gráficos, painel e dashboards</a></li><li><a href="usuario-conta-ajuda.html">Minha conta, idioma e ajuda</a></li></ul></details><details class="navgroup"><summary>Analista de dados</summary><ul><li><a href="analista-sql.html">Consultas SQL</a></li><li><a href="analista-busca-texto.html">Texto: ordem, acentos e busca</a></li><li><a href="analista-passado-duplicatas.html">Consultar o passado e tirar duplicatas</a></li><li><a href="analista-medidas-calendario.html">Medidas e calendário automático</a></li><li><a href="analista-views.html">Views e views materializadas</a></li><li><a href="analista-construtor-fluxo.html">Construtor visual em fluxo</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel e outras ferramentas</a></li></ul></details><details class="navgroup"><summary>Desenvolvedor</summary><ul><li><a href="dev-conexao.html">Conectar pelo protocolo Postgres</a></li><li><a href="dev-gravar.html">Gravar dados (INSERT)</a></li><li><a href="dev-api-http.html">API HTTP</a></li><li><a href="dev-alterar.html">Alterar, apagar e sincronizar dados</a></li><li><a href="dev-funcoes-gatilhos.html">Variáveis, funções e gatilhos</a></li><li><a href="dev-erros-transacoes.html">Erros, transações e cancelamento</a></li></ul></details><details class="navgroup"><summary>Engenheiro de dados</summary><ul><li><a href="eng-organizacao.html">Catálogos e seções</a></li><li><a href="eng-tabelas.html">Tabelas, tipos e regras de qualidade</a></li><li><a href="eng-explore-parse.html">Do JSON à estrela: EXPLORE e PARSE</a></li><li><a href="eng-eventos.html">Eventos de negócio: EMIT, BALANCE e CANCEL</a></li><li><a href="eng-copy.html">Importar e exportar arquivos (COPY)</a></li><li><a href="eng-alter.html">Mudar estrutura e regras (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Banco como código e otimização</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Serviço e configuração</a></li><li><a href="dba-rede-tls.html">Rede e TLS</a></li><li><a href="dba-usuarios-seguranca.html">Usuários, papéis e segurança</a></li><li><a href="dba-backup.html">Backup, restauração e cópia</a></li><li><a href="dba-manutencao.html">Lixeira e manutenção</a></li><li><a href="dba-monitoramento.html">Monitoramento e diagnóstico</a></li><li><a href="dba-atualizacao-problemas.html">Atualizar e resolver problemas</a></li></ul></details><details class="navgroup"><summary>Referência</summary><ul><li><a href="referencia-comandos.html">Todos os comandos (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuração e variáveis</a></li><li><a href="referencia-sys.html">Catálogo sys e tabelas do sistema</a></li><li><a href="limitacoes.html">Limitações da beta</a></li><li><a href="glossario.html">Glossário</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../index.html">Início</a> / <a href="introducao.html">Manual</a> / <span>Usuário geral</span></nav>
+    <div class="betanote">Você está lendo o manual da <strong>beta pública 2.0</strong>. Comandos e telas podem mudar até a versão final.</div>
+    <article>
+      <h1>Consultar sem escrever SQL</h1>
+      <p class="lead">Como abrir os dados de uma tabela, filtrar o resultado e montar perguntas clicando, com o construtor visual, sem saber SQL.</p>
+      <h2 id="ver-os-dados-de-uma-tabela"><a class="anchor" href="#ver-os-dados-de-uma-tabela" aria-hidden="true">#</a>Ver os dados de uma tabela</h2>
+<ol><li>No catálogo à esquerda, abra a gaveta (por exemplo <code>vendas</code> → <code>fatos</code>).</li><li><strong>Dê dois cliques</strong> na tabela (por exemplo <code>itens</code>).</li><li>O TinoDB escreve a consulta por você e mostra o resultado.</li><li>Use a caixa <strong>Filtrar linhas</strong> do resultado para achar algo rápido.</li></ol>
+<h2 id="montar-uma-pergunta-clicando-o-construtor"><a class="anchor" href="#montar-uma-pergunta-clicando-o-construtor" aria-hidden="true">#</a>Montar uma pergunta clicando: o construtor</h2>
+<p>O botão <strong>Construir</strong> abre o construtor visual. Ele tem dois modos: <strong>Simples</strong> (escolher campos e totais) e <strong>Fluxo</strong> (desenhar etapas).</p>
+<h3 id="modo-simples"><a class="anchor" href="#modo-simples" aria-hidden="true">#</a>Modo Simples</h3>
+<ol><li>Clique em <strong>Construir</strong>.</li><li>Escolha a tabela de movimento (por exemplo <code>vendas.fatos.itens</code>).</li><li>Clique nos campos que quer ver. Aparecem também os campos dos <strong>cadastros ligados</strong> (a cidade do cliente, a descrição do produto…), porque o TinoDB conhece as ligações.</li><li>Clique em <strong>Σ</strong> num campo de valor para virar um total: soma, média, contagem, distintos, mínimo ou máximo.</li><li>Se quiser, adicione <strong>filtros</strong> (igual, contém, começa com, um destes, vazio…), a <strong>ordem</strong> e o <strong>limite</strong> de linhas.</li><li>Clique em <strong>Executar</strong>. O SQL montado aparece numa aba nova, para rodar de novo ou aprender.</li></ol>
+<h3 id="modo-fluxo"><a class="anchor" href="#modo-fluxo" aria-hidden="true">#</a>Modo Fluxo</h3>
+<p>No modo <strong>Fluxo</strong> você desenha a pergunta como uma sequência de etapas, de cima para baixo: comece por uma tabela, clique no <strong>+</strong> entre as caixas e escolha o que fazer.</p>
+<figure><a href="../../assets/img/pt/fluxo-menu.jpg" target="_blank" rel="noopener"><img src="../../assets/img/pt/fluxo-menu.jpg" alt="O construtor em modo de fluxo, com as etapas disponíveis" loading="lazy"></a><figcaption>O construtor em modo de fluxo, com as etapas disponíveis</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Etapa</th><th>O que faz, em português simples</th></tr></thead><tbody><tr><td>Selecionar colunas</td><td>Escolhe quais colunas aparecem</td></tr><tr><td>Filtrar registros</td><td>Mantém só as linhas que atendem a uma condição</td></tr><tr><td>Calcular coluna</td><td>Cria uma coluna nova com uma conta (ex.: qtd × valor)</td></tr><tr><td>Junção</td><td>Junta com outra tabela (ex.: itens + clientes)</td></tr><tr><td>Agrupar e calcular</td><td>Totais por grupo (ex.: soma da quantidade por cliente)</td></tr><tr><td>Ordenar e limitar</td><td>Ordena e fica só com as primeiras linhas</td></tr><tr><td>Ranking</td><td>Numera as linhas (1º, 2º, 3º…)</td></tr><tr><td>Acumular e comparar</td><td>Totais acumulados e comparação com a linha anterior</td></tr><tr><td>Coluna condicional</td><td>"Se isso, então aquilo" (ex.: faixa de valor)</td></tr><tr><td>Deduplicar</td><td>Tira linhas repetidas</td></tr><tr><td>Combinar origens</td><td>Junta resultados de duas etapas, um embaixo do outro</td></tr><tr><td>Linhas em colunas (pivô)</td><td>Transforma valores de uma coluna em colunas</td></tr><tr><td>Etapa reutilizável (CTE)</td><td>Uma etapa que pode ser usada por outras</td></tr><tr><td>Consulta SQL avançada</td><td>Um trecho escrito em SQL</td></tr><tr><td>View materializada</td><td>Guarda o resultado no banco, atualizado sozinho</td></tr></tbody></table></div>
+<p>Configure cada etapa no painel à direita, clique em <strong>Aplicar</strong> e depois em <strong>Testar fluxo</strong>. As etapas que funcionaram ganham um ✓ verde e a <strong>Prévia do resultado</strong> mostra as linhas.</p>
+<figure><a href="../../assets/img/pt/fluxo.jpg" target="_blank" rel="noopener"><img src="../../assets/img/pt/fluxo.jpg" alt="Um fluxo testado: tabela, agrupamento e resultado" loading="lazy"></a><figcaption>Um fluxo testado: tabela, agrupamento e resultado</figcaption></figure>
+<div class="callout dica"><p class="callout-title">Dica</p><p>Já tem uma consulta escrita? O botão <strong>Ver como fluxo</strong> transforma o SQL em etapas para você entender o que ele faz. Detalhes de cada etapa estão em <a href="analista-construtor-fluxo.html">Construtor visual em fluxo</a>.</p></div>
+<h2 id="salvar-a-pergunta"><a class="anchor" href="#salvar-a-pergunta" aria-hidden="true">#</a>Salvar a pergunta</h2>
+<p>Clique em <strong>Salvar</strong> (ou <strong>Ctrl+S</strong>), dê um nome e ela aparece na aba <strong>Salvas</strong> do catálogo. Consultas salvas e o histórico são <strong>seus</strong>: cada usuário vê os próprios.</p>
+    </article>
+    <nav class="prevnext"><a class="prev" href="usuario-importar.html"><small>Anterior</small>Importar uma planilha ou arquivo</a><a class="next" href="usuario-graficos-dashboards.html"><small>Próximo</small>Gráficos, painel e dashboards</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Encontrou um erro nesta página? Abra uma issue</a></p>
+  </main>
+  <aside class="toc" aria-label="Nesta página"><p>Nesta página</p><ul><li class="l2"><a href="#ver-os-dados-de-uma-tabela">Ver os dados de uma tabela</a></li><li class="l2"><a href="#montar-uma-pergunta-clicando-o-construtor">Montar uma pergunta clicando: o construtor</a></li><li class="l3"><a href="#modo-simples">Modo Simples</a></li><li class="l3"><a href="#modo-fluxo">Modo Fluxo</a></li><li class="l2"><a href="#salvar-a-pergunta">Salvar a pergunta</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · beta pública v2.0.0-beta.1 · software gratuito para testes, código fechado, sem garantia.</div><div class="cols"><a href="../../docs/pt/introducao.html">Manual</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Segurança</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "Nada encontrado";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

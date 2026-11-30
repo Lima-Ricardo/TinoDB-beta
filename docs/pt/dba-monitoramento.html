@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitoramento e diagnóstico · Manual do TinoDB</title>
+<meta name="description" content="O painel do DBA (recursos e consultas mais pesadas), as tabelas sys.monitor, sessões e KILL, EXPLAIN e a rota de saúde.">
+<meta property="og:title" content="Monitoramento e diagnóstico · Manual do TinoDB">
+<meta property="og:description" content="O painel do DBA (recursos e consultas mais pesadas), as tabelas sys.monitor, sessões e KILL, EXPLAIN e a rota de saúde.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../index.html#proposta" class="">Proposta</a>
+      <a href="../../index.html#download" class="">Download</a>
+      <a href="../../docs/pt/introducao.html" class="on">Manual</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../en/dba-monitoramento.html" class="lang" hreflang="en">English</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Baixar a beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Manual">
+    <div class="search"><input type="search" id="busca" placeholder="Procurar no manual" autocomplete="off" aria-label="Procurar no manual"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Índice do manual <span>· Monitoramento e diagnóstico</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Começar</summary><ul><li><a href="introducao.html">O que é o TinoDB</a></li><li><a href="conceitos.html">Conceitos essenciais</a></li><li><a href="instalacao.html">Instalar e atualizar</a></li><li><a href="inicio-rapido.html">Do JSON à estrela em 10 minutos</a></li></ul></details><details class="navgroup"><summary>Usuário geral</summary><ul><li><a href="usuario-primeiros-passos.html">Primeiros passos (para quem nunca usou um banco)</a></li><li><a href="usuario-interface.html">Conhecendo a interface</a></li><li><a href="usuario-importar.html">Importar uma planilha ou arquivo</a></li><li><a href="usuario-consultar-sem-sql.html">Consultar sem escrever SQL</a></li><li><a href="usuario-graficos-dashboards.html">Gráficos, painel e dashboards</a></li><li><a href="usuario-conta-ajuda.html">Minha conta, idioma e ajuda</a></li></ul></details><details class="navgroup"><summary>Analista de dados</summary><ul><li><a href="analista-sql.html">Consultas SQL</a></li><li><a href="analista-busca-texto.html">Texto: ordem, acentos e busca</a></li><li><a href="analista-passado-duplicatas.html">Consultar o passado e tirar duplicatas</a></li><li><a href="analista-medidas-calendario.html">Medidas e calendário automático</a></li><li><a href="analista-views.html">Views e views materializadas</a></li><li><a href="analista-construtor-fluxo.html">Construtor visual em fluxo</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel e outras ferramentas</a></li></ul></details><details class="navgroup"><summary>Desenvolvedor</summary><ul><li><a href="dev-conexao.html">Conectar pelo protocolo Postgres</a></li><li><a href="dev-gravar.html">Gravar dados (INSERT)</a></li><li><a href="dev-api-http.html">API HTTP</a></li><li><a href="dev-alterar.html">Alterar, apagar e sincronizar dados</a></li><li><a href="dev-funcoes-gatilhos.html">Variáveis, funções e gatilhos</a></li><li><a href="dev-erros-transacoes.html">Erros, transações e cancelamento</a></li></ul></details><details class="navgroup"><summary>Engenheiro de dados</summary><ul><li><a href="eng-organizacao.html">Catálogos e seções</a></li><li><a href="eng-tabelas.html">Tabelas, tipos e regras de qualidade</a></li><li><a href="eng-explore-parse.html">Do JSON à estrela: EXPLORE e PARSE</a></li><li><a href="eng-eventos.html">Eventos de negócio: EMIT, BALANCE e CANCEL</a></li><li><a href="eng-copy.html">Importar e exportar arquivos (COPY)</a></li><li><a href="eng-alter.html">Mudar estrutura e regras (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Banco como código e otimização</a></li></ul></details><details class="navgroup" open><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Serviço e configuração</a></li><li><a href="dba-rede-tls.html">Rede e TLS</a></li><li><a href="dba-usuarios-seguranca.html">Usuários, papéis e segurança</a></li><li><a href="dba-backup.html">Backup, restauração e cópia</a></li><li><a href="dba-manutencao.html">Lixeira e manutenção</a></li><li><a href="dba-monitoramento.html" class="on" aria-current="page">Monitoramento e diagnóstico</a></li><li><a href="dba-atualizacao-problemas.html">Atualizar e resolver problemas</a></li></ul></details><details class="navgroup"><summary>Referência</summary><ul><li><a href="referencia-comandos.html">Todos os comandos (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuração e variáveis</a></li><li><a href="referencia-sys.html">Catálogo sys e tabelas do sistema</a></li><li><a href="limitacoes.html">Limitações da beta</a></li><li><a href="glossario.html">Glossário</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../index.html">Início</a> / <a href="introducao.html">Manual</a> / <span>DBA</span></nav>
+    <div class="betanote">Você está lendo o manual da <strong>beta pública 2.0</strong>. Comandos e telas podem mudar até a versão final.</div>
+    <article>
+      <h1>Monitoramento e diagnóstico</h1>
+      <p class="lead">O painel do DBA (recursos e consultas mais pesadas), as tabelas sys.monitor, sessões e KILL, EXPLAIN e a rota de saúde.</p>
+      <h2 id="painel-de-monitoramento"><a class="anchor" href="#painel-de-monitoramento" aria-hidden="true">#</a>Painel de monitoramento</h2>
+<p>Aba <strong>Monitoramento</strong> (só o DBA), atualizada a cada 5 s, com período de 15 min, 1 h, 6 h ou 24 h.</p>
+<figure><a href="../../assets/img/pt/monitor.jpg" target="_blank" rel="noopener"><img src="../../assets/img/pt/monitor.jpg" alt="Monitoramento: memória, CPU, disco, gravações, consultas e atraso do analítico" loading="lazy"></a><figcaption>Monitoramento: memória, CPU, disco, gravações, consultas e atraso do analítico</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Parte</th><th>Conteúdo</th></tr></thead><tbody><tr><td>Indicadores</td><td>Memória do TinoDB, CPU, disco (aviso 10 pontos antes do bloqueio), gravações/s, consultas/min e tempo médio, atraso do analítico e tabelas aguardando, conexões</td></tr><tr><td>Gráficos</td><td>Memória, CPU, gravações (gravados × recusados), consultas por minuto, tempo médio, atraso do analítico; <strong>Ver tabela</strong> mostra os números</td></tr><tr><td>Totais</td><td>Gravados, atualizados, repetidos, recusados, consultas e erros desde a abertura</td></tr></tbody></table></div>
+<h3 id="aba-consultas"><a class="anchor" href="#aba-consultas" aria-hidden="true">#</a>Aba Consultas</h3>
+<p>O ranking da consulta mais pesada para a mais leve: tempo total, médio, máximo, execuções, linhas, erros, usuário, programa (Power BI, DBeaver, interface…) e o <strong>SQL inteiro</strong> ao clicar. A mesma consulta com valores diferentes conta junto. Filtro por período (até 30 dias) e usuário.</p>
+<figure><a href="../../assets/img/pt/monitor-consultas.jpg" target="_blank" rel="noopener"><img src="../../assets/img/pt/monitor-consultas.jpg" alt="As consultas mais pesadas do período" loading="lazy"></a><figcaption>As consultas mais pesadas do período</figcaption></figure>
+<h2 id="em-sql"><a class="anchor" href="#em-sql" aria-hidden="true">#</a>Em SQL</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">SELECT</span> * <span class="k">FROM</span> sys.monitor.metricas <span class="k">ORDER</span> <span class="k">BY</span> quando DESC <span class="k">LIMIT</span> <span class="n">20</span>   <span class="c">-- amostras a cada 5 s</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> sys.monitor.consultas <span class="k">WHERE</span> erro <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>         <span class="c">-- consultas recentes com erro</span></code></pre></div>
+<p>O painel guarda consultas e recursos em disco por <code>[monitor] dias</code> (padrão 30), sobrevivendo a reinícios.</p>
+<h2 id="sessoes-e-kill"><a class="anchor" href="#sessoes-e-kill" aria-hidden="true">#</a>Sessões e <code>KILL</code></h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">SHOW</span> <span class="k">SESSIONS</span>          <span class="c">-- quem está conectado, de onde, desde quando e o que está rodando</span>
+<span class="k">KILL</span> <span class="n">12</span>                <span class="c">-- cancela a consulta em andamento da sessão 12</span>
+<span class="k">KILL</span> <span class="k">SESSION</span> <span class="n">12</span>        <span class="c">-- encerra a sessão (a próxima ação dela é recusada)</span></code></pre></div>
+<p>Cada login na interface e cada conexão de ferramenta aparece com número, usuário, origem, endereço, tempo conectado, tempo parado e a consulta em andamento. <code>KILL</code> para a consulta mesmo no meio da entrega das linhas. Pela interface: <strong>Administração → Sessões</strong>.</p>
+<h2 id="explain"><a class="anchor" href="#explain" aria-hidden="true">#</a><code>EXPLAIN</code></h2>
+<p><code>EXPLAIN [ANALYZE]</code> mostra o plano e os avisos de modelagem (cartesiano, JOIN entre fatos, <code>SELECT *</code> e fato grande sem filtro). Veja <a href="eng-codigo-otimizacao.html#explain">Banco como código e otimização</a>.</p>
+<h2 id="saude"><a class="anchor" href="#saude" aria-hidden="true">#</a>Saúde</h2>
+<p><code>GET http://servidor:8467/api/v1/saude</code> responde <code>{&quot;status&quot;:&quot;ok&quot;,&quot;versao&quot;:&quot;…&quot;}</code> sem chave, para o seu monitoramento externo (Zabbix, Prometheus blackbox, Uptime Kuma). Responde <strong>503</strong> quando o banco precisa de recuperação, está desligando ou a publicação falhou.</p>
+    </article>
+    <nav class="prevnext"><a class="prev" href="dba-manutencao.html"><small>Anterior</small>Lixeira e manutenção</a><a class="next" href="dba-atualizacao-problemas.html"><small>Próximo</small>Atualizar e resolver problemas</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Encontrou um erro nesta página? Abra uma issue</a></p>
+  </main>
+  <aside class="toc" aria-label="Nesta página"><p>Nesta página</p><ul><li class="l2"><a href="#painel-de-monitoramento">Painel de monitoramento</a></li><li class="l3"><a href="#aba-consultas">Aba Consultas</a></li><li class="l2"><a href="#em-sql">Em SQL</a></li><li class="l2"><a href="#sessoes-e-kill">Sessões e KILL</a></li><li class="l2"><a href="#explain">EXPLAIN</a></li><li class="l2"><a href="#saude">Saúde</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · beta pública v2.0.0-beta.1 · software gratuito para testes, código fechado, sem garantia.</div><div class="cols"><a href="../../docs/pt/introducao.html">Manual</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Segurança</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "Nada encontrado";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

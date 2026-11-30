@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabelas, tipos e regras de qualidade · Manual do TinoDB</title>
+<meta name="description" content="CREATE FACT, DIMENSION e BRIDGE; os tipos; e as regras que protegem a gravação: NOT NULL, REF, CARRY, CHECK, UNIQUE, DEFAULT, IN, PATTERN, SENSITIVE, DEDUPE EXACT e a quarentena.">
+<meta property="og:title" content="Tabelas, tipos e regras de qualidade · Manual do TinoDB">
+<meta property="og:description" content="CREATE FACT, DIMENSION e BRIDGE; os tipos; e as regras que protegem a gravação: NOT NULL, REF, CARRY, CHECK, UNIQUE, DEFAULT, IN, PATTERN, SENSITIVE, DEDUPE EXACT e a quarentena.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../index.html#proposta" class="">Proposta</a>
+      <a href="../../index.html#download" class="">Download</a>
+      <a href="../../docs/pt/introducao.html" class="on">Manual</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../en/eng-tabelas.html" class="lang" hreflang="en">English</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Baixar a beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Manual">
+    <div class="search"><input type="search" id="busca" placeholder="Procurar no manual" autocomplete="off" aria-label="Procurar no manual"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Índice do manual <span>· Tabelas, tipos e regras de qualidade</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Começar</summary><ul><li><a href="introducao.html">O que é o TinoDB</a></li><li><a href="conceitos.html">Conceitos essenciais</a></li><li><a href="instalacao.html">Instalar e atualizar</a></li><li><a href="inicio-rapido.html">Do JSON à estrela em 10 minutos</a></li></ul></details><details class="navgroup"><summary>Usuário geral</summary><ul><li><a href="usuario-primeiros-passos.html">Primeiros passos (para quem nunca usou um banco)</a></li><li><a href="usuario-interface.html">Conhecendo a interface</a></li><li><a href="usuario-importar.html">Importar uma planilha ou arquivo</a></li><li><a href="usuario-consultar-sem-sql.html">Consultar sem escrever SQL</a></li><li><a href="usuario-graficos-dashboards.html">Gráficos, painel e dashboards</a></li><li><a href="usuario-conta-ajuda.html">Minha conta, idioma e ajuda</a></li></ul></details><details class="navgroup"><summary>Analista de dados</summary><ul><li><a href="analista-sql.html">Consultas SQL</a></li><li><a href="analista-busca-texto.html">Texto: ordem, acentos e busca</a></li><li><a href="analista-passado-duplicatas.html">Consultar o passado e tirar duplicatas</a></li><li><a href="analista-medidas-calendario.html">Medidas e calendário automático</a></li><li><a href="analista-views.html">Views e views materializadas</a></li><li><a href="analista-construtor-fluxo.html">Construtor visual em fluxo</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel e outras ferramentas</a></li></ul></details><details class="navgroup"><summary>Desenvolvedor</summary><ul><li><a href="dev-conexao.html">Conectar pelo protocolo Postgres</a></li><li><a href="dev-gravar.html">Gravar dados (INSERT)</a></li><li><a href="dev-api-http.html">API HTTP</a></li><li><a href="dev-alterar.html">Alterar, apagar e sincronizar dados</a></li><li><a href="dev-funcoes-gatilhos.html">Variáveis, funções e gatilhos</a></li><li><a href="dev-erros-transacoes.html">Erros, transações e cancelamento</a></li></ul></details><details class="navgroup" open><summary>Engenheiro de dados</summary><ul><li><a href="eng-organizacao.html">Catálogos e seções</a></li><li><a href="eng-tabelas.html" class="on" aria-current="page">Tabelas, tipos e regras de qualidade</a></li><li><a href="eng-explore-parse.html">Do JSON à estrela: EXPLORE e PARSE</a></li><li><a href="eng-eventos.html">Eventos de negócio: EMIT, BALANCE e CANCEL</a></li><li><a href="eng-copy.html">Importar e exportar arquivos (COPY)</a></li><li><a href="eng-alter.html">Mudar estrutura e regras (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Banco como código e otimização</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Serviço e configuração</a></li><li><a href="dba-rede-tls.html">Rede e TLS</a></li><li><a href="dba-usuarios-seguranca.html">Usuários, papéis e segurança</a></li><li><a href="dba-backup.html">Backup, restauração e cópia</a></li><li><a href="dba-manutencao.html">Lixeira e manutenção</a></li><li><a href="dba-monitoramento.html">Monitoramento e diagnóstico</a></li><li><a href="dba-atualizacao-problemas.html">Atualizar e resolver problemas</a></li></ul></details><details class="navgroup"><summary>Referência</summary><ul><li><a href="referencia-comandos.html">Todos os comandos (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuração e variáveis</a></li><li><a href="referencia-sys.html">Catálogo sys e tabelas do sistema</a></li><li><a href="limitacoes.html">Limitações da beta</a></li><li><a href="glossario.html">Glossário</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../index.html">Início</a> / <a href="introducao.html">Manual</a> / <span>Engenheiro de dados</span></nav>
+    <div class="betanote">Você está lendo o manual da <strong>beta pública 2.0</strong>. Comandos e telas podem mudar até a versão final.</div>
+    <article>
+      <h1>Tabelas, tipos e regras de qualidade</h1>
+      <p class="lead">CREATE FACT, DIMENSION e BRIDGE; os tipos; e as regras que protegem a gravação: NOT NULL, REF, CARRY, CHECK, UNIQUE, DEFAULT, IN, PATTERN, SENSITIVE, DEDUPE EXACT e a quarentena.</p>
+      <h2 id="sintaxe"><a class="anchor" href="#sintaxe" aria-hidden="true">#</a>Sintaxe</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">CREATE</span> [<span class="k">IF</span> <span class="k">NOT</span> <span class="k">EXISTS</span>] <span class="k">FACT</span> | <span class="k">DIMENSION</span> | <span class="k">BRIDGE</span> catalogo.secao.tabela (
+  campo TIPO [<span class="k">AUTO</span>] [<span class="k">NOT</span> <span class="k">NULL</span>] [<span class="k">PRIMARY</span> <span class="k">KEY</span>] [restrições], ...
+) [<span class="k">MUTABLE</span>] [<span class="k">IDEMPOTENT</span> <span class="k">BY</span> (campo, ...)] [<span class="k">DEDUPE</span> <span class="k">EXACT</span>]</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Elemento</th><th>Significado</th></tr></thead><tbody><tr><td><code>FACT</code></td><td>Eventos e transações. <strong>Imutável por padrão</strong></td></tr><tr><td><code>FACT … MUTABLE</code></td><td>Aceita alteração direta (dados vivos, como um carrinho)</td></tr><tr><td><code>DIMENSION</code></td><td>Cadastros. Reenviar com dados diferentes atualiza</td></tr><tr><td><code>BRIDGE</code></td><td>Muitos para muitos</td></tr><tr><td><code>AUTO</code></td><td>Gerado pelo banco quando ausente: <code>GUID AUTO</code> (UUIDv7) ou <code>ID AUTO</code> / <code>INT AUTO</code> (sequência)</td></tr><tr><td><code>PRIMARY KEY</code></td><td>Identifica o registro (implica <code>NOT NULL</code>)</td></tr><tr><td><code>IDEMPOTENT BY</code></td><td>Campos de negócio que identificam o registro: reenvio não duplica</td></tr></tbody></table></div>
+<p>Só declare os campos que você quer garantir: os demais campos do JSON entram livres (o tipo é inferido no analítico).</p>
+<h2 id="tipos"><a class="anchor" href="#tipos" aria-hidden="true">#</a>Tipos</h2>
+<div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Guarda</th><th>Exemplo</th></tr></thead><tbody><tr><td><code>STRING</code></td><td>Texto (um CEP <code>01234</code> não perde o zero)</td><td><code>&#x27;Uberaba&#x27;</code></td></tr><tr><td><code>INT</code> (ou <code>ID</code>)</td><td>Inteiro</td><td><code>42</code></td></tr><tr><td><code>DECIMAL</code> / <code>DECIMAL(p, s)</code></td><td>Número exato; <code>DECIMAL(10,2)</code> recusa mais de 2 casas em vez de arredondar</td><td><code>1500.50</code></td></tr><tr><td><code>BOOLEAN</code></td><td>Verdadeiro/falso (<code>sim</code>, <code>true</code>, <code>1</code> viram <code>TRUE</code>)</td><td><code>TRUE</code></td></tr><tr><td><code>DATE</code></td><td>Data</td><td><code>&#x27;2026-10-04&#x27;</code></td></tr><tr><td><code>DATETIME</code></td><td>Data e hora (sem fuso: grave sempre no mesmo fuso)</td><td><code>&#x27;2026-10-04 14:30:00&#x27;</code></td></tr><tr><td><code>GUID</code></td><td>Identificador único</td><td>UUIDv7</td></tr><tr><td><code>JSON</code></td><td>Documento livre</td><td><code>{&quot;a&quot;: 1}</code></td></tr></tbody></table></div>
+<h2 id="regras-por-campo"><a class="anchor" href="#regras-por-campo" aria-hidden="true">#</a>Regras por campo</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">CREATE</span> <span class="k">FACT</span> vendas.fatos.pedidos (
+  numero    <span class="k">STRING</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  cliente   <span class="k">REF</span> vendas.cadastro.clientes <span class="k">REQUIRED</span> <span class="k">CARRY</span> (nome),   <span class="c">-- precisa existir; copia o nome</span>
+  vendedor  <span class="k">REF</span> vendas.cadastro.vendedores <span class="k">OPTIONAL</span>,              <span class="c">-- pode ficar vazio</span>
+  valor     <span class="k">DECIMAL</span>(<span class="n">10</span>,<span class="n">2</span>) <span class="k">CHECK</span> (valor &gt; <span class="n">0</span> <span class="k">AND</span> valor &lt; <span class="n">100000</span>),
+  desconto  <span class="k">DECIMAL</span>(<span class="n">10</span>,<span class="n">2</span>) <span class="k">CHECK</span> (desconto &lt;= valor * <span class="n">0.5</span>),       <span class="c">-- pode usar outros campos</span>
+  status    <span class="k">STRING</span> <span class="k">IN</span> (<span class="s">&#x27;aberto&#x27;</span>, <span class="s">&#x27;faturado&#x27;</span>, <span class="s">&#x27;cancelado&#x27;</span>),
+  cep       <span class="k">STRING</span> <span class="k">PATTERN</span> <span class="s">&#x27;[0-9]{5}-[0-9]{3}&#x27;</span>,
+  email     <span class="k">STRING</span> <span class="k">UNIQUE</span>,
+  cpf       <span class="k">STRING</span> <span class="k">SENSITIVE</span>,
+  canal     <span class="k">STRING</span> <span class="k">DEFAULT</span> <span class="s">&#x27;loja&#x27;</span>,
+  criado_em <span class="k">DATETIME</span> <span class="k">DEFAULT</span> <span class="k">NOW</span>()
+) <span class="k">IDEMPOTENT</span> <span class="k">BY</span> (numero)</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Regra</th><th>Comportamento</th></tr></thead><tbody><tr><td><code>NOT NULL</code></td><td>O campo é obrigatório</td></tr><tr><td><code>REF tabela [REQUIRED | OPTIONAL]</code></td><td>O valor precisa existir como chave na tabela referenciada; o campo assume o tipo dela. <strong>No Power BI, vira o relacionamento</strong> (mesmo com nomes diferentes)</td></tr><tr><td><code>CARRY (campos)</code></td><td>Copia campos da referenciada na gravação (<code>cliente_nome</code>): o histórico fica como era no dia</td></tr><tr><td><code>CHECK (regra)</code></td><td>Comparações, <code>AND/OR/NOT</code>, <code>BETWEEN</code>, <code>IN</code>, <code>IS NULL</code>, <code>LIKE</code>/<code>ILIKE</code>, contas e funções (<code>UPPER</code>, <code>LOWER</code>, <code>TRIM</code>, <code>LENGTH</code>, <code>CONCAT</code>, <code>ROUND</code>, <code>ABS</code>, <code>COALESCE</code>). Campo vazio não bloqueia (use <code>NOT NULL</code>)</td></tr><tr><td><code>UNIQUE</code></td><td>O valor não se repete na tabela (vazios podem)</td></tr><tr><td><code>DEFAULT valor</code></td><td>Valor quando o campo não vem: texto, número, <code>TRUE</code>/<code>FALSE</code>, <code>NOW()</code>, <code>TODAY()</code></td></tr><tr><td><code>IN (…)</code></td><td>Lista de valores permitidos</td></tr><tr><td><code>PATTERN &#x27;…&#x27;</code></td><td>Formato do texto inteiro (expressão regular)</td></tr><tr><td><code>SENSITIVE</code></td><td>Dado pessoal: aparece mascarado (<code>***.***.*89-00</code>) para quem não tem <code>UNMASK</code></td></tr></tbody></table></div>
+<h2 id="quarentena"><a class="anchor" href="#quarentena" aria-hidden="true">#</a>Quarentena</h2>
+<p>Todo registro recusado (inclusive linha de JSON quebrada) vai para <strong><code>sys.log.quarentena</code></strong> com o motivo e o documento original, para corrigir e reenviar. Pela interface: <strong>Administração → Qualidade dos dados</strong>.</p>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">SELECT</span> * <span class="k">FROM</span> sys.log.quarentena <span class="k">ORDER</span> <span class="k">BY</span> quando DESC</code></pre></div>
+<h2 id="dedupe-exact-duplicatas-na-gravacao"><a class="anchor" href="#dedupe-exact-duplicatas-na-gravacao" aria-hidden="true">#</a><code>DEDUPE EXACT</code>: duplicatas na gravação</h2>
+<p>Para fatos que recebem a mesma leitura mais de uma vez (sensores, integrações que reenviam), sem chave natural:</p>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">CREATE</span> <span class="k">FACT</span> ingestao.iot.leituras (_id <span class="k">GUID</span> <span class="k">AUTO</span>, sensor <span class="k">STRING</span>, valor <span class="k">DECIMAL</span>, lido_em <span class="k">DATETIME</span>) <span class="k">DEDUPE</span> <span class="k">EXACT</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> sys.log.duplicatas      <span class="c">-- as cópias descartadas, recuperáveis</span></code></pre></div>
+<p>A cópia exata (mesmos campos de negócio, em qualquer ordem) conta como <strong>repetida</strong> e é guardada em <code>sys.log.duplicatas</code> (quando, tabela, id do original e o JSON). Ligar ou desligar depois: <code>ALTER RULES t SET DEDUPE EXACT</code> / <code>DROP DEDUPE</code>.</p>
+<h2 id="ver-e-versionar-a-definicao"><a class="anchor" href="#ver-e-versionar-a-definicao" aria-hidden="true">#</a>Ver e versionar a definição</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">DESCRIBE</span> vendas.fatos.pedidos
+<span class="k">SHOW</span> <span class="k">CREATE</span> <span class="k">TABLE</span> vendas.fatos.pedidos</code></pre></div>
+    </article>
+    <nav class="prevnext"><a class="prev" href="eng-organizacao.html"><small>Anterior</small>Catálogos e seções</a><a class="next" href="eng-explore-parse.html"><small>Próximo</small>Do JSON à estrela: EXPLORE e PARSE</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Encontrou um erro nesta página? Abra uma issue</a></p>
+  </main>
+  <aside class="toc" aria-label="Nesta página"><p>Nesta página</p><ul><li class="l2"><a href="#sintaxe">Sintaxe</a></li><li class="l2"><a href="#tipos">Tipos</a></li><li class="l2"><a href="#regras-por-campo">Regras por campo</a></li><li class="l2"><a href="#quarentena">Quarentena</a></li><li class="l2"><a href="#dedupe-exact-duplicatas-na-gravacao">DEDUPE EXACT: duplicatas na gravação</a></li><li class="l2"><a href="#ver-e-versionar-a-definicao">Ver e versionar a definição</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · beta pública v2.0.0-beta.1 · software gratuito para testes, código fechado, sem garantia.</div><div class="cols"><a href="../../docs/pt/introducao.html">Manual</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Segurança</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "Nada encontrado";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

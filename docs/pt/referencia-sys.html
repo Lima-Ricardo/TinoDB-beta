@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo sys e tabelas do sistema · Manual do TinoDB</title>
+<meta name="description" content="As tabelas que o próprio TinoDB mantém (histórico, quarentena, duplicatas, importações, monitoramento) e o calendário automático.">
+<meta property="og:title" content="Catálogo sys e tabelas do sistema · Manual do TinoDB">
+<meta property="og:description" content="As tabelas que o próprio TinoDB mantém (histórico, quarentena, duplicatas, importações, monitoramento) e o calendário automático.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../index.html#proposta" class="">Proposta</a>
+      <a href="../../index.html#download" class="">Download</a>
+      <a href="../../docs/pt/introducao.html" class="on">Manual</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../en/referencia-sys.html" class="lang" hreflang="en">English</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Baixar a beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Manual">
+    <div class="search"><input type="search" id="busca" placeholder="Procurar no manual" autocomplete="off" aria-label="Procurar no manual"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Índice do manual <span>· Catálogo sys e tabelas do sistema</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Começar</summary><ul><li><a href="introducao.html">O que é o TinoDB</a></li><li><a href="conceitos.html">Conceitos essenciais</a></li><li><a href="instalacao.html">Instalar e atualizar</a></li><li><a href="inicio-rapido.html">Do JSON à estrela em 10 minutos</a></li></ul></details><details class="navgroup"><summary>Usuário geral</summary><ul><li><a href="usuario-primeiros-passos.html">Primeiros passos (para quem nunca usou um banco)</a></li><li><a href="usuario-interface.html">Conhecendo a interface</a></li><li><a href="usuario-importar.html">Importar uma planilha ou arquivo</a></li><li><a href="usuario-consultar-sem-sql.html">Consultar sem escrever SQL</a></li><li><a href="usuario-graficos-dashboards.html">Gráficos, painel e dashboards</a></li><li><a href="usuario-conta-ajuda.html">Minha conta, idioma e ajuda</a></li></ul></details><details class="navgroup"><summary>Analista de dados</summary><ul><li><a href="analista-sql.html">Consultas SQL</a></li><li><a href="analista-busca-texto.html">Texto: ordem, acentos e busca</a></li><li><a href="analista-passado-duplicatas.html">Consultar o passado e tirar duplicatas</a></li><li><a href="analista-medidas-calendario.html">Medidas e calendário automático</a></li><li><a href="analista-views.html">Views e views materializadas</a></li><li><a href="analista-construtor-fluxo.html">Construtor visual em fluxo</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel e outras ferramentas</a></li></ul></details><details class="navgroup"><summary>Desenvolvedor</summary><ul><li><a href="dev-conexao.html">Conectar pelo protocolo Postgres</a></li><li><a href="dev-gravar.html">Gravar dados (INSERT)</a></li><li><a href="dev-api-http.html">API HTTP</a></li><li><a href="dev-alterar.html">Alterar, apagar e sincronizar dados</a></li><li><a href="dev-funcoes-gatilhos.html">Variáveis, funções e gatilhos</a></li><li><a href="dev-erros-transacoes.html">Erros, transações e cancelamento</a></li></ul></details><details class="navgroup"><summary>Engenheiro de dados</summary><ul><li><a href="eng-organizacao.html">Catálogos e seções</a></li><li><a href="eng-tabelas.html">Tabelas, tipos e regras de qualidade</a></li><li><a href="eng-explore-parse.html">Do JSON à estrela: EXPLORE e PARSE</a></li><li><a href="eng-eventos.html">Eventos de negócio: EMIT, BALANCE e CANCEL</a></li><li><a href="eng-copy.html">Importar e exportar arquivos (COPY)</a></li><li><a href="eng-alter.html">Mudar estrutura e regras (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Banco como código e otimização</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Serviço e configuração</a></li><li><a href="dba-rede-tls.html">Rede e TLS</a></li><li><a href="dba-usuarios-seguranca.html">Usuários, papéis e segurança</a></li><li><a href="dba-backup.html">Backup, restauração e cópia</a></li><li><a href="dba-manutencao.html">Lixeira e manutenção</a></li><li><a href="dba-monitoramento.html">Monitoramento e diagnóstico</a></li><li><a href="dba-atualizacao-problemas.html">Atualizar e resolver problemas</a></li></ul></details><details class="navgroup" open><summary>Referência</summary><ul><li><a href="referencia-comandos.html">Todos os comandos (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuração e variáveis</a></li><li><a href="referencia-sys.html" class="on" aria-current="page">Catálogo sys e tabelas do sistema</a></li><li><a href="limitacoes.html">Limitações da beta</a></li><li><a href="glossario.html">Glossário</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../index.html">Início</a> / <a href="introducao.html">Manual</a> / <span>Referência</span></nav>
+    <div class="betanote">Você está lendo o manual da <strong>beta pública 2.0</strong>. Comandos e telas podem mudar até a versão final.</div>
+    <article>
+      <h1>Catálogo sys e tabelas do sistema</h1>
+      <p class="lead">As tabelas que o próprio TinoDB mantém (histórico, quarentena, duplicatas, importações, monitoramento) e o calendário automático.</p>
+      <div class="table-wrap"><table><thead><tr><th>Tabela</th><th>Conteúdo</th><th>Quem lê</th></tr></thead><tbody><tr><td><code>sys.log.historico</code></td><td>Todo comando que muda o banco, logins aceitos e recusados, tentativas negadas, leituras sem máscara, falhas de gatilho; com usuário, origem e resultado</td><td>DBA</td></tr><tr><td><code>sys.log.quarentena</code></td><td>Registros recusados pelas regras, com o motivo e o documento original</td><td>DBA (e pela tela <em>Qualidade dos dados</em>)</td></tr><tr><td><code>sys.log.duplicatas</code></td><td>Cópias descartadas pelo <code>DEDUPE EXACT</code> (quando, tabela, id do original, JSON)</td><td>DBA</td></tr><tr><td><code>sys.log.importacoes</code></td><td>Cada <code>COPY … FROM</code>: quem, quando, arquivo, tabela, tamanho, encoding, lidos, gravados, pulados, recusados, duração, SHA-256</td><td>DBA</td></tr><tr><td><code>sys.monitor.metricas</code></td><td>Amostras a cada 5 s: memória, CPU, disco, gravações, consultas, atraso</td><td>DBA</td></tr><tr><td><code>sys.monitor.consultas</code></td><td>Consultas recentes com tempo, usuário, origem e erro</td><td>DBA</td></tr><tr><td><code>&lt;catalogo&gt;.calendario.datas</code></td><td>Calendário automático (um dia por linha)</td><td>Quem lê o catálogo</td></tr><tr><td><code>information_schema.*</code>, <code>pg_catalog.*</code></td><td>Metadados para as ferramentas (tabelas, colunas, chaves, relacionamentos)</td><td>Ferramentas</td></tr></tbody></table></div>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">SELECT</span> quando, usuario, origem, comando, resultado <span class="k">FROM</span> sys.log.historico <span class="k">ORDER</span> <span class="k">BY</span> quando DESC <span class="k">LIMIT</span> <span class="n">50</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> sys.log.quarentena <span class="k">WHERE</span> tabela = <span class="s">&#x27;vendas.fatos.itens&#x27;</span>
+<span class="k">TRUNCATE</span> sys.log.importacoes                                   <span class="c">-- só o DBA</span>
+<span class="k">DELETE</span> <span class="k">FROM</span> sys.log.importacoes <span class="k">WHERE</span> quando &lt; <span class="s">&#x27;2026-01-01&#x27;</span></code></pre></div>
+<p>Os nomes <code>sys</code>, <code>datafusion</code>, <code>information_schema</code> e <code>pg_catalog</code> são reservados.</p>
+    </article>
+    <nav class="prevnext"><a class="prev" href="referencia-configuracao.html"><small>Anterior</small>Configuração e variáveis</a><a class="next" href="limitacoes.html"><small>Próximo</small>Limitações da beta</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Encontrou um erro nesta página? Abra uma issue</a></p>
+  </main>
+  <aside class="toc" aria-label="Nesta página"><p>Nesta página</p><ul></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · beta pública v2.0.0-beta.1 · software gratuito para testes, código fechado, sem garantia.</div><div class="cols"><a href="../../docs/pt/introducao.html">Manual</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Segurança</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "Nada encontrado";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

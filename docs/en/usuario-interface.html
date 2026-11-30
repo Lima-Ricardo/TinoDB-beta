@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting to know the console · TinoDB documentation</title>
+<meta name="description" content="A tour of the TinoDB screen: the top menu, the toolbar, the catalog on the left, the editor, the result and the footer.">
+<meta property="og:title" content="Getting to know the console · TinoDB documentation">
+<meta property="og:description" content="A tour of the TinoDB screen: the top menu, the toolbar, the catalog on the left, the editor, the result and the footer.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../en/index.html#proposta" class="">Why TinoDB</a>
+      <a href="../../en/index.html#download" class="">Download</a>
+      <a href="../../docs/en/introducao.html" class="on">Docs</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../pt/usuario-interface.html" class="lang" hreflang="pt">Português</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download the beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Docs">
+    <div class="search"><input type="search" id="busca" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Docs contents <span>· Getting to know the console</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Get started</summary><ul><li><a href="introducao.html">What is TinoDB</a></li><li><a href="conceitos.html">Core concepts</a></li><li><a href="instalacao.html">Install and upgrade</a></li><li><a href="inicio-rapido.html">From JSON to star schema in 10 minutes</a></li></ul></details><details class="navgroup" open><summary>General user</summary><ul><li><a href="usuario-primeiros-passos.html">First steps (if you have never used a database)</a></li><li><a href="usuario-interface.html" class="on" aria-current="page">Getting to know the console</a></li><li><a href="usuario-importar.html">Import a spreadsheet or file</a></li><li><a href="usuario-consultar-sem-sql.html">Query without writing SQL</a></li><li><a href="usuario-graficos-dashboards.html">Charts, board and dashboards</a></li><li><a href="usuario-conta-ajuda.html">My account, language and help</a></li></ul></details><details class="navgroup"><summary>Data analyst</summary><ul><li><a href="analista-sql.html">SQL queries</a></li><li><a href="analista-busca-texto.html">Text: ordering, accents and search</a></li><li><a href="analista-passado-duplicatas.html">Query the past and remove duplicates</a></li><li><a href="analista-medidas-calendario.html">Measures and automatic calendar</a></li><li><a href="analista-views.html">Views and materialized views</a></li><li><a href="analista-construtor-fluxo.html">Visual flow builder</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel and other tools</a></li></ul></details><details class="navgroup"><summary>Developer</summary><ul><li><a href="dev-conexao.html">Connect over the Postgres protocol</a></li><li><a href="dev-gravar.html">Write data (INSERT)</a></li><li><a href="dev-api-http.html">HTTP API</a></li><li><a href="dev-alterar.html">Update, delete and sync data</a></li><li><a href="dev-funcoes-gatilhos.html">Variables, functions and triggers</a></li><li><a href="dev-erros-transacoes.html">Errors, transactions and cancellation</a></li></ul></details><details class="navgroup"><summary>Data engineer</summary><ul><li><a href="eng-organizacao.html">Catalogs and sections</a></li><li><a href="eng-tabelas.html">Tables, types and quality rules</a></li><li><a href="eng-explore-parse.html">From JSON to star schema: EXPLORE and PARSE</a></li><li><a href="eng-eventos.html">Business events: EMIT, BALANCE and CANCEL</a></li><li><a href="eng-copy.html">Import and export files (COPY)</a></li><li><a href="eng-alter.html">Change structure and rules (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Database as code and tuning</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Service and configuration</a></li><li><a href="dba-rede-tls.html">Network and TLS</a></li><li><a href="dba-usuarios-seguranca.html">Users, roles and security</a></li><li><a href="dba-backup.html">Backup, restore and clone</a></li><li><a href="dba-manutencao.html">Recycle bin and maintenance</a></li><li><a href="dba-monitoramento.html">Monitoring and diagnostics</a></li><li><a href="dba-atualizacao-problemas.html">Upgrade and troubleshooting</a></li></ul></details><details class="navgroup"><summary>Reference</summary><ul><li><a href="referencia-comandos.html">All commands (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuration and variables</a></li><li><a href="referencia-sys.html">The sys catalog and system tables</a></li><li><a href="limitacoes.html">Beta limitations</a></li><li><a href="glossario.html">Glossary</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../en/index.html">Home</a> / <a href="introducao.html">Docs</a> / <span>General user</span></nav>
+    <div class="betanote">You are reading the docs for the <strong>2.0 public beta</strong>. Commands and screens may change before the final release.</div>
+    <article>
+      <h1>Getting to know the console</h1>
+      <p class="lead">A tour of the TinoDB screen: the top menu, the toolbar, the catalog on the left, the editor, the result and the footer.</p>
+      <h2 id="the-main-screen"><a class="anchor" href="#the-main-screen" aria-hidden="true">#</a>The main screen</h2>
+<figure><a href="../../assets/img/en/editor.jpg" target="_blank" rel="noopener"><img src="../../assets/img/en/editor.jpg" alt="The Queries screen: catalog on the left, editor in the middle and result at the bottom" loading="lazy"></a><figcaption>The Queries screen: catalog on the left, editor in the middle and result at the bottom</figcaption></figure>
+<h3 id="the-top-menu"><a class="anchor" href="#the-top-menu" aria-hidden="true">#</a>The top menu</h3>
+<div class="table-wrap"><table><thead><tr><th>Tab</th><th>What it is for</th></tr></thead><tbody><tr><td><strong>Dashboards</strong></td><td>Build dashboards with several charts and indicators, with pages</td></tr><tr><td><strong>Queries</strong></td><td>Ask the data questions (the screen you will use most)</td></tr><tr><td><strong>Board</strong></td><td>The charts you "pinned" to see them always up to date</td></tr><tr><td><strong>Import</strong></td><td>Bring a spreadsheet or file into TinoDB</td></tr><tr><td><strong>Monitoring</strong></td><td>Database health (administrators only)</td></tr><tr><td><strong>Administration</strong></td><td>Users, backups and maintenance (administrators only)</td></tr></tbody></table></div>
+<p>On the right are <strong>?</strong> (an in-app help guide) and your <strong>profile</strong> (account, light/dark theme, language and sign out).</p>
+<h3 id="the-toolbar"><a class="anchor" href="#the-toolbar" aria-hidden="true">#</a>The toolbar</h3>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>What it does</th></tr></thead><tbody><tr><td>🔌 <strong>Connected</strong></td><td>Shows whether the screen is linked to the database. Click to connect to another server or disconnect</td></tr><tr><td><strong>Catalog</strong></td><td>Picks which "drawer" you are using. <em>All allowed</em> shows everything you can see</td></tr><tr><td><strong>+</strong></td><td>Creates a new catalog or section (if you have permission)</td></tr><tr><td>🔍 <strong>Ctrl+K</strong></td><td>Searches anything: tables, saved queries and actions</td></tr><tr><td><strong>File / Edit / View</strong></td><td>Editor menus: open, save, undo, format, show panels</td></tr><tr><td><strong>View as flow</strong></td><td>Shows your query as a diagram of steps</td></tr><tr><td><strong>Build</strong></td><td>Opens the visual builder (build the question by clicking)</td></tr><tr><td><strong>Save</strong></td><td>Keeps the query for later (<strong>Ctrl+S</strong>)</td></tr><tr><td><strong>Run</strong></td><td>Runs the query (<strong>Ctrl+Enter</strong> or <strong>F5</strong>)</td></tr></tbody></table></div>
+<h3 id="the-catalog-left"><a class="anchor" href="#the-catalog-left" aria-hidden="true">#</a>The catalog (left)</h3>
+<p>The list of everything in the database, as a tree: catalog → section → table. Badges show each table's type:</p>
+<div class="table-wrap"><table><thead><tr><th>Badge</th><th>Means</th></tr></thead><tbody><tr><td><strong>FACT</strong></td><td>Activity table (sales, orders, readings)</td></tr><tr><td><strong>DIM</strong></td><td>Master data table (customers, products)</td></tr><tr><td><strong>MVW</strong></td><td>Ready-made result of a query, refreshed automatically</td></tr></tbody></table></div>
+<ul><li>Click the arrow to see a table's columns.</li><li><strong>Double-click</strong> a table to see its data.</li><li>The <strong>History</strong> and <strong>Saved</strong> tabs list the queries you ran and the ones you saved.</li></ul>
+<h3 id="the-editor-middle"><a class="anchor" href="#the-editor-middle" aria-hidden="true">#</a>The editor (middle)</h3>
+<p>Where the question is written. You can have several <strong>tabs</strong> (like in a browser), each with its own text and result. Tabs are kept: closing and coming back loses nothing. Double-click a tab name to rename it; middle-click closes it.</p>
+<h3 id="the-result-bottom"><a class="anchor" href="#the-result-bottom" aria-hidden="true">#</a>The result (bottom)</h3>
+<ul><li><strong>Table</strong> shows the rows; <strong>Chart</strong> turns them into bars, lines or pie.</li><li>Click a column <strong>header</strong> to sort. Drag its border to widen it.</li><li>Click a <strong>cell</strong>: arrows move, <strong>Ctrl+C</strong> copies, <strong>Enter</strong> shows the full value.</li><li>The result footer summarizes the selected column (sum, average, min, max).</li><li><strong>Copy</strong>, <strong>CSV</strong> and <strong>Excel</strong> take the result out (up to 5,000 rows).</li><li>The result shows up to 5,000 rows and warns when it truncates.</li></ul>
+<h3 id="the-screen-footer"><a class="anchor" href="#the-screen-footer" aria-hidden="true">#</a>The screen footer</h3>
+<p>Shows whether you are connected, the address, the TinoDB version and <strong>how old the data is</strong> ("data from the last batch, 14 s ago · batch every 20 s"). New data appears in queries within 20 seconds.</p>
+<h2 id="quick-search-ctrl-k"><a class="anchor" href="#quick-search-ctrl-k" aria-hidden="true">#</a>Quick search (Ctrl+K)</h2>
+<p>Press <strong>Ctrl+K</strong> anywhere and type. It finds tables, saved queries, open tabs and actions (run, new tab, builder, import, theme…), even without accents and with words in any order: <code>itens vend</code> finds <code>vendas.fatos.itens</code>.</p>
+<figure><a href="../../assets/img/pt/busca.jpg" target="_blank" rel="noopener"><img src="../../assets/img/pt/busca.jpg" alt="Quick search finding a table" loading="lazy"></a><figcaption>Quick search finding a table</figcaption></figure>
+<h2 id="keyboard-shortcuts"><a class="anchor" href="#keyboard-shortcuts" aria-hidden="true">#</a>Keyboard shortcuts</h2>
+<div class="table-wrap"><table><thead><tr><th>Shortcut</th><th>Does</th></tr></thead><tbody><tr><td><strong>Ctrl+Enter</strong> or <strong>F5</strong></td><td>Runs the query (or only the selected part)</td></tr><tr><td><strong>Ctrl+K</strong></td><td>Quick search</td></tr><tr><td><strong>Ctrl+S</strong></td><td>Saves the query</td></tr><tr><td><strong>Ctrl+Z</strong></td><td>Undo in the editor</td></tr><tr><td>Arrows + <strong>Ctrl+C</strong></td><td>Move and copy in the result</td></tr></tbody></table></div>
+    </article>
+    <nav class="prevnext"><a class="prev" href="usuario-primeiros-passos.html"><small>Previous</small>First steps (if you have never used a database)</a><a class="next" href="usuario-importar.html"><small>Next</small>Import a spreadsheet or file</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Found a problem on this page? Open an issue</a></p>
+  </main>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#the-main-screen">The main screen</a></li><li class="l3"><a href="#the-top-menu">The top menu</a></li><li class="l3"><a href="#the-toolbar">The toolbar</a></li><li class="l3"><a href="#the-catalog-left">The catalog (left)</a></li><li class="l3"><a href="#the-editor-middle">The editor (middle)</a></li><li class="l3"><a href="#the-result-bottom">The result (bottom)</a></li><li class="l3"><a href="#the-screen-footer">The screen footer</a></li><li class="l2"><a href="#quick-search-ctrl-k">Quick search (Ctrl+K)</a></li><li class="l2"><a href="#keyboard-shortcuts">Keyboard shortcuts</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · public beta v2.0.0-beta.1 · free software for testing, closed source, no warranty.</div><div class="cols"><a href="../../docs/en/introducao.html">Docs</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Security</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "No results";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lixeira e manutenção · Manual do TinoDB</title>
+<meta name="description" content="A lixeira com UNDROP, VACUUM, OPTIMIZE e SHOW STORAGE, e como apagar dados pessoais de vez para atender a LGPD.">
+<meta property="og:title" content="Lixeira e manutenção · Manual do TinoDB">
+<meta property="og:description" content="A lixeira com UNDROP, VACUUM, OPTIMIZE e SHOW STORAGE, e como apagar dados pessoais de vez para atender a LGPD.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../index.html#proposta" class="">Proposta</a>
+      <a href="../../index.html#download" class="">Download</a>
+      <a href="../../docs/pt/introducao.html" class="on">Manual</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../en/dba-manutencao.html" class="lang" hreflang="en">English</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Baixar a beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Manual">
+    <div class="search"><input type="search" id="busca" placeholder="Procurar no manual" autocomplete="off" aria-label="Procurar no manual"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Índice do manual <span>· Lixeira e manutenção</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Começar</summary><ul><li><a href="introducao.html">O que é o TinoDB</a></li><li><a href="conceitos.html">Conceitos essenciais</a></li><li><a href="instalacao.html">Instalar e atualizar</a></li><li><a href="inicio-rapido.html">Do JSON à estrela em 10 minutos</a></li></ul></details><details class="navgroup"><summary>Usuário geral</summary><ul><li><a href="usuario-primeiros-passos.html">Primeiros passos (para quem nunca usou um banco)</a></li><li><a href="usuario-interface.html">Conhecendo a interface</a></li><li><a href="usuario-importar.html">Importar uma planilha ou arquivo</a></li><li><a href="usuario-consultar-sem-sql.html">Consultar sem escrever SQL</a></li><li><a href="usuario-graficos-dashboards.html">Gráficos, painel e dashboards</a></li><li><a href="usuario-conta-ajuda.html">Minha conta, idioma e ajuda</a></li></ul></details><details class="navgroup"><summary>Analista de dados</summary><ul><li><a href="analista-sql.html">Consultas SQL</a></li><li><a href="analista-busca-texto.html">Texto: ordem, acentos e busca</a></li><li><a href="analista-passado-duplicatas.html">Consultar o passado e tirar duplicatas</a></li><li><a href="analista-medidas-calendario.html">Medidas e calendário automático</a></li><li><a href="analista-views.html">Views e views materializadas</a></li><li><a href="analista-construtor-fluxo.html">Construtor visual em fluxo</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel e outras ferramentas</a></li></ul></details><details class="navgroup"><summary>Desenvolvedor</summary><ul><li><a href="dev-conexao.html">Conectar pelo protocolo Postgres</a></li><li><a href="dev-gravar.html">Gravar dados (INSERT)</a></li><li><a href="dev-api-http.html">API HTTP</a></li><li><a href="dev-alterar.html">Alterar, apagar e sincronizar dados</a></li><li><a href="dev-funcoes-gatilhos.html">Variáveis, funções e gatilhos</a></li><li><a href="dev-erros-transacoes.html">Erros, transações e cancelamento</a></li></ul></details><details class="navgroup"><summary>Engenheiro de dados</summary><ul><li><a href="eng-organizacao.html">Catálogos e seções</a></li><li><a href="eng-tabelas.html">Tabelas, tipos e regras de qualidade</a></li><li><a href="eng-explore-parse.html">Do JSON à estrela: EXPLORE e PARSE</a></li><li><a href="eng-eventos.html">Eventos de negócio: EMIT, BALANCE e CANCEL</a></li><li><a href="eng-copy.html">Importar e exportar arquivos (COPY)</a></li><li><a href="eng-alter.html">Mudar estrutura e regras (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Banco como código e otimização</a></li></ul></details><details class="navgroup" open><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Serviço e configuração</a></li><li><a href="dba-rede-tls.html">Rede e TLS</a></li><li><a href="dba-usuarios-seguranca.html">Usuários, papéis e segurança</a></li><li><a href="dba-backup.html">Backup, restauração e cópia</a></li><li><a href="dba-manutencao.html" class="on" aria-current="page">Lixeira e manutenção</a></li><li><a href="dba-monitoramento.html">Monitoramento e diagnóstico</a></li><li><a href="dba-atualizacao-problemas.html">Atualizar e resolver problemas</a></li></ul></details><details class="navgroup"><summary>Referência</summary><ul><li><a href="referencia-comandos.html">Todos os comandos (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuração e variáveis</a></li><li><a href="referencia-sys.html">Catálogo sys e tabelas do sistema</a></li><li><a href="limitacoes.html">Limitações da beta</a></li><li><a href="glossario.html">Glossário</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../index.html">Início</a> / <a href="introducao.html">Manual</a> / <span>DBA</span></nav>
+    <div class="betanote">Você está lendo o manual da <strong>beta pública 2.0</strong>. Comandos e telas podem mudar até a versão final.</div>
+    <article>
+      <h1>Lixeira e manutenção</h1>
+      <p class="lead">A lixeira com UNDROP, VACUUM, OPTIMIZE e SHOW STORAGE, e como apagar dados pessoais de vez para atender a LGPD.</p>
+      <h2 id="lixeira-undrop"><a class="anchor" href="#lixeira-undrop" aria-hidden="true">#</a>Lixeira: <code>UNDROP</code></h2>
+<p>Nenhum <code>DROP</code> apaga na hora: o objeto vai para a lixeira, com os registros.</p>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">DROP</span> <span class="k">TABLE</span> vendas.fatos.itens <span class="k">CASCADE</span>
+<span class="c">-- tabela vendas.fatos.itens apagada; 1 regra(s) PARSE removida(s); 1 MVW(s) apagada(s)</span>
+<span class="c">--   (pode ser desfeito com UNDROP TABLE vendas.fatos.itens por 7 dia(s))</span>
+
+<span class="k">SHOW</span> <span class="k">DROPPED</span>
+<span class="k">UNDROP</span> <span class="k">TABLE</span> vendas.fatos.itens      <span class="c">-- volta com a regra e a MVW que saíram junto</span>
+<span class="k">UNDROP</span> <span class="k">SECTION</span> vendas.fatos
+<span class="k">UNDROP</span> <span class="k">CATALOG</span> vendas
+<span class="k">UNDROP</span> <span class="k">MEASURE</span> vendas.fatos.receita
+<span class="k">UNDROP</span> <span class="k">MVW</span> vendas.fatos.resumo
+<span class="k">UNDROP</span> <span class="k">VIEW</span> vendas.cadastro.ativos
+<span class="k">UNDROP</span> <span class="k">FUNCTION</span> vendas.fatos.faixa</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Regra</th><th>Comportamento</th></tr></thead><tbody><tr><td>Grupo</td><td>Desfazer um <code>DROP … CASCADE</code> traz tudo o que saiu naquele comando</td></tr><tr><td>Nada pela metade</td><td>Se já existe outro objeto com o mesmo nome, recusa e explica</td></tr><tr><td>Mais recente</td><td>Se o mesmo nome foi apagado mais de uma vez, volta o mais recente</td></tr><tr><td>Prazo</td><td>7 dias (<code>TINO_LIXEIRA_DIAS</code>); depois, o lote (uma vez por hora) ou o <code>VACUUM</code> apagam de vez</td></tr><tr><td>Permissão</td><td>Quem podia apagar pode desfazer; seção e catálogo, só o DBA</td></tr></tbody></table></div>
+<p>Pela interface: <strong>Administração → Lixeira</strong> (botão <strong>Desfazer</strong>).</p>
+<h2 id="show-storage-vacuum-optimize"><a class="anchor" href="#show-storage-vacuum-optimize" aria-hidden="true">#</a><code>SHOW STORAGE</code>, <code>VACUUM</code>, <code>OPTIMIZE</code></h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">SHOW</span> <span class="k">STORAGE</span>                                   <span class="c">-- todas as tabelas (DBA)</span>
+<span class="k">SHOW</span> <span class="k">STORAGE</span> <span class="k">CATALOG</span> vendas                    <span class="c">-- ou SECTION vendas.loja, ou uma tabela</span>
+
+<span class="k">VACUUM</span> <span class="k">DRY</span> <span class="k">RUN</span>                                 <span class="c">-- só mostra o que seria apagado</span>
+<span class="k">VACUUM</span>                                         <span class="c">-- banco inteiro</span>
+<span class="k">VACUUM</span> <span class="k">CATALOG</span> vendas                          <span class="c">-- ou SECTION, ou uma tabela</span>
+<span class="k">VACUUM</span> <span class="k">RETAIN</span> <span class="n">2</span> <span class="k">DAYS</span>                           <span class="c">-- prazo diferente para a lixeira e o histórico</span>
+<span class="k">VACUUM</span> <span class="k">RETAIN</span> <span class="n">0</span> <span class="k">DAYS</span>                           <span class="c">-- esvazia lixeira e histórico de TODAS as tabelas</span>
+
+<span class="k">OPTIMIZE</span> vendas.fatos.itens <span class="k">ORDER</span> <span class="k">BY</span> (data)    <span class="c">-- veja Banco como código e otimização</span></code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Comando</th><th>O que faz</th><th>Quem</th></tr></thead><tbody><tr><td><code>SHOW STORAGE</code></td><td>Por tabela e MVW: tipo, linhas, arquivos, tamanho no analítico e no motor de gravação, ordenação</td><td>Leitor do catálogo; sem alcance, o DBA</td></tr><tr><td><code>VACUUM</code></td><td>Apaga do analítico o que ninguém usa (versões antigas, sobras, temporários), compacta o motor de gravação e remove espaços de tabela sem dono. Trava o lote enquanto roda</td><td>DBA</td></tr><tr><td><code>OPTIMIZE</code></td><td>Junta os arquivos da tabela num só e compacta o motor de gravação</td><td>Engenheiro; banco inteiro, DBA</td></tr></tbody></table></div>
+<figure><a href="../../assets/img/pt/armazenamento.jpg" target="_blank" rel="noopener"><img src="../../assets/img/pt/armazenamento.jpg" alt="Armazenamento por tabela, com VACUUM e OPTIMIZE" loading="lazy"></a><figcaption>Armazenamento por tabela, com VACUUM e OPTIMIZE</figcaption></figure>
+<p>Na 2.0, o motor de gravação comprime com <strong>ZSTD</strong> os dados já compactados: depois de um <code>VACUUM</code> ou <code>OPTIMIZE</code>, o espaço do motor de gravação cai bastante (−42% medido em pedidos de API).</p>
+<h2 id="dados-pessoais-lgpd-apagar-de-vez"><a class="anchor" href="#dados-pessoais-lgpd-apagar-de-vez" aria-hidden="true">#</a>Dados pessoais (LGPD): apagar de vez</h2>
+<p>O <code>DELETE</code> tira o registro das consultas, mas ele continua 7 dias no registro de alterações (para <code>AS OF</code> e <code>UNDELETE</code>) e nos backups. Para um pedido de exclusão:</p>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">DELETE</span> <span class="k">FROM</span> vendas.cadastro.clientes <span class="k">WHERE</span> cpf = <span class="s">&#x27;…&#x27;</span>
+<span class="k">VACUUM</span> <span class="k">RETAIN</span> <span class="n">0</span> <span class="k">DAYS</span>     <span class="c">-- apaga de vez o histórico, os apagados e a lixeira (de todas as tabelas)</span></code></pre></div>
+<p>Os backups antigos ainda contêm a pessoa até saírem da rotação (12 backups de 2 em 2 horas = 1 dia, no padrão); apague-os antes se o pedido exigir. A decisão sobre a LGPD é do controlador dos dados; o banco dá a ferramenta.</p>
+    </article>
+    <nav class="prevnext"><a class="prev" href="dba-backup.html"><small>Anterior</small>Backup, restauração e cópia</a><a class="next" href="dba-monitoramento.html"><small>Próximo</small>Monitoramento e diagnóstico</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Encontrou um erro nesta página? Abra uma issue</a></p>
+  </main>
+  <aside class="toc" aria-label="Nesta página"><p>Nesta página</p><ul><li class="l2"><a href="#lixeira-undrop">Lixeira: UNDROP</a></li><li class="l2"><a href="#show-storage-vacuum-optimize">SHOW STORAGE, VACUUM, OPTIMIZE</a></li><li class="l2"><a href="#dados-pessoais-lgpd-apagar-de-vez">Dados pessoais (LGPD): apagar de vez</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · beta pública v2.0.0-beta.1 · software gratuito para testes, código fechado, sem garantia.</div><div class="cols"><a href="../../docs/pt/introducao.html">Manual</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Segurança</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "Nada encontrado";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

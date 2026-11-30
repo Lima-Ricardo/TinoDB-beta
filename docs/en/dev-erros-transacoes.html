@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Errors, transactions and cancellation · TinoDB documentation</title>
+<meta name="description" content="SQLSTATE error codes, how TinoDB handles BEGIN/COMMIT/ROLLBACK, cancellation, per-query time limits and the limits the server enforces.">
+<meta property="og:title" content="Errors, transactions and cancellation · TinoDB documentation">
+<meta property="og:description" content="SQLSTATE error codes, how TinoDB handles BEGIN/COMMIT/ROLLBACK, cancellation, per-query time limits and the limits the server enforces.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../en/index.html#proposta" class="">Why TinoDB</a>
+      <a href="../../en/index.html#download" class="">Download</a>
+      <a href="../../docs/en/introducao.html" class="on">Docs</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../pt/dev-erros-transacoes.html" class="lang" hreflang="pt">Português</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download the beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Docs">
+    <div class="search"><input type="search" id="busca" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Docs contents <span>· Errors, transactions and cancellation</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Get started</summary><ul><li><a href="introducao.html">What is TinoDB</a></li><li><a href="conceitos.html">Core concepts</a></li><li><a href="instalacao.html">Install and upgrade</a></li><li><a href="inicio-rapido.html">From JSON to star schema in 10 minutes</a></li></ul></details><details class="navgroup"><summary>General user</summary><ul><li><a href="usuario-primeiros-passos.html">First steps (if you have never used a database)</a></li><li><a href="usuario-interface.html">Getting to know the console</a></li><li><a href="usuario-importar.html">Import a spreadsheet or file</a></li><li><a href="usuario-consultar-sem-sql.html">Query without writing SQL</a></li><li><a href="usuario-graficos-dashboards.html">Charts, board and dashboards</a></li><li><a href="usuario-conta-ajuda.html">My account, language and help</a></li></ul></details><details class="navgroup"><summary>Data analyst</summary><ul><li><a href="analista-sql.html">SQL queries</a></li><li><a href="analista-busca-texto.html">Text: ordering, accents and search</a></li><li><a href="analista-passado-duplicatas.html">Query the past and remove duplicates</a></li><li><a href="analista-medidas-calendario.html">Measures and automatic calendar</a></li><li><a href="analista-views.html">Views and materialized views</a></li><li><a href="analista-construtor-fluxo.html">Visual flow builder</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel and other tools</a></li></ul></details><details class="navgroup" open><summary>Developer</summary><ul><li><a href="dev-conexao.html">Connect over the Postgres protocol</a></li><li><a href="dev-gravar.html">Write data (INSERT)</a></li><li><a href="dev-api-http.html">HTTP API</a></li><li><a href="dev-alterar.html">Update, delete and sync data</a></li><li><a href="dev-funcoes-gatilhos.html">Variables, functions and triggers</a></li><li><a href="dev-erros-transacoes.html" class="on" aria-current="page">Errors, transactions and cancellation</a></li></ul></details><details class="navgroup"><summary>Data engineer</summary><ul><li><a href="eng-organizacao.html">Catalogs and sections</a></li><li><a href="eng-tabelas.html">Tables, types and quality rules</a></li><li><a href="eng-explore-parse.html">From JSON to star schema: EXPLORE and PARSE</a></li><li><a href="eng-eventos.html">Business events: EMIT, BALANCE and CANCEL</a></li><li><a href="eng-copy.html">Import and export files (COPY)</a></li><li><a href="eng-alter.html">Change structure and rules (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Database as code and tuning</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Service and configuration</a></li><li><a href="dba-rede-tls.html">Network and TLS</a></li><li><a href="dba-usuarios-seguranca.html">Users, roles and security</a></li><li><a href="dba-backup.html">Backup, restore and clone</a></li><li><a href="dba-manutencao.html">Recycle bin and maintenance</a></li><li><a href="dba-monitoramento.html">Monitoring and diagnostics</a></li><li><a href="dba-atualizacao-problemas.html">Upgrade and troubleshooting</a></li></ul></details><details class="navgroup"><summary>Reference</summary><ul><li><a href="referencia-comandos.html">All commands (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuration and variables</a></li><li><a href="referencia-sys.html">The sys catalog and system tables</a></li><li><a href="limitacoes.html">Beta limitations</a></li><li><a href="glossario.html">Glossary</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../en/index.html">Home</a> / <a href="introducao.html">Docs</a> / <span>Developer</span></nav>
+    <div class="betanote">You are reading the docs for the <strong>2.0 public beta</strong>. Commands and screens may change before the final release.</div>
+    <article>
+      <h1>Errors, transactions and cancellation</h1>
+      <p class="lead">SQLSTATE error codes, how TinoDB handles BEGIN/COMMIT/ROLLBACK, cancellation, per-query time limits and the limits the server enforces.</p>
+      <h2 id="error-codes-sqlstate"><a class="anchor" href="#error-codes-sqlstate" aria-hidden="true">#</a>Error codes (SQLSTATE)</h2>
+<p>Errors carry the PostgreSQL code, so drivers handle them as usual; the message explains what to do (in Portuguese in this beta).</p>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td><code>42501</code></td><td>No permission</td></tr><tr><td><code>42P01</code></td><td>Table does not exist</td></tr><tr><td><code>42703</code></td><td>Column does not exist</td></tr><tr><td><code>42601</code></td><td>Syntax error</td></tr><tr><td><code>23505</code></td><td>Duplicate key (<code>UNIQUE</code>)</td></tr><tr><td><code>57014</code></td><td>Query cancelled or timed out</td></tr><tr><td><code>53100</code></td><td>Disk full (writes blocked above the limit)</td></tr><tr><td><code>53200</code></td><td>Not enough memory for the query</td></tr><tr><td><code>53300</code></td><td>Too many connections</td></tr><tr><td><code>0A000</code></td><td>Command not supported</td></tr></tbody></table></div>
+<h2 id="transactions"><a class="anchor" href="#transactions" aria-hidden="true">#</a>Transactions</h2>
+<p>Each command is <strong>atomic</strong> (one record and everything its rules generate) and committed immediately.</p>
+<ul><li><code>BEGIN</code> and <code>COMMIT</code> are accepted, because drivers send them automatically.</li><li>A <code>ROLLBACK</code> after writing <strong>does not undo</strong>: TinoDB warns with a <strong>WARNING</strong> instead of pretending.</li><li>To go back: <code>UNDELETE</code>, <code>UNDO IMPORT</code>, <code>AS OF</code>.</li><li>For "all or nothing" loads: <code>COPY … WITH (ON_ERROR stop)</code> or <code>MERGE</code>.</li></ul>
+<h2 id="cancel-and-time-limits"><a class="anchor" href="#cancel-and-time-limits" aria-hidden="true">#</a>Cancel and time limits</h2>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>How</th></tr></thead><tbody><tr><td>Cancel</td><td>The driver's <code>cancel()</code>, the stop button in DBeaver/Power BI, or <code>KILL n</code> (DBA)</td></tr><tr><td>Session limit</td><td><code>SET statement_timeout = &#x27;30s&#x27;</code></td></tr><tr><td>Server ceiling</td><td>300 s by default (<code>[consultas] tempo_maximo_segundos</code>)</td></tr><tr><td>Mid-stream</td><td>Cancellation stops the query even while rows are being delivered</td></tr></tbody></table></div>
+<p><code>KILL</code> and the time limit apply to queries. Commands that change data (<code>OPTIMIZE</code>, <code>BACKUP</code>, <code>UPDATE</code>…) run to completion, to leave nothing half done.</p>
+<h2 id="server-limits"><a class="anchor" href="#server-limits" aria-hidden="true">#</a>Server limits</h2>
+<div class="table-wrap"><table><thead><tr><th>Limit</th><th>Default</th><th>When exceeded</th></tr></thead><tbody><tr><td>Query memory (combined)</td><td>Half the RAM</td><td>Overflow spills to temporary disk; a query that doesn't fit is refused (<code>53200</code>) without bringing the database down</td></tr><tr><td>Connector connections</td><td>200</td><td>The next one is refused (<code>53300</code>)</td></tr><tr><td>Idle session</td><td>8 h</td><td>It is closed (the tool reconnects)</td></tr><tr><td>Data disk</td><td>90%</td><td>Writes refused (<code>53100</code>); queries continue</td></tr></tbody></table></div>
+<h2 id="encoding"><a class="anchor" href="#encoding" aria-hidden="true">#</a>Encoding</h2>
+<p>Internally everything is UTF-8. Clients asking for another <code>client_encoding</code> (e.g. <code>LATIN1</code>, <code>WIN1252</code>) send and receive text in that encoding; also with <code>SET client_encoding</code>.</p>
+    </article>
+    <nav class="prevnext"><a class="prev" href="dev-funcoes-gatilhos.html"><small>Previous</small>Variables, functions and triggers</a><a class="next" href="eng-organizacao.html"><small>Next</small>Catalogs and sections</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Found a problem on this page? Open an issue</a></p>
+  </main>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#error-codes-sqlstate">Error codes (SQLSTATE)</a></li><li class="l2"><a href="#transactions">Transactions</a></li><li class="l2"><a href="#cancel-and-time-limits">Cancel and time limits</a></li><li class="l2"><a href="#server-limits">Server limits</a></li><li class="l2"><a href="#encoding">Encoding</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · public beta v2.0.0-beta.1 · free software for testing, closed source, no warranty.</div><div class="cols"><a href="../../docs/en/introducao.html">Docs</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Security</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "No results";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

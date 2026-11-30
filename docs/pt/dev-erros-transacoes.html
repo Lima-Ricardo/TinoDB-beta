@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erros, transações e cancelamento · Manual do TinoDB</title>
+<meta name="description" content="Códigos de erro SQLSTATE, como o TinoDB trata BEGIN/COMMIT/ROLLBACK, cancelamento, tempo máximo por consulta e limites que o servidor impõe.">
+<meta property="og:title" content="Erros, transações e cancelamento · Manual do TinoDB">
+<meta property="og:description" content="Códigos de erro SQLSTATE, como o TinoDB trata BEGIN/COMMIT/ROLLBACK, cancelamento, tempo máximo por consulta e limites que o servidor impõe.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../index.html#proposta" class="">Proposta</a>
+      <a href="../../index.html#download" class="">Download</a>
+      <a href="../../docs/pt/introducao.html" class="on">Manual</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../en/dev-erros-transacoes.html" class="lang" hreflang="en">English</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Baixar a beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Manual">
+    <div class="search"><input type="search" id="busca" placeholder="Procurar no manual" autocomplete="off" aria-label="Procurar no manual"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Índice do manual <span>· Erros, transações e cancelamento</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Começar</summary><ul><li><a href="introducao.html">O que é o TinoDB</a></li><li><a href="conceitos.html">Conceitos essenciais</a></li><li><a href="instalacao.html">Instalar e atualizar</a></li><li><a href="inicio-rapido.html">Do JSON à estrela em 10 minutos</a></li></ul></details><details class="navgroup"><summary>Usuário geral</summary><ul><li><a href="usuario-primeiros-passos.html">Primeiros passos (para quem nunca usou um banco)</a></li><li><a href="usuario-interface.html">Conhecendo a interface</a></li><li><a href="usuario-importar.html">Importar uma planilha ou arquivo</a></li><li><a href="usuario-consultar-sem-sql.html">Consultar sem escrever SQL</a></li><li><a href="usuario-graficos-dashboards.html">Gráficos, painel e dashboards</a></li><li><a href="usuario-conta-ajuda.html">Minha conta, idioma e ajuda</a></li></ul></details><details class="navgroup"><summary>Analista de dados</summary><ul><li><a href="analista-sql.html">Consultas SQL</a></li><li><a href="analista-busca-texto.html">Texto: ordem, acentos e busca</a></li><li><a href="analista-passado-duplicatas.html">Consultar o passado e tirar duplicatas</a></li><li><a href="analista-medidas-calendario.html">Medidas e calendário automático</a></li><li><a href="analista-views.html">Views e views materializadas</a></li><li><a href="analista-construtor-fluxo.html">Construtor visual em fluxo</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel e outras ferramentas</a></li></ul></details><details class="navgroup" open><summary>Desenvolvedor</summary><ul><li><a href="dev-conexao.html">Conectar pelo protocolo Postgres</a></li><li><a href="dev-gravar.html">Gravar dados (INSERT)</a></li><li><a href="dev-api-http.html">API HTTP</a></li><li><a href="dev-alterar.html">Alterar, apagar e sincronizar dados</a></li><li><a href="dev-funcoes-gatilhos.html">Variáveis, funções e gatilhos</a></li><li><a href="dev-erros-transacoes.html" class="on" aria-current="page">Erros, transações e cancelamento</a></li></ul></details><details class="navgroup"><summary>Engenheiro de dados</summary><ul><li><a href="eng-organizacao.html">Catálogos e seções</a></li><li><a href="eng-tabelas.html">Tabelas, tipos e regras de qualidade</a></li><li><a href="eng-explore-parse.html">Do JSON à estrela: EXPLORE e PARSE</a></li><li><a href="eng-eventos.html">Eventos de negócio: EMIT, BALANCE e CANCEL</a></li><li><a href="eng-copy.html">Importar e exportar arquivos (COPY)</a></li><li><a href="eng-alter.html">Mudar estrutura e regras (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Banco como código e otimização</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Serviço e configuração</a></li><li><a href="dba-rede-tls.html">Rede e TLS</a></li><li><a href="dba-usuarios-seguranca.html">Usuários, papéis e segurança</a></li><li><a href="dba-backup.html">Backup, restauração e cópia</a></li><li><a href="dba-manutencao.html">Lixeira e manutenção</a></li><li><a href="dba-monitoramento.html">Monitoramento e diagnóstico</a></li><li><a href="dba-atualizacao-problemas.html">Atualizar e resolver problemas</a></li></ul></details><details class="navgroup"><summary>Referência</summary><ul><li><a href="referencia-comandos.html">Todos os comandos (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuração e variáveis</a></li><li><a href="referencia-sys.html">Catálogo sys e tabelas do sistema</a></li><li><a href="limitacoes.html">Limitações da beta</a></li><li><a href="glossario.html">Glossário</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../index.html">Início</a> / <a href="introducao.html">Manual</a> / <span>Desenvolvedor</span></nav>
+    <div class="betanote">Você está lendo o manual da <strong>beta pública 2.0</strong>. Comandos e telas podem mudar até a versão final.</div>
+    <article>
+      <h1>Erros, transações e cancelamento</h1>
+      <p class="lead">Códigos de erro SQLSTATE, como o TinoDB trata BEGIN/COMMIT/ROLLBACK, cancelamento, tempo máximo por consulta e limites que o servidor impõe.</p>
+      <h2 id="codigos-de-erro-sqlstate"><a class="anchor" href="#codigos-de-erro-sqlstate" aria-hidden="true">#</a>Códigos de erro (SQLSTATE)</h2>
+<p>Os erros chegam com o código do PostgreSQL, para os drivers tratarem do jeito de sempre, e a mensagem explica em português o que fazer.</p>
+<div class="table-wrap"><table><thead><tr><th>Código</th><th>Significado</th></tr></thead><tbody><tr><td><code>42501</code></td><td>Sem permissão</td></tr><tr><td><code>42P01</code></td><td>Tabela não existe</td></tr><tr><td><code>42703</code></td><td>Coluna não existe</td></tr><tr><td><code>42601</code></td><td>Erro de sintaxe</td></tr><tr><td><code>23505</code></td><td>Chave repetida (<code>UNIQUE</code>)</td></tr><tr><td><code>57014</code></td><td>Consulta cancelada ou tempo esgotado</td></tr><tr><td><code>53100</code></td><td>Disco cheio (gravações bloqueadas acima do limite)</td></tr><tr><td><code>53200</code></td><td>Memória insuficiente para a consulta</td></tr><tr><td><code>53300</code></td><td>Conexões demais</td></tr><tr><td><code>0A000</code></td><td>Comando não aceito</td></tr></tbody></table></div>
+<h2 id="transacoes"><a class="anchor" href="#transacoes" aria-hidden="true">#</a>Transações</h2>
+<p>Cada comando é <strong>atômico</strong> (um registro e tudo o que as regras geram juntos) e confirmado na hora.</p>
+<ul><li><code>BEGIN</code> e <code>COMMIT</code> são aceitos, porque os drivers mandam sozinhos.</li><li>Um <code>ROLLBACK</code> depois de gravar <strong>não desfaz</strong>: o TinoDB avisa com um <strong>WARNING</strong> em vez de fingir.</li><li>Para voltar atrás: <code>UNDELETE</code>, <code>UNDO IMPORT</code>, <code>AS OF</code>.</li><li>Para "tudo ou nada" numa carga: <code>COPY … WITH (ON_ERROR stop)</code> ou <code>MERGE</code>.</li></ul>
+<h2 id="cancelar-e-limitar-o-tempo"><a class="anchor" href="#cancelar-e-limitar-o-tempo" aria-hidden="true">#</a>Cancelar e limitar o tempo</h2>
+<div class="table-wrap"><table><thead><tr><th>Recurso</th><th>Como</th></tr></thead><tbody><tr><td>Cancelar</td><td>O <code>cancel()</code> do driver, o botão parar do DBeaver/Power BI ou <code>KILL n</code> (DBA)</td></tr><tr><td>Tempo máximo da sessão</td><td><code>SET statement_timeout = &#x27;30s&#x27;</code></td></tr><tr><td>Teto do servidor</td><td>300 s por padrão (<code>[consultas] tempo_maximo_segundos</code>)</td></tr><tr><td>Para até a última linha</td><td>O cancelamento interrompe a consulta mesmo no meio da entrega das linhas</td></tr></tbody></table></div>
+<p><code>KILL</code> e o tempo máximo valem para consultas. Comandos que alteram dados (<code>OPTIMIZE</code>, <code>BACKUP</code>, <code>UPDATE</code>…) vão até o fim, para não deixar nada pela metade.</p>
+<h2 id="limites-do-servidor"><a class="anchor" href="#limites-do-servidor" aria-hidden="true">#</a>Limites do servidor</h2>
+<div class="table-wrap"><table><thead><tr><th>Limite</th><th>Padrão</th><th>Ao passar</th></tr></thead><tbody><tr><td>Memória das consultas (somadas)</td><td>Metade da RAM</td><td>O excedente usa disco temporário; a consulta que não cabe é recusada (<code>53200</code>) sem derrubar o banco</td></tr><tr><td>Conexões no conector</td><td>200</td><td>A seguinte é recusada (<code>53300</code>)</td></tr><tr><td>Sessão ociosa</td><td>8 h</td><td>É encerrada (a ferramenta reconecta)</td></tr><tr><td>Disco dos dados</td><td>90%</td><td>Gravações recusadas (<code>53100</code>); consultas seguem</td></tr></tbody></table></div>
+<h2 id="encoding"><a class="anchor" href="#encoding" aria-hidden="true">#</a>Encoding</h2>
+<p>Por dentro tudo é UTF-8. Clientes que pedem outro <code>client_encoding</code> (ex.: <code>LATIN1</code>, <code>WIN1252</code>) recebem e mandam texto nesse encoding; também com <code>SET client_encoding</code>.</p>
+    </article>
+    <nav class="prevnext"><a class="prev" href="dev-funcoes-gatilhos.html"><small>Anterior</small>Variáveis, funções e gatilhos</a><a class="next" href="eng-organizacao.html"><small>Próximo</small>Catálogos e seções</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Encontrou um erro nesta página? Abra uma issue</a></p>
+  </main>
+  <aside class="toc" aria-label="Nesta página"><p>Nesta página</p><ul><li class="l2"><a href="#codigos-de-erro-sqlstate">Códigos de erro (SQLSTATE)</a></li><li class="l2"><a href="#transacoes">Transações</a></li><li class="l2"><a href="#cancelar-e-limitar-o-tempo">Cancelar e limitar o tempo</a></li><li class="l2"><a href="#limites-do-servidor">Limites do servidor</a></li><li class="l2"><a href="#encoding">Encoding</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · beta pública v2.0.0-beta.1 · software gratuito para testes, código fechado, sem garantia.</div><div class="cols"><a href="../../docs/pt/introducao.html">Manual</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Segurança</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "Nada encontrado";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

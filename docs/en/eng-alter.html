@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change structure and rules (ALTER) · TinoDB documentation</title>
+<meta name="description" content="ALTER TABLE changes columns (add, rename, change type, drop); ALTER RULES changes business rules. Everything is checked against existing data before it takes effect.">
+<meta property="og:title" content="Change structure and rules (ALTER) · TinoDB documentation">
+<meta property="og:description" content="ALTER TABLE changes columns (add, rename, change type, drop); ALTER RULES changes business rules. Everything is checked against existing data before it takes effect.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../en/index.html#proposta" class="">Why TinoDB</a>
+      <a href="../../en/index.html#download" class="">Download</a>
+      <a href="../../docs/en/introducao.html" class="on">Docs</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../pt/eng-alter.html" class="lang" hreflang="pt">Português</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download the beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Docs">
+    <div class="search"><input type="search" id="busca" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Docs contents <span>· Change structure and rules (ALTER)</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Get started</summary><ul><li><a href="introducao.html">What is TinoDB</a></li><li><a href="conceitos.html">Core concepts</a></li><li><a href="instalacao.html">Install and upgrade</a></li><li><a href="inicio-rapido.html">From JSON to star schema in 10 minutes</a></li></ul></details><details class="navgroup"><summary>General user</summary><ul><li><a href="usuario-primeiros-passos.html">First steps (if you have never used a database)</a></li><li><a href="usuario-interface.html">Getting to know the console</a></li><li><a href="usuario-importar.html">Import a spreadsheet or file</a></li><li><a href="usuario-consultar-sem-sql.html">Query without writing SQL</a></li><li><a href="usuario-graficos-dashboards.html">Charts, board and dashboards</a></li><li><a href="usuario-conta-ajuda.html">My account, language and help</a></li></ul></details><details class="navgroup"><summary>Data analyst</summary><ul><li><a href="analista-sql.html">SQL queries</a></li><li><a href="analista-busca-texto.html">Text: ordering, accents and search</a></li><li><a href="analista-passado-duplicatas.html">Query the past and remove duplicates</a></li><li><a href="analista-medidas-calendario.html">Measures and automatic calendar</a></li><li><a href="analista-views.html">Views and materialized views</a></li><li><a href="analista-construtor-fluxo.html">Visual flow builder</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel and other tools</a></li></ul></details><details class="navgroup"><summary>Developer</summary><ul><li><a href="dev-conexao.html">Connect over the Postgres protocol</a></li><li><a href="dev-gravar.html">Write data (INSERT)</a></li><li><a href="dev-api-http.html">HTTP API</a></li><li><a href="dev-alterar.html">Update, delete and sync data</a></li><li><a href="dev-funcoes-gatilhos.html">Variables, functions and triggers</a></li><li><a href="dev-erros-transacoes.html">Errors, transactions and cancellation</a></li></ul></details><details class="navgroup" open><summary>Data engineer</summary><ul><li><a href="eng-organizacao.html">Catalogs and sections</a></li><li><a href="eng-tabelas.html">Tables, types and quality rules</a></li><li><a href="eng-explore-parse.html">From JSON to star schema: EXPLORE and PARSE</a></li><li><a href="eng-eventos.html">Business events: EMIT, BALANCE and CANCEL</a></li><li><a href="eng-copy.html">Import and export files (COPY)</a></li><li><a href="eng-alter.html" class="on" aria-current="page">Change structure and rules (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Database as code and tuning</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Service and configuration</a></li><li><a href="dba-rede-tls.html">Network and TLS</a></li><li><a href="dba-usuarios-seguranca.html">Users, roles and security</a></li><li><a href="dba-backup.html">Backup, restore and clone</a></li><li><a href="dba-manutencao.html">Recycle bin and maintenance</a></li><li><a href="dba-monitoramento.html">Monitoring and diagnostics</a></li><li><a href="dba-atualizacao-problemas.html">Upgrade and troubleshooting</a></li></ul></details><details class="navgroup"><summary>Reference</summary><ul><li><a href="referencia-comandos.html">All commands (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuration and variables</a></li><li><a href="referencia-sys.html">The sys catalog and system tables</a></li><li><a href="limitacoes.html">Beta limitations</a></li><li><a href="glossario.html">Glossary</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../en/index.html">Home</a> / <a href="introducao.html">Docs</a> / <span>Data engineer</span></nav>
+    <div class="betanote">You are reading the docs for the <strong>2.0 public beta</strong>. Commands and screens may change before the final release.</div>
+    <article>
+      <h1>Change structure and rules (ALTER)</h1>
+      <p class="lead">ALTER TABLE changes columns (add, rename, change type, drop); ALTER RULES changes business rules. Everything is checked against existing data before it takes effect.</p>
+      <h2 id="alter-table-columns"><a class="anchor" href="#alter-table-columns" aria-hidden="true">#</a><code>ALTER TABLE</code>: columns</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">ALTER</span> <span class="k">TABLE</span> vendas.fatos.pedidos <span class="k">ADD</span> <span class="k">COLUMN</span> canal <span class="k">STRING</span> <span class="k">DEFAULT</span> <span class="s">&#x27;loja&#x27;</span>      <span class="c">-- existing rows get the DEFAULT</span>
+<span class="k">ALTER</span> <span class="k">TABLE</span> vendas.fatos.pedidos <span class="k">RENAME</span> <span class="k">COLUMN</span> canal <span class="k">TO</span> canal_venda
+<span class="k">ALTER</span> <span class="k">TABLE</span> vendas.fatos.pedidos <span class="k">ALTER</span> <span class="k">COLUMN</span> valor <span class="k">TYPE</span> <span class="k">DECIMAL</span>(<span class="n">12</span>,<span class="n">2</span>)
+<span class="k">ALTER</span> <span class="k">TABLE</span> vendas.fatos.pedidos <span class="k">DROP</span> <span class="k">COLUMN</span> observacao
+<span class="k">ALTER</span> <span class="k">TABLE</span> vendas.fatos.pedidos <span class="k">RENAME</span> <span class="k">TO</span> pedidos_loja</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Operation</th><th>Behavior</th></tr></thead><tbody><tr><td>Rename column</td><td>Records, key, <code>OPTIMIZE</code> ordering and <code>PARSE</code> rules use the new name; measures and MVWs that mention the column are listed for review</td></tr><tr><td>Change type</td><td>Converts every value (text ↔ number, date ↔ datetime, <code>sim</code>/<code>1</code> → <code>TRUE</code>), respecting <code>DECIMAL</code> scale. If a value doesn't convert, nothing changes</td></tr><tr><td>Drop column</td><td>Refused if it's the key or a <code>PARSE</code>/<code>EMIT</code> rule uses it. Values stay 7 days in the change log</td></tr><tr><td>Unchangeable</td><td>The key (<code>PRIMARY KEY</code> is set at <code>CREATE</code>); <code>IDEMPOTENT BY</code> and <code>_id</code> don't change name or type</td></tr></tbody></table></div>
+<h2 id="alter-rules-business-rules"><a class="anchor" href="#alter-rules-business-rules" aria-hidden="true">#</a><code>ALTER RULES</code>: business rules</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copy</button></div><pre><code class="lang-sql"><span class="k">ALTER</span> <span class="k">RULES</span> vendas.fatos.pedidos <span class="k">ALTER</span> <span class="k">COLUMN</span> valor <span class="k">SET</span> <span class="k">CHECK</span> (valor &gt; <span class="n">0</span>) <span class="k">COMMENT</span> <span class="s">&#x27;no zero value&#x27;</span>
+<span class="k">ALTER</span> <span class="k">RULES</span> vendas.fatos.pedidos <span class="k">ALTER</span> <span class="k">COLUMN</span> valor <span class="k">DROP</span> <span class="k">CHECK</span>
+<span class="k">ALTER</span> <span class="k">RULES</span> vendas.fatos.pedidos <span class="k">ALTER</span> <span class="k">COLUMN</span> email <span class="k">SET</span> <span class="k">UNIQUE</span>       <span class="c">-- also NOT NULL, IN (...), PATTERN &#x27;...&#x27;, DEFAULT, SENSITIVE</span>
+<span class="k">ALTER</span> <span class="k">RULES</span> vendas.fatos.pedidos <span class="k">ALTER</span> <span class="k">COLUMN</span> cliente <span class="k">SET</span> <span class="k">REF</span> vendas.cadastro.clientes <span class="k">REQUIRED</span>
+<span class="k">ALTER</span> <span class="k">RULES</span> vendas.fatos.pedidos <span class="k">ADD</span> <span class="k">EMIT</span> <span class="k">TO</span> estoque.cadastro.movimentos <span class="k">FOR</span> <span class="k">EACH</span> item <span class="k">IN</span> itens (produto = item.produto, qtd = -item.qtd)
+<span class="k">ALTER</span> <span class="k">RULES</span> vendas.fatos.pedidos <span class="k">DROP</span> <span class="k">EMIT</span> <span class="k">TO</span> estoque.cadastro.movimentos
+<span class="k">ALTER</span> <span class="k">RULES</span> ingestao.iot.leituras <span class="k">SET</span> <span class="k">DEDUPE</span> <span class="k">EXACT</span>                   <span class="c">-- or DROP DEDUPE</span></code></pre></div>
+<p><strong>Checked before changing:</strong> the new rule applies to existing records. If any doesn't comply (type that won't convert, failed <code>CHECK</code>, repeated value under <code>UNIQUE</code>, <code>REF</code> to something missing), <strong>nothing changes</strong> and the message counts them and shows an example.</p>
+<p>Everything goes to the history (<code>sys.log.historico</code>) with the <code>COMMENT</code>. <strong>Permission:</strong> the table owner (engineer) or the DBA.</p>
+    </article>
+    <nav class="prevnext"><a class="prev" href="eng-copy.html"><small>Previous</small>Import and export files (COPY)</a><a class="next" href="eng-codigo-otimizacao.html"><small>Next</small>Database as code and tuning</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Found a problem on this page? Open an issue</a></p>
+  </main>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ul><li class="l2"><a href="#alter-table-columns">ALTER TABLE: columns</a></li><li class="l2"><a href="#alter-rules-business-rules">ALTER RULES: business rules</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · public beta v2.0.0-beta.1 · free software for testing, closed source, no warranty.</div><div class="cols"><a href="../../docs/en/introducao.html">Docs</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Security</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "No results";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>

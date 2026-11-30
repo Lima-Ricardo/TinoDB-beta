@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do JSON à estrela: EXPLORE e PARSE · Manual do TinoDB</title>
+<meta name="description" content="O coração do TinoDB: EXPLORE analisa o JSON e sugere a modelagem; PARSE DIM e PARSE FACT extraem dimensões e fatos e viram regras permanentes, atômicas e reprocessáveis sem duplicar.">
+<meta property="og:title" content="Do JSON à estrela: EXPLORE e PARSE · Manual do TinoDB">
+<meta property="og:description" content="O coração do TinoDB: EXPLORE analisa o JSON e sugere a modelagem; PARSE DIM e PARSE FACT extraem dimensões e fatos e viram regras permanentes, atômicas e reprocessáveis sem duplicar.">
+<meta property="og:image" content="../../assets/img/logo.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css?v=608ff02364">
+</head>
+<body class="page-docs">
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/img/logo.png" alt="TinoDB"><span class="badge-beta">Beta</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" aria-label="principal">
+      <a href="../../index.html#proposta" class="">Proposta</a>
+      <a href="../../index.html#download" class="">Download</a>
+      <a href="../../docs/pt/introducao.html" class="on">Manual</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta" target="_blank" rel="noopener" class="gh" aria-label="GitHub">GitHub</a>
+      <a href="../en/eng-explore-parse.html" class="lang" hreflang="en">English</a>
+      <a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Baixar a beta</a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <aside class="sidebar" aria-label="Manual">
+    <div class="search"><input type="search" id="busca" placeholder="Procurar no manual" autocomplete="off" aria-label="Procurar no manual"><ul id="resultados" hidden></ul></div>
+    <button class="navbtn" type="button" aria-expanded="false">☰ Índice do manual <span>· Do JSON à estrela: EXPLORE e PARSE</span></button>
+    <div class="navwrap"><details class="navgroup"><summary>Começar</summary><ul><li><a href="introducao.html">O que é o TinoDB</a></li><li><a href="conceitos.html">Conceitos essenciais</a></li><li><a href="instalacao.html">Instalar e atualizar</a></li><li><a href="inicio-rapido.html">Do JSON à estrela em 10 minutos</a></li></ul></details><details class="navgroup"><summary>Usuário geral</summary><ul><li><a href="usuario-primeiros-passos.html">Primeiros passos (para quem nunca usou um banco)</a></li><li><a href="usuario-interface.html">Conhecendo a interface</a></li><li><a href="usuario-importar.html">Importar uma planilha ou arquivo</a></li><li><a href="usuario-consultar-sem-sql.html">Consultar sem escrever SQL</a></li><li><a href="usuario-graficos-dashboards.html">Gráficos, painel e dashboards</a></li><li><a href="usuario-conta-ajuda.html">Minha conta, idioma e ajuda</a></li></ul></details><details class="navgroup"><summary>Analista de dados</summary><ul><li><a href="analista-sql.html">Consultas SQL</a></li><li><a href="analista-busca-texto.html">Texto: ordem, acentos e busca</a></li><li><a href="analista-passado-duplicatas.html">Consultar o passado e tirar duplicatas</a></li><li><a href="analista-medidas-calendario.html">Medidas e calendário automático</a></li><li><a href="analista-views.html">Views e views materializadas</a></li><li><a href="analista-construtor-fluxo.html">Construtor visual em fluxo</a></li><li><a href="analista-power-bi.html">Power BI</a></li><li><a href="analista-excel-ferramentas.html">Excel e outras ferramentas</a></li></ul></details><details class="navgroup"><summary>Desenvolvedor</summary><ul><li><a href="dev-conexao.html">Conectar pelo protocolo Postgres</a></li><li><a href="dev-gravar.html">Gravar dados (INSERT)</a></li><li><a href="dev-api-http.html">API HTTP</a></li><li><a href="dev-alterar.html">Alterar, apagar e sincronizar dados</a></li><li><a href="dev-funcoes-gatilhos.html">Variáveis, funções e gatilhos</a></li><li><a href="dev-erros-transacoes.html">Erros, transações e cancelamento</a></li></ul></details><details class="navgroup" open><summary>Engenheiro de dados</summary><ul><li><a href="eng-organizacao.html">Catálogos e seções</a></li><li><a href="eng-tabelas.html">Tabelas, tipos e regras de qualidade</a></li><li><a href="eng-explore-parse.html" class="on" aria-current="page">Do JSON à estrela: EXPLORE e PARSE</a></li><li><a href="eng-eventos.html">Eventos de negócio: EMIT, BALANCE e CANCEL</a></li><li><a href="eng-copy.html">Importar e exportar arquivos (COPY)</a></li><li><a href="eng-alter.html">Mudar estrutura e regras (ALTER)</a></li><li><a href="eng-codigo-otimizacao.html">Banco como código e otimização</a></li></ul></details><details class="navgroup"><summary>DBA</summary><ul><li><a href="dba-servico-config.html">Serviço e configuração</a></li><li><a href="dba-rede-tls.html">Rede e TLS</a></li><li><a href="dba-usuarios-seguranca.html">Usuários, papéis e segurança</a></li><li><a href="dba-backup.html">Backup, restauração e cópia</a></li><li><a href="dba-manutencao.html">Lixeira e manutenção</a></li><li><a href="dba-monitoramento.html">Monitoramento e diagnóstico</a></li><li><a href="dba-atualizacao-problemas.html">Atualizar e resolver problemas</a></li></ul></details><details class="navgroup"><summary>Referência</summary><ul><li><a href="referencia-comandos.html">Todos os comandos (A–Z)</a></li><li><a href="referencia-configuracao.html">Configuração e variáveis</a></li><li><a href="referencia-sys.html">Catálogo sys e tabelas do sistema</a></li><li><a href="limitacoes.html">Limitações da beta</a></li><li><a href="glossario.html">Glossário</a></li></ul></details></div>
+  </aside>
+  <main class="content" id="conteudo">
+    <nav class="breadcrumb"><a href="../../index.html">Início</a> / <a href="introducao.html">Manual</a> / <span>Engenheiro de dados</span></nav>
+    <div class="betanote">Você está lendo o manual da <strong>beta pública 2.0</strong>. Comandos e telas podem mudar até a versão final.</div>
+    <article>
+      <h1>Do JSON à estrela: EXPLORE e PARSE</h1>
+      <p class="lead">O coração do TinoDB: EXPLORE analisa o JSON e sugere a modelagem; PARSE DIM e PARSE FACT extraem dimensões e fatos e viram regras permanentes, atômicas e reprocessáveis sem duplicar.</p>
+      <h2 id="o-fluxo"><a class="anchor" href="#o-fluxo" aria-hidden="true">#</a>O fluxo</h2>
+<ol><li><strong>Área de pouso</strong>: uma <code>FACT</code> que recebe o JSON como vem, com <code>IDEMPOTENT BY</code>.</li><li><strong><code>EXPLORE</code></strong>: raio-x dos campos e sugestões.</li><li><strong><code>PARSE DIM</code></strong>: uma regra por cadastro.</li><li><strong><code>PARSE FACT</code></strong>: a regra da fato, com o grão.</li><li>A partir daí, cada registro novo gera tudo sozinho.</li></ol>
+<h2 id="explore"><a class="anchor" href="#explore" aria-hidden="true">#</a><code>EXPLORE</code></h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">EXPLORE</span> ingestao.api.pedidos [<span class="k">LIMIT</span> n]</code></pre></div>
+<figure><a href="../../assets/img/pt/explore.jpg" target="_blank" rel="noopener"><img src="../../assets/img/pt/explore.jpg" alt="EXPLORE com tipos, preenchimento, distintos, exemplos e sugestões" loading="lazy"></a><figcaption>EXPLORE com tipos, preenchimento, distintos, exemplos e sugestões</figcaption></figure>
+<p>Para cada campo (inclusive aninhados, como <code>cliente.nome</code> e <code>itens[].qtd</code>): tipo, % preenchido, valores distintos, exemplos e a <strong>sugestão</strong>: chave primária, chave estrangeira (e para qual dimensão), medida, data (liga ao calendário), atributo de qual entidade, ou "valores se repetem: candidato a dimensão".</p>
+<h2 id="caminhos"><a class="anchor" href="#caminhos" aria-hidden="true">#</a>Caminhos</h2>
+<div class="table-wrap"><table><thead><tr><th>Caminho</th><th>Lê</th></tr></thead><tbody><tr><td><code>pedido_id</code></td><td>Campo do documento</td></tr><tr><td><code>cliente.id</code></td><td>Campo de um objeto aninhado</td></tr><tr><td><code>itens[].produto_id</code></td><td>Campo de cada item de uma lista</td></tr></tbody></table></div>
+<h2 id="parse-dim"><a class="anchor" href="#parse-dim" aria-hidden="true">#</a><code>PARSE DIM</code></h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">PARSE</span> <span class="k">DIM</span> destino <span class="k">FROM</span> origem
+  <span class="k">KEY</span> caminho [<span class="k">AS</span> nome]
+  [<span class="k">VALUE</span> caminho [<span class="k">AS</span> nome], ...]
+  [<span class="k">LATEST</span> <span class="k">BY</span> caminho]</code></pre></div>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">PARSE</span> <span class="k">DIM</span> vendas.cadastro.clientes <span class="k">FROM</span> ingestao.api.pedidos
+  <span class="k">KEY</span> cliente.id <span class="k">AS</span> cliente_id
+  <span class="k">VALUE</span> cliente.nome <span class="k">AS</span> nome, cliente.cidade <span class="k">AS</span> cidade
+  <span class="k">LATEST</span> <span class="k">BY</span> data
+
+<span class="k">PARSE</span> <span class="k">DIM</span> vendas.cadastro.produtos <span class="k">FROM</span> ingestao.api.pedidos
+  <span class="k">KEY</span> itens[].produto_id <span class="k">AS</span> produto_id
+  <span class="k">VALUE</span> itens[].descricao <span class="k">AS</span> descricao</code></pre></div>
+<ul><li>Um registro por chave distinta (a dimensão é criada sozinha).</li><li>Com dados diferentes para a mesma chave, vence o maior <code>LATEST BY</code> (ou, sem ele, a ordem de chegada). Um registro atrasado não desfaz a versão atual.</li><li>Reenviar igual conta como <strong>inalterado</strong> (não regrava nem republica).</li></ul>
+<h2 id="parse-fact"><a class="anchor" href="#parse-fact" aria-hidden="true">#</a><code>PARSE FACT</code></h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">PARSE</span> <span class="k">FACT</span> destino <span class="k">FROM</span> origem
+  [<span class="k">GRAIN</span> lista[]]
+  <span class="k">KEYS</span> caminho [<span class="k">AS</span> nome], ...
+  [<span class="k">MEASURES</span> caminho [<span class="k">AS</span> nome], ...]</code></pre></div>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">PARSE</span> <span class="k">FACT</span> vendas.fatos.itens <span class="k">FROM</span> ingestao.api.pedidos
+  <span class="k">GRAIN</span> itens[]
+  <span class="k">KEYS</span> pedido_id, data, status, cliente.id <span class="k">AS</span> cliente_id, itens[].produto_id <span class="k">AS</span> produto_id
+  <span class="k">MEASURES</span> itens[].qtd <span class="k">AS</span> qtd, itens[].valor <span class="k">AS</span> valor_unitario</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Elemento</th><th>Comportamento</th></tr></thead><tbody><tr><td>Sem <code>GRAIN</code></td><td>Uma linha por documento (APIs que já mandam a visão consolidada)</td></tr><tr><td><code>GRAIN itens[]</code></td><td>Uma linha por item; as chaves do documento "pai" valem para todos os itens</td></tr><tr><td><code>KEYS</code></td><td>Dimensões (chaves estrangeiras) e atributos da linha</td></tr><tr><td><code>MEASURES</code></td><td>Precisam ser numéricas; senão a linha é recusada com explicação (só ela)</td></tr><tr><td><code>_linha</code> e <code>_origem</code></td><td>Cada linha guarda o documento e o item de origem: reprocessar <strong>nunca duplica</strong></td></tr></tbody></table></div>
+<h2 id="regras-permanentes"><a class="anchor" href="#regras-permanentes" aria-hidden="true">#</a>Regras permanentes</h2>
+<div class="codebox"><div class="codebar"><span>SQL</span><button class="copy" type="button" aria-label="Copiar">Copiar</button></div><pre><code class="lang-sql"><span class="k">SHOW</span> <span class="k">RULES</span>                    <span class="c">-- lista as regras ativas</span>
+<span class="k">SHOW</span> <span class="k">CREATE</span> <span class="k">TABLE</span> vendas.fatos.itens   <span class="c">-- mostra a regra que gera a tabela</span></code></pre></div>
+<ul><li>Os dois <code>PARSE</code> ficam ativos: cada registro novo da origem atualiza as dimensões e gera as linhas da fato <strong>no mesmo lote atômico</strong>.</li><li>Rodar o mesmo <code>PARSE</code> de novo <strong>reprocessa</strong> a origem inteira sem duplicar (útil depois de corrigir dados).</li><li>Valem para gravações por <code>INSERT</code>, API, <code>COPY</code> e <code>MERGE</code>.</li><li>Alterar ou apagar registros da origem não refaz as tabelas geradas (as regras valem para registros novos).</li><li><code>ALTER TABLE … RENAME COLUMN</code> atualiza as regras que leem a coluna.</li></ul>
+<div class="callout exemplo"><p class="callout-title">Por que isso substitui um ETL</p><p>Em vez de um job que roda de madrugada lendo a origem e reescrevendo as tabelas, a transformação acontece <strong>na gravação</strong>, registro a registro, de forma atômica. O analítico publica a cada 20 s: o atraso cai de horas para segundos.</p></div>
+    </article>
+    <nav class="prevnext"><a class="prev" href="eng-tabelas.html"><small>Anterior</small>Tabelas, tipos e regras de qualidade</a><a class="next" href="eng-eventos.html"><small>Próximo</small>Eventos de negócio: EMIT, BALANCE e CANCEL</a></nav>
+    <p class="feedback"><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose" target="_blank" rel="noopener">Encontrou um erro nesta página? Abra uma issue</a></p>
+  </main>
+  <aside class="toc" aria-label="Nesta página"><p>Nesta página</p><ul><li class="l2"><a href="#o-fluxo">O fluxo</a></li><li class="l2"><a href="#explore">EXPLORE</a></li><li class="l2"><a href="#caminhos">Caminhos</a></li><li class="l2"><a href="#parse-dim">PARSE DIM</a></li><li class="l2"><a href="#parse-fact">PARSE FACT</a></li><li class="l2"><a href="#regras-permanentes">Regras permanentes</a></li></ul></aside>
+</div>
+<footer class="footer small"><div class="foot-inner"><div>© TinoDB · beta pública v2.0.0-beta.1 · software gratuito para testes, código fechado, sem garantia.</div><div class="cols"><a href="../../docs/pt/introducao.html">Manual</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/releases/tag/v2.0.0-beta.1">Download</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/issues/new/choose">Issues</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta/security/advisories/new">Segurança</a><a href="https://github.com/Lima-Ricardo/TinoDB-beta">GitHub</a></div></div></footer>
+<script>window.TINO_BUSCA = "busca.json"; window.TINO_SEM = "Nada encontrado";</script>
+<script src="../../assets/js/site.js?v=608ff02364"></script>
+</body>
+</html>
