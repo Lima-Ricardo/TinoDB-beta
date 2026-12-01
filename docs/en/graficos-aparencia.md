@@ -33,7 +33,7 @@ Under **Branding, layout, time zone and schedule**:
 - **Undo layout** reverts the previous change; **Use responsive grid** goes back to the automatic grid.
 - On a phone, the free layout becomes a single column so it stays readable.
 
-![Free layout editor with the first page's cards](../../site/src/assets/img/pt/lab-layout.jpg)
+![Free layout editor with the first page's cards](../../site/src/assets/img/en/lab-layout.jpg)
 
 ## Theme and branding
 

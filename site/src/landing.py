@@ -186,7 +186,7 @@ def pagina(idioma: str, base: str) -> str:
         for slug, quem, titulo, itens in t["perf"]
     )
     viz = "".join(f'<div class="card"><div class="ico">{n + 1}</div><h3>{h}</h3><p>{p}</p></div>' for n, (h, p) in enumerate(t["viz"]))
-    lab = f"{base}assets/img/pt/lab-visao-geral.jpg"
+    lab = f"{base}assets/img/{idioma}/lab-visao-geral.jpg"
     num = "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in t["num"])
     def tam(t: str) -> str:
         return t if idioma == "pt" else t.replace(",", ".")

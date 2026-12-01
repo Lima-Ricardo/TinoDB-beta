@@ -1,7 +1,7 @@
 @@@ graficos-visao-geral | Native visualization: overview | graficos
 :resumo: TinoDB has charts and dashboards inside the database itself, with nothing to install. They are optional: you decide whether to use the native visualization, your BI tool, or both.
 
-![Native dashboard for a fictitious lab, built only with TinoDB (screens in Portuguese)](img:pt/lab-visao-geral.jpg)
+![Native dashboard for a fictitious lab, built only with TinoDB (screens in Portuguese)](img:en/lab-visao-geral.jpg)
 
 ## What it is
 
@@ -71,7 +71,7 @@ JOIN lab.calendario.datas c ON f.data = c.data
 ORDER BY c.mes_ano
 ```
 
-![Query result as a bar chart](img:pt/lab-grafico-rapido.jpg)
+![Query result as a bar chart](img:en/lab-grafico-rapido.jpg)
 
 > [!TIP]
 > TinoDB suggests the chart by itself: with a **date** column it proposes **lines**; with a text axis, **bars**. You can change it at any time.
@@ -96,7 +96,7 @@ The **Board** is a wall with the charts you pinned. It is the quickest way to fo
 2. Give it a name (e.g. *Visits per month*) and click **Save**.
 3. Open the **Board** tab.
 
-![Board with four pinned charts](img:pt/lab-painel.jpg)
+![Board with four pinned charts](img:en/lab-painel.jpg)
 
 | On the Board | How |
 |---|---|
@@ -126,7 +126,7 @@ A pinned chart is a **saved query** with its chart. That is why it also shows un
 5. Click **Test and configure**: the query runs and the chart options appear (type, axis, values).
 6. Click **Save dashboard**.
 
-![Editing the dashboard: general data, pages, theme and the first card](img:pt/lab-editar.jpg)
+![Editing the dashboard: general data, pages, theme and the first card](img:en/lab-editar.jpg)
 
 ## Card types
 
@@ -136,7 +136,7 @@ A pinned chart is a **saved query** with its chart. That is why it also shows un
 | **Chart** | One axis column and one or more value columns | `SELECT e.setor, qtd_exames FROM … ORDER BY qtd_exames DESC` |
 | **Table** | Any result (50 visible rows) | `SELECT e.exame, qtd_exames, faturamento FROM … LIMIT 10` |
 
-![Tested chart card: type, axis and values, with the appearance panel open](img:pt/lab-cartao.jpg)
+![Tested chart card: type, axis and values, with the appearance panel open](img:en/lab-cartao.jpg)
 
 > [!NOTE]
 > If the KPI shows "A KPI requires one row and one column", the query returned more than one row or column. Use an aggregation (`SUM`, `COUNT`, a measure) without grouping columns.
@@ -278,7 +278,7 @@ Under **Branding, layout, time zone and schedule**:
 - **Undo layout** reverts the previous change; **Use responsive grid** goes back to the automatic grid.
 - On a phone, the free layout becomes a single column so it stays readable.
 
-![Free layout editor with the first page's cards](img:pt/lab-layout.jpg)
+![Free layout editor with the first page's cards](img:en/lab-layout.jpg)
 
 ## Theme and branding
 
@@ -332,7 +332,10 @@ The **Presentation / TV mode** button opens the dashboard full screen, without m
              "no_prazo": 0, "critico": 0, "recoleta": 0}]}
 ```
 
-Field names are in Portuguese (as in the screenshots): `atendimento` = visit, `exame` = test, `unidade` = unit, `convenio` = health plan, `tat_horas` = turnaround time in hours, `no_prazo` = on time, `critico` = critical result, `recoleta` = sample recollected.
+Field names are in Portuguese: `atendimento` = visit, `exame` = test, `unidade` = unit, `convenio` = health plan, `tat_horas` = turnaround time in hours, `no_prazo` = on time, `critico` = critical result, `recoleta` = sample recollected.
+
+> [!NOTE]
+> The screenshots on this page come from an English copy of the dashboard, with translated titles and labels. The files in the repository use Portuguese labels (for example *Faturamento* for revenue and *Bioquímica* for biochemistry); the numbers are the same.
 
 The data tells three stories for the dashboard to show:
 
@@ -414,31 +417,31 @@ CREATE MVW lab.gold.desempenho_mensal AS
 
 In **Dashboards → Import**, choose `tinodb-dashboard-laboratorio.json`, review it and click **Save dashboard**. It has 22 cards on 3 pages, all in SQL using the database measures.
 
-### "Visão geral" (overview) page
+### Overview page
 
-![Overview: revenue, visits, average ticket, on-time rate and mix](img:pt/lab-visao-geral.jpg)
+![Overview: revenue, visits, average ticket, on-time rate and mix](img:en/lab-visao-geral.jpg)
 
 | Card | Type | SQL (summary) |
 |---|---|---|
-| Faturamento (revenue) | KPI, currency | `SELECT faturamento FROM lab.fatos.exames f` |
-| Atendimentos (visits) | KPI | `SELECT atendimentos …` |
-| Ticket médio (average ticket) | KPI, currency, 2 places | `SELECT ticket_medio …` |
-| Laudos no prazo (on-time reports) | KPI, percentage | `SELECT pct_no_prazo / 100 AS valor …` |
-| Revenue per month | Lines | calendar `mes_ano` × `faturamento` |
-| Revenue per unit | Bars with labels | `unidade` × `faturamento`, sorted |
-| Tests per department | Pie | `setor` × `qtd_exames` |
-| Visits per plan type | Pie | `tipo_convenio` × `atendimentos` |
+| Revenue | KPI, currency | `SELECT faturamento FROM lab.fatos.exames f` |
+| Visits | KPI | `SELECT atendimentos …` |
+| Average ticket | KPI, currency, 2 places | `SELECT ticket_medio …` |
+| Reports on time | KPI, percentage | `SELECT pct_no_prazo / 100 AS valor …` |
+| Revenue by month | Lines | calendar `mes_ano` × `faturamento` |
+| Revenue by unit | Bars with labels | `unidade` × `faturamento`, sorted |
+| Tests by department | Pie | `setor` × `qtd_exames` |
+| Visits by payer type | Pie | `tipo_convenio` × `atendimentos` |
 | Top 10 tests | Table | `exame`, `exames`, `faturamento`, `LIMIT 10` |
 
-### "Qualidade e prazo" (quality and turnaround) page
+### Quality and turnaround page
 
-![Quality and turnaround: the July incident in Campinas shows in the line and the table](img:pt/lab-qualidade.jpg)
+![Quality and turnaround: the July incident in Campinas shows in the line and the table](img:en/lab-qualidade.jpg)
 
 Here is the incident: the orange line (Campinas) drops from ~94% to 69% of on-time reports in July, while the other units stay stable. The table reads the `lab.gold.desempenho_mensal` MVW filtered to July and confirms it: Campinas at 6.5% recollection, against less than 2.5% elsewhere.
 
-### "Epidemiologia" page
+### Epidemiology page
 
-![Epidemiology: dengue, age group, sex, respiratory tests and home collection](img:pt/lab-epidemiologia.jpg)
+![Epidemiology: dengue, age group, sex, respiratory tests and home collection](img:en/lab-epidemiologia.jpg)
 
 Dengue serology grows sixfold between March and May; respiratory tests double in June and July.
 

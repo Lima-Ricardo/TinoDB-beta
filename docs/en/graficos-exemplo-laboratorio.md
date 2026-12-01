@@ -18,7 +18,10 @@
              "no_prazo": 0, "critico": 0, "recoleta": 0}]}
 ```
 
-Field names are in Portuguese (as in the screenshots): `atendimento` = visit, `exame` = test, `unidade` = unit, `convenio` = health plan, `tat_horas` = turnaround time in hours, `no_prazo` = on time, `critico` = critical result, `recoleta` = sample recollected.
+Field names are in Portuguese: `atendimento` = visit, `exame` = test, `unidade` = unit, `convenio` = health plan, `tat_horas` = turnaround time in hours, `no_prazo` = on time, `critico` = critical result, `recoleta` = sample recollected.
+
+> [!NOTE]
+> The screenshots on this page come from an English copy of the dashboard, with translated titles and labels. The files in the repository use Portuguese labels (for example *Faturamento* for revenue and *Bioquímica* for biochemistry); the numbers are the same.
 
 The data tells three stories for the dashboard to show:
 
@@ -101,31 +104,31 @@ CREATE MVW lab.gold.desempenho_mensal AS
 
 In **Dashboards → Import**, choose `tinodb-dashboard-laboratorio.json`, review it and click **Save dashboard**. It has 22 cards on 3 pages, all in SQL using the database measures.
 
-### "Visão geral" (overview) page
+### Overview page
 
-![Overview: revenue, visits, average ticket, on-time rate and mix](../../site/src/assets/img/pt/lab-visao-geral.jpg)
+![Overview: revenue, visits, average ticket, on-time rate and mix](../../site/src/assets/img/en/lab-visao-geral.jpg)
 
 | Card | Type | SQL (summary) |
 |---|---|---|
-| Faturamento (revenue) | KPI, currency | `SELECT faturamento FROM lab.fatos.exames f` |
-| Atendimentos (visits) | KPI | `SELECT atendimentos …` |
-| Ticket médio (average ticket) | KPI, currency, 2 places | `SELECT ticket_medio …` |
-| Laudos no prazo (on-time reports) | KPI, percentage | `SELECT pct_no_prazo / 100 AS valor …` |
-| Revenue per month | Lines | calendar `mes_ano` × `faturamento` |
-| Revenue per unit | Bars with labels | `unidade` × `faturamento`, sorted |
-| Tests per department | Pie | `setor` × `qtd_exames` |
-| Visits per plan type | Pie | `tipo_convenio` × `atendimentos` |
+| Revenue | KPI, currency | `SELECT faturamento FROM lab.fatos.exames f` |
+| Visits | KPI | `SELECT atendimentos …` |
+| Average ticket | KPI, currency, 2 places | `SELECT ticket_medio …` |
+| Reports on time | KPI, percentage | `SELECT pct_no_prazo / 100 AS valor …` |
+| Revenue by month | Lines | calendar `mes_ano` × `faturamento` |
+| Revenue by unit | Bars with labels | `unidade` × `faturamento`, sorted |
+| Tests by department | Pie | `setor` × `qtd_exames` |
+| Visits by payer type | Pie | `tipo_convenio` × `atendimentos` |
 | Top 10 tests | Table | `exame`, `exames`, `faturamento`, `LIMIT 10` |
 
-### "Qualidade e prazo" (quality and turnaround) page
+### Quality and turnaround page
 
-![Quality and turnaround: the July incident in Campinas shows in the line and the table](../../site/src/assets/img/pt/lab-qualidade.jpg)
+![Quality and turnaround: the July incident in Campinas shows in the line and the table](../../site/src/assets/img/en/lab-qualidade.jpg)
 
 Here is the incident: the orange line (Campinas) drops from ~94% to 69% of on-time reports in July, while the other units stay stable. The table reads the `lab.gold.desempenho_mensal` MVW filtered to July and confirms it: Campinas at 6.5% recollection, against less than 2.5% elsewhere.
 
-### "Epidemiologia" page
+### Epidemiology page
 
-![Epidemiology: dengue, age group, sex, respiratory tests and home collection](../../site/src/assets/img/pt/lab-epidemiologia.jpg)
+![Epidemiology: dengue, age group, sex, respiratory tests and home collection](../../site/src/assets/img/en/lab-epidemiologia.jpg)
 
 Dengue serology grows sixfold between March and May; respiratory tests double in June and July.
 

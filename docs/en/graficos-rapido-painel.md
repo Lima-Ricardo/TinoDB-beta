@@ -18,7 +18,7 @@ JOIN lab.calendario.datas c ON f.data = c.data
 ORDER BY c.mes_ano
 ```
 
-![Query result as a bar chart](../../site/src/assets/img/pt/lab-grafico-rapido.jpg)
+![Query result as a bar chart](../../site/src/assets/img/en/lab-grafico-rapido.jpg)
 
 > [!TIP]
 > TinoDB suggests the chart by itself: with a **date** column it proposes **lines**; with a text axis, **bars**. You can change it at any time.
@@ -43,7 +43,7 @@ The **Board** is a wall with the charts you pinned. It is the quickest way to fo
 2. Give it a name (e.g. *Visits per month*) and click **Save**.
 3. Open the **Board** tab.
 
-![Board with four pinned charts](../../site/src/assets/img/pt/lab-painel.jpg)
+![Board with four pinned charts](../../site/src/assets/img/en/lab-painel.jpg)
 
 | On the Board | How |
 |---|---|

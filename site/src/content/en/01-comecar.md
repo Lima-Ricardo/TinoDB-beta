@@ -174,7 +174,7 @@ TinoDB **has built-in visualization**, and it is **optional**. You decide whethe
 > [!NOTE] What is beta and what is planned
 > Today native dashboards are **private to each user**, and schedules run while the page is open. The full visualization engine (**TinoViz**) is planned for after the beta: sharing dashboards by link, a viewer role (`VIZ`) and server-side scheduled refresh. The goal is not to compete with Power BI feature by feature, but to offer a complete option for those who don't want another tool.
 
-![Native dashboard for a fictitious lab, built only with TinoDB](img:pt/lab-visao-geral.jpg)
+![Native dashboard for a fictitious lab, built only with TinoDB](img:en/lab-visao-geral.jpg)
 
 Details: the [Charts and dashboards](doc:graficos-visao-geral) guide (with a [complete lab example](doc:graficos-exemplo-laboratorio)) · [Power BI](doc:analista-power-bi) · [Excel and other tools](doc:analista-excel-ferramentas).
 

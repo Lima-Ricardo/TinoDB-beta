@@ -20,7 +20,7 @@
 5. Click **Test and configure**: the query runs and the chart options appear (type, axis, values).
 6. Click **Save dashboard**.
 
-![Editing the dashboard: general data, pages, theme and the first card](../../site/src/assets/img/pt/lab-editar.jpg)
+![Editing the dashboard: general data, pages, theme and the first card](../../site/src/assets/img/en/lab-editar.jpg)
 
 ## Card types
 
@@ -30,7 +30,7 @@
 | **Chart** | One axis column and one or more value columns | `SELECT e.setor, qtd_exames FROM … ORDER BY qtd_exames DESC` |
 | **Table** | Any result (50 visible rows) | `SELECT e.exame, qtd_exames, faturamento FROM … LIMIT 10` |
 
-![Tested chart card: type, axis and values, with the appearance panel open](../../site/src/assets/img/pt/lab-cartao.jpg)
+![Tested chart card: type, axis and values, with the appearance panel open](../../site/src/assets/img/en/lab-cartao.jpg)
 
 > [!NOTE]
 > If the KPI shows "A KPI requires one row and one column", the query returned more than one row or column. Use an aggregation (`SUM`, `COUNT`, a measure) without grouping columns.

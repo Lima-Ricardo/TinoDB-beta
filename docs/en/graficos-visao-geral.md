@@ -4,7 +4,7 @@
 
 *TinoDB has charts and dashboards inside the database itself, with nothing to install. They are optional: you decide whether to use the native visualization, your BI tool, or both.*
 
-![Native dashboard for a fictitious lab, built only with TinoDB (screens in Portuguese)](../../site/src/assets/img/pt/lab-visao-geral.jpg)
+![Native dashboard for a fictitious lab, built only with TinoDB (screens in Portuguese)](../../site/src/assets/img/en/lab-visao-geral.jpg)
 
 ## What it is
 
